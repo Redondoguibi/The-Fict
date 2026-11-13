@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:noise",
+  "noise": "thefict:terrain/chambers",
+  "xz_scale": 1,
+  "y_scale": 1.25
+}

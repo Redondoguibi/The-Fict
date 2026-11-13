@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "thefict:block/huskland_fossil"
+      },
+      {
+        "model": "thefict:block/huskland_fossil_variation_1"
+      },
+      {
+        "model": "thefict:block/huskland_fossil_variation_2"
+      }
+    ]
+  }
+}

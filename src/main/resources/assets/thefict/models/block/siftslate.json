@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "thefict:block/siftslate",
+    "side": "thefict:block/siftslate",
+    "top": "thefict:block/siftslate"
+  }
+}

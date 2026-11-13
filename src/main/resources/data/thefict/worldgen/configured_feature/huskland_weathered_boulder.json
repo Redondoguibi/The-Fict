@@ -1,0 +1,10 @@
+{
+  "type": "thefict:outcrop",
+  "config": {
+    "state": {
+      "Name": "thefict:huskland_blue_stone_cracked"
+    },
+    "radius": 3,
+    "height": 3
+  }
+}

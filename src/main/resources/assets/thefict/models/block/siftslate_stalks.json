@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "thefict:block/siftslate_stalks"
+  },
+  "render_type": "minecraft:cutout"
+}

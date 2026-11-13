@@ -1,0 +1,76 @@
+package com.redondoguibi.fict;
+
+import java.util.EnumMap;
+import java.util.Map;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+final class SiftEntities {
+    private static final DeferredRegister<EntityType<?>> TYPES =
+            DeferredRegister.create(Registries.ENTITY_TYPE, TheFict.MODID);
+    private static final Map<SiftSpecies, DeferredHolder<EntityType<?>, EntityType<SiftMob>>> MOBS =
+            new EnumMap<>(SiftSpecies.class);
+    static final DeferredHolder<EntityType<?>, EntityType<SiftSpit>> SPIT = TYPES.register("pollinator_projectile",
+            () -> EntityType.Builder.<SiftSpit>of(SiftSpit::new, MobCategory.MISC).sized(0.35F, 0.35F)
+                    .clientTrackingRange(6).updateInterval(2).build(TheFict.id("pollinator_projectile").toString()));
+
+    private SiftEntities() {}
+
+    static void register(IEventBus bus) {
+        for (SiftSpecies species : SiftSpecies.values()) {
+            var type = TYPES.register(species.id, () -> EntityType.Builder.<SiftMob>of(
+                            (entityType, level) -> new SiftMob(entityType, level, species),
+                            species.hostile() ? MobCategory.MONSTER : MobCategory.CREATURE)
+                    .sized(species.width, species.height).clientTrackingRange(8).build(TheFict.id(species.id).toString()));
+            MOBS.put(species, type);
+            switch (species) {
+                case ECHO_GOLEM, BLUB, NUZZLE, SLABBER, NESTER, POLLINATOR, SEEDLING, SCAVENGER, STALKER ->
+                        SiftBlocks.ITEMS.register(species.id + "_spawn_egg",
+                                () -> new DeferredSpawnEggItem(type, 0x3a5361, 0x9c8cba, new Item.Properties()));
+                default -> {}
+            }
+        }
+        TYPES.register(bus);
+        bus.addListener(SiftEntities::attributes);
+        bus.addListener(SiftEntities::spawnPlacements);
+    }
+
+    static EntityType<SiftMob> type(SiftSpecies species) {
+        return MOBS.get(species).get();
+    }
+
+    private static void attributes(EntityAttributeCreationEvent event) {
+        for (SiftSpecies species : SiftSpecies.values()) {
+            event.put(type(species), SiftMob.createMobAttributes()
+                    .add(Attributes.MAX_HEALTH, species.health)
+                    .add(Attributes.SCALE, species.scale())
+                    .add(Attributes.MOVEMENT_SPEED, species.behavior == SiftSpecies.Behavior.CHARGE ? 0.29 : 0.22)
+                    .add(Attributes.FLYING_SPEED, 0.28).add(Attributes.FOLLOW_RANGE, 22)
+                    .add(Attributes.ATTACK_DAMAGE, 3).build());
+        }
+    }
+
+    private static void spawnPlacements(RegisterSpawnPlacementsEvent event) {
+        for (SiftSpecies species : SiftSpecies.values()) {
+            if (species != SiftSpecies.SINGER) {
+                event.register(type(species), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                        (type, level, reason, pos, random) -> level.getLevel().dimension() == SiftPortals.SIFT
+                                && level.getFluidState(pos).isEmpty()
+                                && level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), net.minecraft.core.Direction.UP),
+                        RegisterSpawnPlacementsEvent.Operation.REPLACE);
+            }
+        }
+    }
+}

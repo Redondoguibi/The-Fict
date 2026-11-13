@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "thefict:block/huskland_red_stone"
+      },
+      {
+        "model": "thefict:block/huskland_red_stone_variation_1"
+      },
+      {
+        "model": "thefict:block/huskland_red_stone_variation_2"
+      }
+    ]
+  }
+}

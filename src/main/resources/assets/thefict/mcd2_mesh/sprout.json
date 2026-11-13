@@ -1,0 +1,64 @@
+{
+  "name": "sprout",
+  "original_model": "Enemies (texturas talvez)\\Sentinels\\FloatySentinel\\SK_FloatySentinel.glb",
+  "original_texture": "Enemies (texturas talvez)\\Sentinels\\FloatySentinel\\..\\Sentinels_Packed\\T_Sentinels_Packed.png",
+  "vertices": 466,
+  "triangles": 368,
+  "roles": {
+    "idle": "floatysentinel_idle",
+    "walk": "floatysentinel_walk",
+    "action": "floatysentinel_basicattack",
+    "hurt": "floatysentinel_staggered",
+    "support": "floatysentinel_lifelink_full"
+  },
+  "clips": {
+    "floatysentinel_basicattack": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\FloatySentinel\\Animations\\FloatySentinel_BasicAttack.glb",
+      "frames": 40,
+      "duration": 1.933333,
+      "bytes": 82049
+    },
+    "floatysentinel_enragedtransition": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\FloatySentinel\\Animations\\FloatySentinel_EnragedTransition.glb",
+      "frames": 43,
+      "duration": 2.066667,
+      "bytes": 85875
+    },
+    "floatysentinel_idle": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\FloatySentinel\\Animations\\FloatySentinel_Idle.glb",
+      "frames": 67,
+      "duration": 3.3,
+      "bytes": 139652
+    },
+    "floatysentinel_lifelink_endbreak": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\FloatySentinel\\Animations\\FloatySentinel_Lifelink_EndBreak.glb",
+      "frames": 71,
+      "duration": 3.5,
+      "bytes": 144497
+    },
+    "floatysentinel_lifelink_full": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\FloatySentinel\\Animations\\FloatySentinel_Lifelink_Full.glb",
+      "frames": 285,
+      "duration": 14.166667,
+      "bytes": 561404
+    },
+    "floatysentinel_spawn": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\FloatySentinel\\Animations\\FloatySentinel_Spawn.glb",
+      "frames": 5,
+      "duration": 0.166667,
+      "bytes": 5622
+    },
+    "floatysentinel_staggered": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\FloatySentinel\\Animations\\FloatySentinel_Staggered.glb",
+      "frames": 39,
+      "duration": 1.9,
+      "bytes": 97766
+    },
+    "floatysentinel_walk": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\FloatySentinel\\Animations\\FloatySentinel_Walk.glb",
+      "frames": 41,
+      "duration": 1.966667,
+      "bytes": 87496
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "thefict:block/sift_pale_blue_flower"
+  },
+  "render_type": "minecraft:cutout"
+}

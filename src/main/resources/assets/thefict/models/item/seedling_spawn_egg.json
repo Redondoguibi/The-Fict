@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "thefict:item/seedling_spawn_egg"
+  }
+}

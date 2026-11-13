@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "thefict:overgrown_willow_log",
+    "thefict:overgrown_willow_wood",
+    "thefict:stripped_overgrown_willow_log",
+    "thefict:stripped_overgrown_willow_wood"
+  ]
+}

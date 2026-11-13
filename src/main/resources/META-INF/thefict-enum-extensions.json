@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "THEFICT_PAIRED_SICKLE",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "com/redondoguibi/fict/SiftSickleClient",
+        "field": "PAIRED_SICKLE"
+      }
+    }
+  ]
+}

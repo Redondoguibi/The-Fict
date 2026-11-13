@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thefict:sift_gold_raw_nugget"
+    }
+  },
+  "result": {
+    "id": "thefict:sift_gold_raw_block"
+  }
+}

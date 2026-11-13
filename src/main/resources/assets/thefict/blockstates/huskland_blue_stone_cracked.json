@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "thefict:block/huskland_blue_stone_cracked"
+      },
+      {
+        "model": "thefict:block/huskland_blue_stone_cracked_variation_1"
+      },
+      {
+        "model": "thefict:block/huskland_blue_stone_cracked_variation_2"
+      }
+    ]
+  }
+}

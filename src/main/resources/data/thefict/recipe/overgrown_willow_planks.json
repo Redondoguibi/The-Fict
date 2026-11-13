@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "thefict:overgrown_willow_logs"
+    }
+  ],
+  "result": {
+    "id": "thefict:overgrown_willow_planks",
+    "count": 4
+  }
+}

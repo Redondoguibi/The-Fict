@@ -1,0 +1,137 @@
+blockstate_id,source_mapping,status,note
+ash_willow_button,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+ash_willow_door,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+ash_willow_fence,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+ash_willow_fence_gate,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+ash_willow_foliage,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+ash_willow_hanging_sign,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+ash_willow_log,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+ash_willow_planks,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+ash_willow_pressure_plate,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+ash_willow_sapling,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+ash_willow_sign,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+ash_willow_slab,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+ash_willow_stairs,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+ash_willow_trapdoor,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+ash_willow_vines,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+ash_willow_vines_plant,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+ash_willow_wall_hanging_sign,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+ash_willow_wall_sign,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+ash_willow_wood,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+blue_saucer_bloom,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+bright_coral_bush,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+bright_coral_growth,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+chiseled_siftslate,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+cobbled_siftslate,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+cobbled_siftslate_slab,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+cobbled_siftslate_stairs,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+cobbled_siftslate_wall,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+coral_bush,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+coral_growth,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+coral_soil,MCD2 original atlas,source-pixel import prepared,Carapace red coral soil surface
+dry_healthy_sculk,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+dry_healthy_sculk_growth,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+dry_healthy_sculk_sprouts,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+echo_golem_statue,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+green_saucer_bloom,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+healthy_sculk,MCD2 original atlas,source-pixel import prepared,Wellspring red healthy sculk surface used by The Fict
+healthy_sculk_cartilage,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+healthy_sculk_cartilage_sprout,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+healthy_sculk_pores,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+healthy_sculk_sprouts,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+huskland_blue_stone,MCD2 original atlas,source-pixel import prepared,"Carapace blue rock, exact 16px UV region"
+huskland_blue_stone_cracked,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+huskland_fossil,MCD2 original atlas,source-pixel import prepared,"Carapace fossil-bearing limestone, atlas upper-left fossil cell"
+huskland_husk_bone,MCD2 original atlas,source-pixel import prepared,Carapace remnant's beige-grey bone/limestone material
+huskland_orange_stone,MCD2 original atlas,source-pixel import prepared,Carapace coral red rock; orange is project ID only
+huskland_red_stone,MCD2 original atlas,source-pixel import prepared,"Carapace pink-red rock, native contiguous atlas cells"
+huskland_sand,MCD2 original atlas,source-pixel import prepared,"Carapace beige sand, exact 16px UV region"
+huskland_sediment,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+ichor,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+ichor_cauldron,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+ichor_glass,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+ichor_glass_pane,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+ichor_reaction_stone,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+lullaby_cliff_rock,MCD2 original atlas,source-pixel import prepared,MeadowsA2 grey-blue rock / falling block material (not necessarily every outdoor cliff)
+lullaby_green_grass,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+lullaby_green_grass_side,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+lullaby_hill_rock,MCD2 original atlas,source-pixel import prepared,"MeadowsA2 mauve-grey backdrop/rock texture, 16x16 original"
+lullaby_luminous_stone,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+lullaby_moss,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+lullaby_pale_stone,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+lullaby_pink_grass,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+lullaby_pink_grass_side,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+lullaby_sculk,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+lullaby_sculk_vein,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+lullaby_soil,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+lullaby_white_flower,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+meadow_blue_foliage,MCD2 original atlas,source-pixel import prepared,Wellspring original translucent leaf cluster; preserve source alpha
+meadow_blue_log,MCD2 original atlas,source-pixel import prepared,Wellspring teal tree bark from original tree texture atlas
+meadow_blue_log_top,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+meadow_coral_ground,MCD2 original atlas,source-pixel import prepared,Wellspring red/coral meadow floor
+meadow_ochre_stone,MCD2 original atlas,source-pixel import prepared,Wellspring earth/ochre-grey stone
+meadow_pink_soil,MCD2 original atlas,source-pixel import prepared,Wellspring rosy soil/mat
+meadow_red_sculk,MCD2 original atlas,source-pixel import prepared,Wellspring healthy reddish sculk surface
+meadow_red_sculk_side,MCD2 original atlas,source-pixel import prepared,Wellspring pink/grey side material
+meadow_teal_grass,MCD2 original atlas,source-pixel import prepared,Wellspring cyan/teal meadow surface
+meadow_teal_grass_side,MCD2 original atlas,source-pixel import prepared,Wellspring mixed cyan and underlying soil material
+overgrown_chard,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+overgrown_fronds,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+overgrown_hanging_roots,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+overgrown_stalks,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+overgrown_willow_button,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+overgrown_willow_door,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+overgrown_willow_fence,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+overgrown_willow_fence_gate,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+overgrown_willow_foliage,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+overgrown_willow_hanging_sign,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+overgrown_willow_log,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+overgrown_willow_planks,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+overgrown_willow_pressure_plate,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+overgrown_willow_sapling,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+overgrown_willow_sign,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+overgrown_willow_slab,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+overgrown_willow_stairs,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+overgrown_willow_trapdoor,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+overgrown_willow_vines,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+overgrown_willow_vines_plant,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+overgrown_willow_wall_hanging_sign,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+overgrown_willow_wall_sign,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+overgrown_willow_wood,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+reinforced_siftslate,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+sculkflower,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+sculkflower_crop,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+sift_blue_grass,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+sift_coral_sprout,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+sift_glow_grass,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+sift_gold_block,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+sift_gold_ore,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+sift_gold_ore_deepslate,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+sift_gold_raw_block,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+sift_green_flower,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+sift_hanging_blue_vines,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+sift_hills_fungus,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+sift_hills_sculk_sprouts,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+sift_orange_reed,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+sift_pale_blue_flower,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+sift_pink_flower,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+sift_portal,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+sift_rubble,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+sift_tall_blue_grass,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+sift_yellow_flower,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+siftslate,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+siftslate_brick_slab,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+siftslate_brick_stairs,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+siftslate_brick_wall,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+siftslate_bricks,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+siftslate_growth,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+siftslate_hanging_roots,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+siftslate_stalks,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+sonorous_deepslate,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+soul_block,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+stripped_ash_willow_log,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+stripped_ash_willow_wood,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+stripped_overgrown_willow_log,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+stripped_overgrown_willow_wood,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+sunburst_plant,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+whisperbloom,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.

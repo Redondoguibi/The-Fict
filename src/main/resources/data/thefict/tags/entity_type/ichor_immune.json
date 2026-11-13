@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "thefict:blub",
+    "thefict:blub_meadows",
+    "thefict:blub_carapace",
+    "thefict:echo_golem",
+    "thefict:scavenger",
+    "thefict:stalker"
+  ]
+}

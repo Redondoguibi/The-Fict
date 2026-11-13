@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "thefict:block/lullaby_sculk"
+      },
+      {
+        "model": "thefict:block/lullaby_sculk_variation_1"
+      },
+      {
+        "model": "thefict:block/lullaby_sculk_variation_2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,721 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bloombud — The Fict</title><style>body{margin:0;background:#101b1c;color:#e8f7ee;font:15px system-ui}main{max-width:1050px;margin:auto;padding:16px}h2{margin:0 0 8px}#view{height:min(70vh,700px);min-height:400px;border-radius:14px;overflow:hidden;background:radial-gradient(#344c47,#142224)}button,select{background:#233d36;color:white;border:1px solid #537466;padding:9px 13px;border-radius:8px;cursor:pointer}button.selected{background:#4a9875}.bar{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:12px 0}input{flex:1;min-width:140px}small{color:#aec8bb}#error{color:#ff9e9e;white-space:pre-wrap}</style></head><body><main><h2>Bloombud <small>— The Fict</small></h2><div id="view"></div><div class="bar" id="anims"><button data-a="animation.bloombud.idle" class="selected">Idle</button><button data-a="walk">Walk</button><button data-a="attack">Attack</button><button data-a="death">Death</button></div><div class="bar"><button id="play">⏸ Pausar</button><input id="seek" type="range" min="0" max="1000" value="0"><span id="clock">0.00s</span><select id="speed"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><button id="reset">Centralizar câmera</button></div><small>Arraste para girar · Scroll para zoom · Textura e UV originais · Walk em desenvolvimento</small><p id="error"></p></main><script id="geo" type="application/json">{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.unknown",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 3.5,
+				"visible_bounds_offset": [0, 1.25, 0]
+			},
+			"bones": [
+				{
+					"name": "bone7",
+					"pivot": [-3.25, 8.5, 0],
+					"cubes": [
+						{"origin": [-4.725, 0, -2.1], "size": [3.15, 13.65, 4.2], "uv": [31, 46]}
+					]
+				},
+				{
+					"name": "bone8",
+					"pivot": [3.25, 8.5, 0],
+					"cubes": [
+						{"origin": [1.575, 0, -2.1], "size": [3.15, 13.65, 4.2], "uv": [48, 46]}
+					]
+				},
+				{
+					"name": "bone10",
+					"pivot": [7.25, 19.75, 0],
+					"cubes": [
+						{"origin": [5.775, 4.2, -2.1], "size": [3.15, 15.75, 4.2], "uv": [1, 43]}
+					]
+				},
+				{
+					"name": "bone11",
+					"pivot": [-7.25, 19.75, 0],
+					"cubes": [
+						{"origin": [-8.925, 4.2, -2.1], "size": [3.15, 15.75, 4.2], "uv": [16, 43]}
+					]
+				},
+				{
+					"name": "body",
+					"pivot": [0, 17.75, 0]
+				},
+				{
+					"name": "bone12",
+					"parent": "body",
+					"pivot": [0, 17.5, 0],
+					"cubes": [
+						{"origin": [-6.825, 8.4, -5.25], "size": [13.65, 9.45, 11.55], "uv": [1, 22]}
+					]
+				},
+				{
+					"name": "head",
+					"parent": "body",
+					"pivot": [0, 25.75, 0]
+				},
+				{
+					"name": "bone9",
+					"parent": "head",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{"origin": [-3.675, 14.7, -4.2], "size": [7.35, 11.55, 9.45], "uv": [1, 1]}
+					]
+				},
+				{
+					"name": "bone13",
+					"parent": "head",
+					"pivot": [0, 21, 5.5],
+					"cubes": [
+						{
+							"origin": [-3.724, 13.65, 5.25001],
+							"size": [7.44801, 7.35, 2.09999],
+							"uv": {
+								"north": {"uv": [32, 2], "uv_size": [7, 7]},
+								"east": {"uv": [30, 2], "uv_size": [2, 7]},
+								"south": {"uv": [24, 1], "uv_size": [7, 9.25]},
+								"west": {"uv": [39, 2], "uv_size": [2, 7]},
+								"up": {"uv": [24, 1], "uv_size": [7, 2]},
+								"down": {"uv": [39, 2], "uv_size": [7, -2]}
+							}
+						}
+					]
+				},
+				{
+					"name": "bone14",
+					"parent": "head",
+					"pivot": [0, 29.5, 0],
+					"cubes": [
+						{"origin": [-0.525, 26.25, -0.525], "size": [1.05, 3.55, 1.05], "uv": [50, 32]}
+					]
+				},
+				{
+					"name": "bone5",
+					"parent": "head",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{
+							"origin": [-6.825, 26.208, -2.625],
+							"size": [6.825, 0.084, 5.25],
+							"pivot": [0, 26.25, 0],
+							"rotation": [0, 0, 15],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [0.25, 0.25]},
+								"east": {"uv": [0, 0], "uv_size": [0.25, 0.25]},
+								"south": {"uv": [0, 0], "uv_size": [0.25, 0.25]},
+								"west": {"uv": [0, 0], "uv_size": [0.25, 0.25]},
+								"up": {"uv": [52.25, 37], "uv_size": [-1.75, -1.25]},
+								"down": {"uv": [52.5, 34], "uv_size": [-1.75, -1.25]}
+							}
+						}
+					]
+				},
+				{
+					"name": "bone6",
+					"parent": "head",
+					"pivot": [0, 32.75, 0],
+					"cubes": [
+						{"origin": [-2.625, 32.55, -2.625], "size": [5.25, 5.25, 5.25], "uv": [40, 18]}
+					]
+				},
+				{
+					"name": "bone4",
+					"parent": "head",
+					"pivot": [-6.5924, 28.0164, 0],
+					"cubes": [
+						{
+							"origin": [-13.41744, 27.97444, -2.625],
+							"size": [6.825, 0.084, 5.25],
+							"pivot": [-6.59244, 28.01644, 0],
+							"rotation": [0, 0, -15],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [0.25, 0.25]},
+								"east": {"uv": [0, 0], "uv_size": [0.25, 0.25]},
+								"south": {"uv": [0, 0], "uv_size": [0.25, 0.25]},
+								"west": {"uv": [0, 0], "uv_size": [0.25, 0.25]},
+								"up": {"uv": [62, 30], "uv_size": [-12, 4]},
+								"down": {"uv": [62, 34], "uv_size": [-12, -4]}
+							}
+						}
+					]
+				},
+				{
+					"name": "bone",
+					"parent": "head",
+					"pivot": [0, 26.25, 0],
+					"cubes": [
+						{
+							"origin": [-2.625, 26.208, -6.825],
+							"size": [5.25, 0.084, 6.825],
+							"pivot": [0, 26.25, 0],
+							"rotation": [-15, 0, 0],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [0.25, 0.25]},
+								"east": {"uv": [0, 0], "uv_size": [0.25, 0.25]},
+								"south": {"uv": [0, 0], "uv_size": [0.25, 0.25]},
+								"west": {"uv": [0, 0], "uv_size": [0.25, 0.25]},
+								"up": {"uv": [57, 45], "uv_size": [-7, -4]},
+								"down": {"uv": [57, 41], "uv_size": [-7, 4]}
+							}
+						}
+					]
+				},
+				{
+					"name": "bone2",
+					"parent": "head",
+					"pivot": [6.5924, 28.0164, 0],
+					"cubes": [
+						{
+							"origin": [6.59244, 27.97444, -2.625],
+							"size": [6.825, 0.084, 5.25],
+							"pivot": [6.59244, 28.01644, 0],
+							"rotation": [0, 0, 15],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [0.25, 0.25]},
+								"east": {"uv": [0, 0], "uv_size": [0.25, 0.25]},
+								"south": {"uv": [0, 0], "uv_size": [0.25, 0.25]},
+								"west": {"uv": [0, 0], "uv_size": [0.25, 0.25]},
+								"up": {"uv": [50, 36], "uv_size": [13, 4]},
+								"down": {"uv": [50, 40], "uv_size": [13, -4]}
+							}
+						}
+					]
+				},
+				{
+					"name": "bone3",
+					"parent": "head",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{
+							"origin": [0, 26.208, -2.625],
+							"size": [6.825, 0.084, 5.25],
+							"pivot": [0, 26.25, 0],
+							"rotation": [0, 0, -15],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [0.25, 0.25]},
+								"east": {"uv": [0, 0], "uv_size": [0.25, 0.25]},
+								"south": {"uv": [0, 0], "uv_size": [0.25, 0.25]},
+								"west": {"uv": [0, 0], "uv_size": [0.25, 0.25]},
+								"up": {"uv": [53.5, 34.75], "uv_size": [-1.75, -1.25]},
+								"down": {"uv": [52.25, 38.75], "uv_size": [-1.75, -1.25]}
+							}
+						}
+					]
+				},
+				{
+					"name": "bone15",
+					"parent": "head",
+					"pivot": [0, 30, 0],
+					"cubes": [
+						{"origin": [-0.525, 29.8, -0.525], "size": [1.05, 3.55, 1.05], "uv": [50, 32]}
+					]
+				}
+			]
+		}
+	]
+}</script><script id="anim" type="application/json">{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.bloombud.idle": {
+			"animation_length": 2,
+			"loop": true,
+			"bones": {
+				"body": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"1.0": [2, 0, 0],
+						"2.0": [0, 0, 0]
+					}
+				},
+				"head": {
+					"rotation": {
+						"0.0": [0, -4, 0],
+						"1.0": [-2, 4, 0],
+						"2.0": [0, -4, 0]
+					}
+				}
+			}
+		},
+		"attack": {
+			"animation_length": 1,
+			"bones": {
+				"bone6": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 2.5, -5]
+						},
+						"0.5": {
+							"vector": [-15, 0, 0]
+						}
+					}
+				},
+				"bone7": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"1.0": {
+							"vector": [2.5, 0, 0]
+						}
+					},
+					"position": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"1.0": {
+							"vector": [0, 0, 0.75]
+						}
+					}
+				},
+				"bone8": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"1.0": {
+							"vector": [2.5, 0, 0]
+						}
+					},
+					"position": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"1.0": {
+							"vector": [0, 0, 0.5]
+						}
+					}
+				},
+				"bone10": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.5": {
+							"vector": [-24.8243, 0, -102.3961]
+						},
+						"1.0": {
+							"vector": [115.18, -1.62, -102.4]
+						}
+					},
+					"position": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.5": {
+							"vector": [-1, -1.75, 0]
+						},
+						"1.0": {
+							"vector": [-1, -1.75, 0.75]
+						}
+					}
+				},
+				"bone11": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.5": {
+							"vector": [-5, 7.5, 0]
+						},
+						"1.0": {
+							"vector": [0, 0, 0]
+						}
+					}
+				},
+				"bone13": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.25": {
+							"vector": [2.5, 0, 0]
+						}
+					}
+				},
+				"body": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.5": {
+							"vector": [0, 7.5, 0]
+						},
+						"1.0": {
+							"vector": [-2.5, -10, 0]
+						}
+					}
+				},
+				"bone15": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, -5]
+						},
+						"0.5": {
+							"vector": [5, 0, -2.5]
+						},
+						"1.0": {
+							"vector": [-5, 0, 0]
+						}
+					}
+				}
+			}
+		},
+		"walk": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"bone": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.25": {
+							"vector": [-7.5, 0, 0]
+						},
+						"1.0": {
+							"vector": [0, 0, 0]
+						}
+					}
+				},
+				"bone2": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.25": {
+							"vector": [0, 0, -20]
+						},
+						"1.0": {
+							"vector": [0, 0, 0]
+						}
+					}
+				},
+				"bone4": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.25": {
+							"vector": [0, 0, 20]
+						},
+						"1.0": {
+							"vector": [0, 0, 0]
+						}
+					}
+				},
+				"bone6": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.25": {
+							"vector": [7.5, 0, 0]
+						},
+						"1.0": {
+							"vector": [-7.5, 0, 0]
+						}
+					}
+				},
+				"bone7": {
+					"rotation": {
+						"0.0": {
+							"vector": [17.5, 0, 0]
+						},
+						"1.0": {
+							"vector": [-17.5, 0, 0]
+						}
+					}
+				},
+				"bone8": {
+					"rotation": {
+						"0.0": {
+							"vector": [-17.5, 0, 0]
+						},
+						"1.0": {
+							"vector": [17.5, 0, 0]
+						}
+					}
+				},
+				"bone10": {
+					"rotation": {
+						"0.0": {
+							"vector": [17.5, 0, 0]
+						},
+						"1.0": {
+							"vector": [-17.5, 0, 0]
+						}
+					}
+				},
+				"bone11": {
+					"rotation": {
+						"0.0": {
+							"vector": [-17.5, 0, 0]
+						},
+						"1.0": {
+							"vector": [17.5, 0, 0]
+						}
+					}
+				},
+				"bone15": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.25": {
+							"vector": [7.5, 0, 0]
+						},
+						"1.0": {
+							"vector": [-7.5, 0, 0]
+						}
+					}
+				}
+			}
+		},
+		"death": {
+			"animation_length": 1,
+			"bones": {
+				"bone": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.5": {
+							"vector": [7.5, 0, 0]
+						}
+					}
+				},
+				"bone2": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.5": {
+							"vector": [0, 0, 30]
+						}
+					}
+				},
+				"bone4": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.5": {
+							"vector": [0, 0, -30]
+						}
+					}
+				},
+				"bone6": {
+					"rotation": {
+						"0.0": {
+							"vector": [-20, 0, 0]
+						},
+						"0.5": {
+							"vector": [-32.5, 0, 0]
+						},
+						"1.0": {
+							"vector": [40, 0, 0]
+						}
+					},
+					"position": {
+						"0.0": {
+							"vector": [0, -0.25, 1]
+						},
+						"1.0": {
+							"vector": [0, -0.75, -1]
+						}
+					}
+				},
+				"bone7": {
+					"rotation": {
+						"0.0": {
+							"vector": [17.5, 0, 0]
+						},
+						"0.5": {
+							"vector": [55, 0, 0]
+						},
+						"1.0": {
+							"vector": [80, 0, 0]
+						}
+					},
+					"position": {
+						"0.5": {
+							"vector": [0, 0, -2]
+						},
+						"1.0": {
+							"vector": [0, -4.75, -2]
+						}
+					}
+				},
+				"bone8": {
+					"rotation": {
+						"0.0": {
+							"vector": [17.5, 0, 0]
+						},
+						"0.5": {
+							"vector": [55, 0, 0]
+						},
+						"1.0": {
+							"vector": [80, 0, 0]
+						}
+					},
+					"position": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.5": {
+							"vector": [0, 0, -2]
+						},
+						"1.0": {
+							"vector": [0, -4.75, -2]
+						}
+					}
+				},
+				"bone10": {
+					"rotation": {
+						"0.0": {
+							"vector": [45, 0, 0]
+						},
+						"0.5": {
+							"vector": [55, 0, 0]
+						},
+						"1.0": {
+							"vector": [82.5, 0, 0]
+						}
+					},
+					"position": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.5": {
+							"vector": [0, -1, -5.5]
+						},
+						"1.0": {
+							"vector": [0, -14, -12.5]
+						}
+					}
+				},
+				"bone11": {
+					"rotation": {
+						"0.0": {
+							"vector": [45, 0, 0]
+						},
+						"0.5": {
+							"vector": [55, 0, 0]
+						},
+						"1.0": {
+							"vector": [82.5, 0, 0]
+						}
+					},
+					"position": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.5": {
+							"vector": [0, -1, -5.5]
+						},
+						"1.0": {
+							"vector": [0, -14, -12.5]
+						}
+					}
+				},
+				"bone14": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.5": {
+							"vector": [-5, 0, 0]
+						},
+						"1.0": {
+							"vector": [10, 0, 0]
+						}
+					}
+				},
+				"body": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.5": {
+							"vector": [15, 0, 0]
+						},
+						"1.0": {
+							"vector": [85, 0, 0]
+						}
+					},
+					"position": {
+						"0.0": {
+							"vector": [0, 0, -1]
+						},
+						"0.5": {
+							"vector": [0, -1.5, -5]
+						},
+						"1.0": {
+							"vector": [0, -14, -12.5]
+						}
+					}
+				},
+				"head": {
+					"rotation": {
+						"vector": [-5, 0, 0]
+					},
+					"position": {
+						"vector": [0, 0, 0.25]
+					}
+				},
+				"bone15": {
+					"rotation": {
+						"0.0": {
+							"vector": [-20, 0, 0]
+						},
+						"0.5": {
+							"vector": [-30, 0, 0]
+						},
+						"1.0": {
+							"vector": [35, 0, 0]
+						}
+					}
+				}
+			}
+		}
+	}
+}</script><script id="texture" type="text/plain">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</script><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script><script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/controls/OrbitControls.js';
+try{
+const geometry=JSON.parse(document.getElementById('geo').textContent)['minecraft:geometry'][0];
+const animations=JSON.parse(document.getElementById('anim').textContent).animations;
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(900,650);renderer.outputColorSpace=THREE.SRGBColorSpace;
+const view=document.getElementById('view');view.appendChild(renderer.domElement);renderer.domElement.style.width='100%';renderer.domElement.style.height='100%';
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(35,1,.01,100);
+camera.position.set(2.8,2.3,4.6);const orbit=new OrbitControls(camera,renderer.domElement);orbit.target.set(0,1.12,0);orbit.enableDamping=true;orbit.update();
+scene.add(new THREE.HemisphereLight(0xffffff,0x526b63,2));const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(-3,7,5);scene.add(light);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.MeshStandardMaterial({color:0x283b34,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.018;scene.add(ground);
+const grid=new THREE.GridHelper(10,20,0x486458,0x2a4137);grid.position.y=.002;scene.add(grid);
+const tex=new THREE.TextureLoader().load('data:image/png;base64,'+document.getElementById('texture').textContent.trim(),()=>document.getElementById('error').textContent='',undefined,()=>document.getElementById('error').textContent='Falha ao decodificar a textura PNG.');
+tex.magFilter=THREE.NearestFilter;tex.minFilter=THREE.NearestFilter;tex.colorSpace=THREE.SRGBColorSpace;tex.flipY=false;
+const mat=new THREE.MeshStandardMaterial({map:tex,transparent:true,alphaTest:.05,side:THREE.DoubleSide,roughness:1});
+const root=new THREE.Group();scene.add(root);
+const bones=new Map(),definitions=new Map();
+for(const b of geometry.bones){const g=new THREE.Group();g.name=b.name;bones.set(b.name,g);definitions.set(b.name,b)}
+for(const b of geometry.bones){const g=bones.get(b.name),parent=b.parent?bones.get(b.parent):root,pp=b.parent?definitions.get(b.parent).pivot:[0,0,0];g.position.set((b.pivot[0]-pp[0])/16,(b.pivot[1]-pp[1])/16,(b.pivot[2]-pp[2])/16);parent.add(g)}
+const sides=['east','west','up','down','south','north'];
+function rects(c){if(!Array.isArray(c.uv))return c.uv;const [u,v]=c.uv,[w,h,d]=c.size;return {west:{uv:[u,v+d],uv_size:[d,h]},north:{uv:[u+d,v+d],uv_size:[w,h]},east:{uv:[u+d+w,v+d],uv_size:[d,h]},south:{uv:[u+2*d+w,v+d],uv_size:[w,h]},up:{uv:[u+d,v],uv_size:[w,d]},down:{uv:[u+d+w,v],uv_size:[w,-d]}}}
+for(const b of geometry.bones){for(const c of b.cubes||[]){const [w,h,d]=c.size,geo=new THREE.BoxGeometry(w/16,h/16,d/16);const uv=geo.attributes.uv,faces=rects(c);for(let face=0;face<6;face++){const f=faces[sides[face]]||{uv:[0,0],uv_size:[.25,.25]},[u,v]=f.uv,[du,dv]=f.uv_size;const corners=[[0,1],[1,1],[0,0],[1,0]];for(let k=0;k<4;k++){let [a,z]=corners[k];uv.setXY(face*4+k,(u+a*du)/64,1-(v+(1-z)*dv)/64)}}uv.needsUpdate=true;
+const pivot=c.pivot||b.pivot,rotation=c.rotation||[0,0,0];const pivotGroup=new THREE.Group();pivotGroup.position.set((pivot[0]-b.pivot[0])/16,(pivot[1]-b.pivot[1])/16,(pivot[2]-b.pivot[2])/16);pivotGroup.rotation.order='ZYX';pivotGroup.rotation.set(...rotation.map(x=>x*Math.PI/180));bones.get(b.name).add(pivotGroup);
+const mesh=new THREE.Mesh(geo,mat);mesh.position.set((c.origin[0]+w/2-pivot[0])/16,(c.origin[1]+h/2-pivot[1])/16,(c.origin[2]+d/2-pivot[2])/16);pivotGroup.add(mesh)}}
+function keys(value){if(!value)return null;if(Array.isArray(value))return [[0,value]];if(value.vector)return [[0,value.vector]];return Object.entries(value).map(([t,v])=>[+t,Array.isArray(v)?v:v.vector||[0,0,0]]).sort((a,b)=>a[0]-b[0])}
+function sample(value,t){const a=keys(value);if(!a)return [0,0,0];if(t<=a[0][0])return a[0][1];for(let i=1;i<a.length;i++){if(t<=a[i][0]){let q=a[i-1],r=a[i],f=(t-q[0])/(r[0]-q[0]);return q[1].map((v,j)=>v+(r[1][j]-v)*f)}}return a[a.length-1][1]}
+let name='animation.bloombud.idle',time=0,playing=true,speed=1,previous=0;
+function pose(){const anim=animations[name];for(const b of geometry.bones){const group=bones.get(b.name),data=anim.bones?.[b.name]||{},p=sample(data.position,time),r=sample(data.rotation,time),parent=b.parent?definitions.get(b.parent).pivot:[0,0,0];group.position.set((b.pivot[0]-parent[0]+p[0])/16,(b.pivot[1]-parent[1]+p[1])/16,(b.pivot[2]-parent[2]+p[2])/16);group.rotation.order='ZYX';group.rotation.set(r[0]*Math.PI/180,r[1]*Math.PI/180,r[2]*Math.PI/180)}}
+function frame(ms){const dt=previous?Math.min((ms-previous)/1000,.05):0;previous=ms;const a=animations[name];if(playing){time+=dt*speed;if(time>=a.animation_length){if(a.loop)time%=a.animation_length;else{time=a.animation_length;playing=false;document.getElementById('play').textContent='▶ Reproduzir'}}}pose();orbit.update();const width=view.clientWidth,height=view.clientHeight;if(renderer.domElement.width!==Math.round(width*renderer.getPixelRatio())||renderer.domElement.height!==Math.round(height*renderer.getPixelRatio())){renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix()}renderer.render(scene,camera);document.getElementById('seek').value=Math.round(1000*time/a.animation_length);document.getElementById('clock').textContent=time.toFixed(2)+' / '+a.animation_length.toFixed(2)+'s';requestAnimationFrame(frame)}
+document.querySelectorAll('[data-a]').forEach(btn=>btn.onclick=()=>{name=btn.dataset.a;time=0;playing=true;document.getElementById('play').textContent='⏸ Pausar';document.querySelectorAll('[data-a]').forEach(b=>b.classList.toggle('selected',b===btn))});
+document.getElementById('play').onclick=()=>{if(!playing&&time>=animations[name].animation_length)time=0;playing=!playing;document.getElementById('play').textContent=playing?'⏸ Pausar':'▶ Reproduzir'};
+document.getElementById('seek').oninput=e=>{time=+e.target.value/1000*animations[name].animation_length;playing=false;document.getElementById('play').textContent='▶ Reproduzir'};
+document.getElementById('speed').onchange=e=>speed=+e.target.value;
+document.getElementById('reset').onclick=()=>{camera.position.set(2.8,2.3,4.6);orbit.target.set(0,1.12,0);orbit.update()};
+requestAnimationFrame(frame);
+}catch(e){document.getElementById('error').textContent='Erro ao iniciar: '+e.message;console.error(e)}
+</script></body></html>

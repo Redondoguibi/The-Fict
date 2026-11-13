@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "thefict:block/lullaby_pale_stone"
+      },
+      {
+        "model": "thefict:block/lullaby_pale_stone_variation_1"
+      },
+      {
+        "model": "thefict:block/lullaby_pale_stone_variation_2"
+      }
+    ]
+  }
+}

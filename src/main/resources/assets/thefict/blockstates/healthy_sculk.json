@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "thefict:block/healthy_sculk"
+      },
+      {
+        "model": "thefict:block/healthy_sculk_rot90"
+      },
+      {
+        "model": "thefict:block/healthy_sculk_rot180"
+      },
+      {
+        "model": "thefict:block/healthy_sculk_rot270"
+      }
+    ]
+  }
+}

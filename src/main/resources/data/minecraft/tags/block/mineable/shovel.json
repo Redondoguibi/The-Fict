@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "thefict:coral_soil",
+    "thefict:huskland_sand",
+    "thefict:huskland_sediment",
+    "thefict:lullaby_green_grass",
+    "thefict:lullaby_moss",
+    "thefict:lullaby_pink_grass",
+    "thefict:lullaby_soil",
+    "thefict:meadow_coral_ground",
+    "thefict:meadow_pink_soil",
+    "thefict:meadow_teal_grass"
+  ]
+}

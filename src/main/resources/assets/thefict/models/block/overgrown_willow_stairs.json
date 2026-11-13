@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "thefict:block/overgrown_willow_planks",
+    "side": "thefict:block/overgrown_willow_planks",
+    "top": "thefict:block/overgrown_willow_planks"
+  }
+}

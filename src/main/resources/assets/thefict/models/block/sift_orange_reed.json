@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "thefict:block/sift_orange_reed"
+  },
+  "render_type": "minecraft:cutout"
+}

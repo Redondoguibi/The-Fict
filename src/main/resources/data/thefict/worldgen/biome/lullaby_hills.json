@@ -1,0 +1,105 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.75,
+  "downfall": 0.4,
+  "effects": {
+    "fog_color": 5982574,
+    "sky_color": 10256821,
+    "water_color": 4107179,
+    "water_fog_color": 4994666,
+    "music": {
+      "sound": "thefict:music.lullaby_hills",
+      "min_delay": 2600,
+      "max_delay": 8400,
+      "replace_current_music": false
+    },
+    "additions_sound": {
+      "sound": "thefict:ambient.trill",
+      "tick_chance": 0.0007
+    },
+    "particle": {
+      "options": {
+        "type": "thefict:trill_purple"
+      },
+      "probability": 0.003
+    }
+  },
+  "spawners": {
+    "creature": [
+      {
+        "type": "thefict:blub",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "thefict:blub_meadows",
+        "weight": 8,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "thefict:tuner",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "thefict:wobble",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "monster": [
+      {
+        "type": "thefict:sentinel",
+        "weight": 8,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "thefict:sprout",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "thefict:roamroot",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ]
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [
+      "thefict:lullaby_tarn"
+    ],
+    [],
+    [],
+    [
+      "thefict:lullaby_pale_outcrop"
+    ],
+    [],
+    [
+      "thefict:sift_gold_ore"
+    ],
+    [],
+    [
+      "thefict:lullaby_spring"
+    ],
+    [
+      "thefict:lullaby_white_flower",
+      "thefict:sift_glow_grass",
+      "thefict:sift_hills_fungus",
+      "thefict:sift_hills_sculk_sprouts",
+      "thefict:sift_pale_blue_flower",
+      "thefict:lullaby_hills_trees"
+    ]
+  ],
+  "creature_spawn_probability": 0.1
+}

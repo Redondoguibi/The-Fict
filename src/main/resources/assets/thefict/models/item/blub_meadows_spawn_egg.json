@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "thefict:item/blub_meadows_spawn_egg"
+  }
+}

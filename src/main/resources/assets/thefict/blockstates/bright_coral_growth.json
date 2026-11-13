@@ -1,0 +1,54 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "thefict:block/bright_coral_growth"
+      },
+      {
+        "model": "thefict:block/bright_coral_growth_1"
+      },
+      {
+        "model": "thefict:block/bright_coral_growth_2"
+      },
+      {
+        "model": "thefict:block/bright_coral_growth_3"
+      },
+      {
+        "model": "thefict:block/bright_coral_growth_4"
+      },
+      {
+        "model": "thefict:block/bright_coral_growth_5"
+      },
+      {
+        "model": "thefict:block/bright_coral_growth_6"
+      },
+      {
+        "model": "thefict:block/bright_coral_growth_7"
+      },
+      {
+        "model": "thefict:block/bright_coral_growth_8"
+      },
+      {
+        "model": "thefict:block/bright_coral_growth_9"
+      },
+      {
+        "model": "thefict:block/bright_coral_growth_10"
+      },
+      {
+        "model": "thefict:block/bright_coral_growth_11"
+      },
+      {
+        "model": "thefict:block/bright_coral_growth_12"
+      },
+      {
+        "model": "thefict:block/bright_coral_growth_13"
+      },
+      {
+        "model": "thefict:block/bright_coral_growth_14"
+      },
+      {
+        "model": "thefict:block/bright_coral_growth_15"
+      }
+    ]
+  }
+}

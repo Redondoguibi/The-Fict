@@ -1,0 +1,173 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "minecraft:add",
+    "argument1": {
+      "type": "minecraft:mul",
+      "argument1": "thefict:terrain/meadow_weight",
+      "argument2": {
+        "type": "minecraft:add",
+        "argument1": 76,
+        "argument2": {
+          "type": "minecraft:add",
+          "argument1": {
+            "type": "minecraft:mul",
+            "argument1": 20,
+            "argument2": "thefict:terrain/relief"
+          },
+          "argument2": {
+            "type": "minecraft:add",
+            "argument1": {
+              "type": "minecraft:mul",
+              "argument1": 5,
+              "argument2": "thefict:terrain/detail"
+            },
+            "argument2": {
+              "type": "minecraft:spline",
+              "spline": {
+                "coordinate": "thefict:terrain/meadow_basins",
+                "points": [
+                  {
+                    "location": 0.04,
+                    "value": 0,
+                    "derivative": 0
+                  },
+                  {
+                    "location": 0.22,
+                    "value": -4,
+                    "derivative": 0
+                  },
+                  {
+                    "location": 0.41,
+                    "value": -25,
+                    "derivative": 0
+                  },
+                  {
+                    "location": 0.63,
+                    "value": -32,
+                    "derivative": 0
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "argument2": {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "minecraft:mul",
+        "argument1": {
+          "type": "minecraft:add",
+          "argument1": 1,
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": -1,
+            "argument2": {
+              "type": "minecraft:add",
+              "argument1": "thefict:terrain/meadow_weight",
+              "argument2": "thefict:terrain/hills_weight"
+            }
+          }
+        },
+        "argument2": {
+          "type": "minecraft:add",
+          "argument1": 98,
+          "argument2": {
+            "type": "minecraft:add",
+            "argument1": {
+              "type": "minecraft:spline",
+              "spline": {
+                "coordinate": "thefict:terrain/relief",
+                "points": [
+                  {
+                    "location": -0.78,
+                    "value": -23,
+                    "derivative": 0
+                  },
+                  {
+                    "location": -0.53,
+                    "value": -23,
+                    "derivative": 0
+                  },
+                  {
+                    "location": -0.38,
+                    "value": -14,
+                    "derivative": 0
+                  },
+                  {
+                    "location": -0.24,
+                    "value": -14,
+                    "derivative": 0
+                  },
+                  {
+                    "location": -0.11,
+                    "value": -4,
+                    "derivative": 0
+                  },
+                  {
+                    "location": 0.01,
+                    "value": -4,
+                    "derivative": 0
+                  },
+                  {
+                    "location": 0.14,
+                    "value": 7,
+                    "derivative": 0
+                  },
+                  {
+                    "location": 0.28,
+                    "value": 7,
+                    "derivative": 0
+                  },
+                  {
+                    "location": 0.43,
+                    "value": 18,
+                    "derivative": 0
+                  },
+                  {
+                    "location": 0.64,
+                    "value": 18,
+                    "derivative": 0
+                  },
+                  {
+                    "location": 0.78,
+                    "value": 27,
+                    "derivative": 0
+                  }
+                ]
+              }
+            },
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": 4,
+              "argument2": "thefict:terrain/detail"
+            }
+          }
+        }
+      },
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": "thefict:terrain/hills_weight",
+        "argument2": {
+          "type": "minecraft:add",
+          "argument1": 124,
+          "argument2": {
+            "type": "minecraft:add",
+            "argument1": {
+              "type": "minecraft:mul",
+              "argument1": 53,
+              "argument2": "thefict:terrain/relief"
+            },
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": 13,
+              "argument2": "thefict:terrain/detail"
+            }
+          }
+        }
+      }
+    }
+  }
+}

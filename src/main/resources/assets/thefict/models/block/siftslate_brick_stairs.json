@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "thefict:block/siftslate_bricks",
+    "top": "thefict:block/siftslate_bricks",
+    "side": "thefict:block/siftslate_bricks"
+  }
+}

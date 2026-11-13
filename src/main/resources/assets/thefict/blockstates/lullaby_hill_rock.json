@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "thefict:block/lullaby_hill_rock"
+      },
+      {
+        "model": "thefict:block/lullaby_hill_rock_variation_1"
+      },
+      {
+        "model": "thefict:block/lullaby_hill_rock_variation_2"
+      }
+    ]
+  }
+}

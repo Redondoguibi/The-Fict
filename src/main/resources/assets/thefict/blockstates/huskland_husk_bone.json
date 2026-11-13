@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "thefict:block/huskland_husk_bone"
+      },
+      {
+        "model": "thefict:block/huskland_husk_bone_variation_1"
+      },
+      {
+        "model": "thefict:block/huskland_husk_bone_variation_2"
+      }
+    ]
+  }
+}

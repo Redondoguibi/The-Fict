@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "thefict:block/meadow_teal_grass",
+    "side": "thefict:block/meadow_teal_grass_side",
+    "bottom": "thefict:block/meadow_pink_soil",
+    "particle": "thefict:block/meadow_teal_grass_side"
+  }
+}

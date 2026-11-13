@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "thefict:block/dry_healthy_sculk",
+    "side": "thefict:block/dry_healthy_sculk_growth_side",
+    "top": "thefict:block/siftslate_growth_top"
+  },
+  "render_type": "minecraft:cutout"
+}

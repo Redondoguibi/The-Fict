@@ -1,0 +1,1005 @@
+{
+  "the_sift_portal_open": {
+    "sounds": [
+      "thefict:block/sift_portal/open"
+    ],
+    "subtitle": "subtitles.thefict.the_sift_portal_open"
+  },
+  "the_sift_portal_close": {
+    "sounds": [
+      "thefict:block/sift_portal/close"
+    ],
+    "subtitle": "subtitles.thefict.the_sift_portal_close"
+  },
+  "block.sonorous_deepslate.sound_1": {
+    "sounds": [
+      "thefict:block/sonorous/sonorous_deepslate_sound_1"
+    ],
+    "subtitle": "subtitles.thefict.block.sonorous_deepslate.sound_1"
+  },
+  "block.sonorous_deepslate.sound_2": {
+    "sounds": [
+      "thefict:block/sonorous/sonorous_deepslate_sound_2"
+    ],
+    "subtitle": "subtitles.thefict.block.sonorous_deepslate.sound_2"
+  },
+  "block.sonorous_deepslate.sound_3": {
+    "sounds": [
+      "thefict:block/sonorous/sonorous_deepslate_sound_3"
+    ],
+    "subtitle": "subtitles.thefict.block.sonorous_deepslate.sound_3"
+  },
+  "block.sonorous_deepslate.sound_4": {
+    "sounds": [
+      "thefict:block/sonorous/sonorous_deepslate_sound_4"
+    ],
+    "subtitle": "subtitles.thefict.block.sonorous_deepslate.sound_4"
+  },
+  "block.sonorous_deepslate.sound_5": {
+    "sounds": [
+      "thefict:block/sonorous/sonorous_deepslate_sound_5"
+    ],
+    "subtitle": "subtitles.thefict.block.sonorous_deepslate.sound_5"
+  },
+  "block.sonorous_deepslate.sound_6": {
+    "sounds": [
+      "thefict:block/sonorous/sonorous_deepslate_sound_6"
+    ],
+    "subtitle": "subtitles.thefict.block.sonorous_deepslate.sound_6"
+  },
+  "block.sonorous_deepslate.sound_7": {
+    "sounds": [
+      "thefict:block/sonorous/sonorous_deepslate_sound_7"
+    ],
+    "subtitle": "subtitles.thefict.block.sonorous_deepslate.sound_7"
+  },
+  "block.sonorous_deepslate.sound_8": {
+    "sounds": [
+      "thefict:block/sonorous/sonorous_deepslate_sound_8"
+    ],
+    "subtitle": "subtitles.thefict.block.sonorous_deepslate.sound_8"
+  },
+  "entity.singer.ambient": {
+    "sounds": [
+      "thefict:entity/singer/ambient"
+    ],
+    "subtitle": "subtitles.thefict.entity.singer.ambient"
+  },
+  "entity.singer.hurt": {
+    "sounds": [],
+    "subtitle": "subtitles.thefict.entity.singer.hurt"
+  },
+  "entity.singer.death": {
+    "sounds": [],
+    "subtitle": "subtitles.thefict.entity.singer.death"
+  },
+  "entity.singer.step": {
+    "sounds": [],
+    "subtitle": "subtitles.thefict.entity.singer.step"
+  },
+  "entity.echo_golem.ambient": {
+    "sounds": [
+      "thefict:entity/echo_golem/ambient",
+      "thefict:entity/echo_golem/ambient_2",
+      "thefict:entity/echo_golem/ambient_3",
+      "thefict:entity/echo_golem/ambient_4",
+      "thefict:entity/echo_golem/ambient_5",
+      "thefict:entity/echo_golem/ambient_6"
+    ],
+    "subtitle": "subtitles.thefict.entity.echo_golem.ambient"
+  },
+  "entity.echo_golem.hurt": {
+    "sounds": [
+      "thefict:entity/echo_golem/hurt",
+      "thefict:entity/echo_golem/hurt_2"
+    ],
+    "subtitle": "subtitles.thefict.entity.echo_golem.hurt"
+  },
+  "entity.echo_golem.death": {
+    "sounds": [
+      "thefict:entity/echo_golem/death"
+    ],
+    "subtitle": "subtitles.thefict.entity.echo_golem.death"
+  },
+  "entity.echo_golem.step": {
+    "sounds": [
+      "thefict:entity/echo_golem/step",
+      "thefict:entity/echo_golem/step_2",
+      "thefict:entity/echo_golem/step_3",
+      "thefict:entity/echo_golem/step_4",
+      "thefict:entity/echo_golem/step_5"
+    ],
+    "subtitle": "subtitles.thefict.entity.echo_golem.step"
+  },
+  "entity.blub.ambient": {
+    "sounds": [
+      "thefict:entity/blub/ambient",
+      "thefict:entity/blub/ambient_2",
+      "thefict:entity/blub/ambient_3",
+      "thefict:entity/blub/ambient_4",
+      "thefict:entity/blub/ambient_5"
+    ],
+    "subtitle": "subtitles.thefict.entity.blub.ambient"
+  },
+  "entity.blub.hurt": {
+    "sounds": [],
+    "subtitle": "subtitles.thefict.entity.blub.hurt"
+  },
+  "entity.blub.death": {
+    "sounds": [],
+    "subtitle": "subtitles.thefict.entity.blub.death"
+  },
+  "entity.blub.step": {
+    "sounds": [
+      "thefict:entity/blub/step",
+      "thefict:entity/blub/step_2",
+      "thefict:entity/blub/step_3",
+      "thefict:entity/blub/step_4"
+    ],
+    "subtitle": "subtitles.thefict.entity.blub.step"
+  },
+  "entity.nester.ambient": {
+    "sounds": [
+      "thefict:entity/nester/ambient",
+      "thefict:entity/nester/ambient_2",
+      "thefict:entity/nester/ambient_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.nester.ambient"
+  },
+  "entity.nester.hurt": {
+    "sounds": [
+      "thefict:entity/nester/hurt",
+      "thefict:entity/nester/hurt_2",
+      "thefict:entity/nester/hurt_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.nester.hurt"
+  },
+  "entity.nester.death": {
+    "sounds": [
+      "thefict:entity/nester/death",
+      "thefict:entity/nester/death_2",
+      "thefict:entity/nester/death_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.nester.death"
+  },
+  "entity.nester.step": {
+    "sounds": [
+      "thefict:entity/nester/step",
+      "thefict:entity/nester/step_2",
+      "thefict:entity/nester/step_3",
+      "thefict:entity/nester/step_4",
+      "thefict:entity/nester/step_5",
+      "thefict:entity/nester/step_6"
+    ],
+    "subtitle": "subtitles.thefict.entity.nester.step"
+  },
+  "entity.nuzzle.ambient": {
+    "sounds": [
+      "thefict:entity/nuzzle/ambient",
+      "thefict:entity/nuzzle/ambient_2",
+      "thefict:entity/nuzzle/ambient_3",
+      "thefict:entity/nuzzle/ambient_4"
+    ],
+    "subtitle": "subtitles.thefict.entity.nuzzle.ambient"
+  },
+  "entity.nuzzle.hurt": {
+    "sounds": [
+      "thefict:entity/nuzzle/hurt",
+      "thefict:entity/nuzzle/hurt_2",
+      "thefict:entity/nuzzle/hurt_3",
+      "thefict:entity/nuzzle/hurt_4"
+    ],
+    "subtitle": "subtitles.thefict.entity.nuzzle.hurt"
+  },
+  "entity.nuzzle.death": {
+    "sounds": [
+      "thefict:entity/nuzzle/death",
+      "thefict:entity/nuzzle/death_2"
+    ],
+    "subtitle": "subtitles.thefict.entity.nuzzle.death"
+  },
+  "entity.nuzzle.step": {
+    "sounds": [
+      "thefict:entity/nuzzle/step",
+      "thefict:entity/nuzzle/step_2",
+      "thefict:entity/nuzzle/step_3",
+      "thefict:entity/nuzzle/step_4"
+    ],
+    "subtitle": "subtitles.thefict.entity.nuzzle.step"
+  },
+  "entity.pollinator.ambient": {
+    "sounds": [
+      "thefict:entity/pollinator/ambient",
+      "thefict:entity/pollinator/ambient_2",
+      "thefict:entity/pollinator/ambient_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.pollinator.ambient"
+  },
+  "entity.pollinator.hurt": {
+    "sounds": [
+      "thefict:entity/pollinator/hurt",
+      "thefict:entity/pollinator/hurt_2",
+      "thefict:entity/pollinator/hurt_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.pollinator.hurt"
+  },
+  "entity.pollinator.death": {
+    "sounds": [
+      "thefict:entity/pollinator/death",
+      "thefict:entity/pollinator/death_2"
+    ],
+    "subtitle": "subtitles.thefict.entity.pollinator.death"
+  },
+  "entity.pollinator.step": {
+    "sounds": [
+      "thefict:entity/pollinator/step",
+      "thefict:entity/pollinator/step_2",
+      "thefict:entity/pollinator/step_3",
+      "thefict:entity/pollinator/step_4",
+      "thefict:entity/pollinator/step_5",
+      "thefict:entity/pollinator/step_6"
+    ],
+    "subtitle": "subtitles.thefict.entity.pollinator.step"
+  },
+  "entity.scavenger.ambient": {
+    "sounds": [],
+    "subtitle": "subtitles.thefict.entity.scavenger.ambient"
+  },
+  "entity.scavenger.hurt": {
+    "sounds": [
+      "thefict:entity/scavenger/hurt",
+      "thefict:entity/scavenger/hurt_2",
+      "thefict:entity/scavenger/hurt_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.scavenger.hurt"
+  },
+  "entity.scavenger.death": {
+    "sounds": [
+      "thefict:entity/scavenger/death",
+      "thefict:entity/scavenger/death_2",
+      "thefict:entity/scavenger/death_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.scavenger.death"
+  },
+  "entity.scavenger.step": {
+    "sounds": [
+      "thefict:entity/scavenger/step",
+      "thefict:entity/scavenger/step_2"
+    ],
+    "subtitle": "subtitles.thefict.entity.scavenger.step"
+  },
+  "entity.seedling.ambient": {
+    "sounds": [
+      "thefict:entity/seedling/ambient",
+      "thefict:entity/seedling/ambient_2",
+      "thefict:entity/seedling/ambient_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.seedling.ambient"
+  },
+  "entity.seedling.hurt": {
+    "sounds": [
+      "thefict:entity/seedling/hurt",
+      "thefict:entity/seedling/hurt_2",
+      "thefict:entity/seedling/hurt_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.seedling.hurt"
+  },
+  "entity.seedling.death": {
+    "sounds": [
+      "thefict:entity/seedling/death",
+      "thefict:entity/seedling/death_2",
+      "thefict:entity/seedling/death_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.seedling.death"
+  },
+  "entity.seedling.step": {
+    "sounds": [
+      "thefict:entity/seedling/step",
+      "thefict:entity/seedling/step_2",
+      "thefict:entity/seedling/step_3",
+      "thefict:entity/seedling/step_4",
+      "thefict:entity/seedling/step_5"
+    ],
+    "subtitle": "subtitles.thefict.entity.seedling.step"
+  },
+  "entity.slabber.ambient": {
+    "sounds": [
+      "thefict:entity/slabber/ambient",
+      "thefict:entity/slabber/ambient_2",
+      "thefict:entity/slabber/ambient_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.slabber.ambient"
+  },
+  "entity.slabber.hurt": {
+    "sounds": [
+      "thefict:entity/slabber/hurt",
+      "thefict:entity/slabber/hurt_2",
+      "thefict:entity/slabber/hurt_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.slabber.hurt"
+  },
+  "entity.slabber.death": {
+    "sounds": [],
+    "subtitle": "subtitles.thefict.entity.slabber.death"
+  },
+  "entity.slabber.step": {
+    "sounds": [
+      "thefict:entity/slabber/step",
+      "thefict:entity/slabber/step_2",
+      "thefict:entity/slabber/step_3",
+      "thefict:entity/slabber/step_4"
+    ],
+    "subtitle": "subtitles.thefict.entity.slabber.step"
+  },
+  "entity.stalker.ambient": {
+    "sounds": [
+      "thefict:entity/stalker/ambient",
+      "thefict:entity/stalker/ambient_2",
+      "thefict:entity/stalker/ambient_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.stalker.ambient"
+  },
+  "entity.stalker.hurt": {
+    "sounds": [
+      "thefict:entity/stalker/hurt",
+      "thefict:entity/stalker/hurt_2",
+      "thefict:entity/stalker/hurt_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.stalker.hurt"
+  },
+  "entity.stalker.death": {
+    "sounds": [
+      "thefict:entity/stalker/death",
+      "thefict:entity/stalker/death_2"
+    ],
+    "subtitle": "subtitles.thefict.entity.stalker.death"
+  },
+  "entity.stalker.step": {
+    "sounds": [
+      "thefict:entity/stalker/step",
+      "thefict:entity/stalker/step_2",
+      "thefict:entity/stalker/step_3",
+      "thefict:entity/stalker/step_4",
+      "thefict:entity/stalker/step_5"
+    ],
+    "subtitle": "subtitles.thefict.entity.stalker.step"
+  },
+  "entity.lootkin.ambient": {
+    "sounds": [
+      "thefict:entity/lootkin/ambient",
+      "thefict:entity/lootkin/ambient_2",
+      "thefict:entity/lootkin/ambient_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.lootkin.ambient"
+  },
+  "entity.lootkin.hurt": {
+    "sounds": [
+      "thefict:entity/lootkin/hurt",
+      "thefict:entity/lootkin/hurt_2"
+    ],
+    "subtitle": "subtitles.thefict.entity.lootkin.hurt"
+  },
+  "entity.lootkin.death": {
+    "sounds": [
+      "thefict:entity/lootkin/death",
+      "thefict:entity/lootkin/death_2"
+    ],
+    "subtitle": "subtitles.thefict.entity.lootkin.death"
+  },
+  "entity.lootkin.step": {
+    "sounds": [
+      "thefict:entity/lootkin/step",
+      "thefict:entity/lootkin/step_2",
+      "thefict:entity/lootkin/step_3",
+      "thefict:entity/lootkin/step_4"
+    ],
+    "subtitle": "subtitles.thefict.entity.lootkin.step"
+  },
+  "entity.prickle.ambient": {
+    "sounds": [
+      "thefict:entity/prickle/ambient",
+      "thefict:entity/prickle/ambient_2",
+      "thefict:entity/prickle/ambient_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.prickle.ambient"
+  },
+  "entity.prickle.hurt": {
+    "sounds": [
+      "thefict:entity/prickle/hurt",
+      "thefict:entity/prickle/hurt_2",
+      "thefict:entity/prickle/hurt_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.prickle.hurt"
+  },
+  "entity.prickle.death": {
+    "sounds": [
+      "thefict:entity/prickle/death",
+      "thefict:entity/prickle/death_2",
+      "thefict:entity/prickle/death_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.prickle.death"
+  },
+  "entity.prickle.step": {
+    "sounds": [
+      "thefict:entity/prickle/step"
+    ],
+    "subtitle": "subtitles.thefict.entity.prickle.step"
+  },
+  "entity.tuner.ambient": {
+    "sounds": [
+      "thefict:entity/tuner/ambient",
+      "thefict:entity/tuner/ambient_2",
+      "thefict:entity/tuner/ambient_3",
+      "thefict:entity/tuner/ambient_4",
+      "thefict:entity/tuner/ambient_5"
+    ],
+    "subtitle": "subtitles.thefict.entity.tuner.ambient"
+  },
+  "entity.tuner.hurt": {
+    "sounds": [],
+    "subtitle": "subtitles.thefict.entity.tuner.hurt"
+  },
+  "entity.tuner.death": {
+    "sounds": [],
+    "subtitle": "subtitles.thefict.entity.tuner.death"
+  },
+  "entity.tuner.step": {
+    "sounds": [
+      "thefict:entity/tuner/step",
+      "thefict:entity/tuner/step_2",
+      "thefict:entity/tuner/step_3",
+      "thefict:entity/tuner/step_4",
+      "thefict:entity/tuner/step_5"
+    ],
+    "subtitle": "subtitles.thefict.entity.tuner.step"
+  },
+  "entity.wobble.ambient": {
+    "sounds": [
+      "thefict:entity/wobble/ambient",
+      "thefict:entity/wobble/ambient_2",
+      "thefict:entity/wobble/ambient_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.wobble.ambient"
+  },
+  "entity.wobble.hurt": {
+    "sounds": [
+      "thefict:entity/wobble/hurt",
+      "thefict:entity/wobble/hurt_2",
+      "thefict:entity/wobble/hurt_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.wobble.hurt"
+  },
+  "entity.wobble.death": {
+    "sounds": [
+      "thefict:entity/wobble/death",
+      "thefict:entity/wobble/death_2",
+      "thefict:entity/wobble/death_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.wobble.death"
+  },
+  "entity.wobble.step": {
+    "sounds": [
+      "thefict:entity/wobble/step",
+      "thefict:entity/wobble/step_2",
+      "thefict:entity/wobble/step_3",
+      "thefict:entity/wobble/step_4"
+    ],
+    "subtitle": "subtitles.thefict.entity.wobble.step"
+  },
+  "entity.sentinel.ambient": {
+    "sounds": [
+      "thefict:entity/sentinel/ambient",
+      "thefict:entity/sentinel/ambient_2",
+      "thefict:entity/sentinel/ambient_3",
+      "thefict:entity/sentinel/ambient_4"
+    ],
+    "subtitle": "subtitles.thefict.entity.sentinel.ambient"
+  },
+  "entity.sentinel.hurt": {
+    "sounds": [
+      "thefict:entity/sentinel/hurt",
+      "thefict:entity/sentinel/hurt_2",
+      "thefict:entity/sentinel/hurt_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.sentinel.hurt"
+  },
+  "entity.sentinel.death": {
+    "sounds": [
+      "thefict:entity/sentinel/death",
+      "thefict:entity/sentinel/death_2",
+      "thefict:entity/sentinel/death_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.sentinel.death"
+  },
+  "entity.sentinel.step": {
+    "sounds": [
+      "thefict:entity/sentinel/step",
+      "thefict:entity/sentinel/step_2",
+      "thefict:entity/sentinel/step_3",
+      "thefict:entity/sentinel/step_4"
+    ],
+    "subtitle": "subtitles.thefict.entity.sentinel.step"
+  },
+  "entity.sprout.ambient": {
+    "sounds": [
+      "thefict:entity/sprout/ambient",
+      "thefict:entity/sprout/ambient_2",
+      "thefict:entity/sprout/ambient_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.sprout.ambient"
+  },
+  "entity.sprout.hurt": {
+    "sounds": [
+      "thefict:entity/sprout/hurt",
+      "thefict:entity/sprout/hurt_2",
+      "thefict:entity/sprout/hurt_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.sprout.hurt"
+  },
+  "entity.sprout.death": {
+    "sounds": [
+      "thefict:entity/sprout/death",
+      "thefict:entity/sprout/death_2",
+      "thefict:entity/sprout/death_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.sprout.death"
+  },
+  "entity.sprout.step": {
+    "sounds": [
+      "thefict:entity/sprout/step",
+      "thefict:entity/sprout/step_2",
+      "thefict:entity/sprout/step_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.sprout.step"
+  },
+  "entity.bloombud.ambient": {
+    "sounds": [
+      "thefict:entity/bloombud/ambient",
+      "thefict:entity/bloombud/ambient_2",
+      "thefict:entity/bloombud/ambient_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.bloombud.ambient"
+  },
+  "entity.bloombud.hurt": {
+    "sounds": [
+      "thefict:entity/bloombud/hurt",
+      "thefict:entity/bloombud/hurt_2",
+      "thefict:entity/bloombud/hurt_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.bloombud.hurt"
+  },
+  "entity.bloombud.death": {
+    "sounds": [
+      "thefict:entity/bloombud/death",
+      "thefict:entity/bloombud/death_2",
+      "thefict:entity/bloombud/death_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.bloombud.death"
+  },
+  "entity.bloombud.step": {
+    "sounds": [
+      "thefict:entity/bloombud/step",
+      "thefict:entity/bloombud/step_2",
+      "thefict:entity/bloombud/step_3",
+      "thefict:entity/bloombud/step_4",
+      "thefict:entity/bloombud/step_5",
+      "thefict:entity/bloombud/step_6"
+    ],
+    "subtitle": "subtitles.thefict.entity.bloombud.step"
+  },
+  "entity.fusefly.ambient": {
+    "sounds": [
+      "thefict:entity/fusefly/ambient",
+      "thefict:entity/fusefly/ambient_2",
+      "thefict:entity/fusefly/ambient_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.fusefly.ambient"
+  },
+  "entity.fusefly.hurt": {
+    "sounds": [
+      "thefict:entity/fusefly/hurt"
+    ],
+    "subtitle": "subtitles.thefict.entity.fusefly.hurt"
+  },
+  "entity.fusefly.death": {
+    "sounds": [
+      "thefict:entity/fusefly/death"
+    ],
+    "subtitle": "subtitles.thefict.entity.fusefly.death"
+  },
+  "entity.fusefly.step": {
+    "sounds": [
+      "thefict:entity/fusefly/step",
+      "thefict:entity/fusefly/step_2",
+      "thefict:entity/fusefly/step_3",
+      "thefict:entity/fusefly/step_4"
+    ],
+    "subtitle": "subtitles.thefict.entity.fusefly.step"
+  },
+  "entity.hurler.ambient": {
+    "sounds": [
+      "thefict:entity/hurler/ambient",
+      "thefict:entity/hurler/ambient_2",
+      "thefict:entity/hurler/ambient_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.hurler.ambient"
+  },
+  "entity.hurler.hurt": {
+    "sounds": [
+      "thefict:entity/hurler/hurt",
+      "thefict:entity/hurler/hurt_2",
+      "thefict:entity/hurler/hurt_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.hurler.hurt"
+  },
+  "entity.hurler.death": {
+    "sounds": [
+      "thefict:entity/hurler/death",
+      "thefict:entity/hurler/death_2",
+      "thefict:entity/hurler/death_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.hurler.death"
+  },
+  "entity.hurler.step": {
+    "sounds": [
+      "thefict:entity/hurler/step",
+      "thefict:entity/hurler/step_2",
+      "thefict:entity/hurler/step_3",
+      "thefict:entity/hurler/step_4"
+    ],
+    "subtitle": "subtitles.thefict.entity.hurler.step"
+  },
+  "entity.roamroot.ambient": {
+    "sounds": [
+      "thefict:entity/roamroot/ambient",
+      "thefict:entity/roamroot/ambient_2",
+      "thefict:entity/roamroot/ambient_3",
+      "thefict:entity/roamroot/ambient_4"
+    ],
+    "subtitle": "subtitles.thefict.entity.roamroot.ambient"
+  },
+  "entity.roamroot.hurt": {
+    "sounds": [
+      "thefict:entity/roamroot/hurt",
+      "thefict:entity/roamroot/hurt_2",
+      "thefict:entity/roamroot/hurt_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.roamroot.hurt"
+  },
+  "entity.roamroot.death": {
+    "sounds": [
+      "thefict:entity/roamroot/death",
+      "thefict:entity/roamroot/death_2",
+      "thefict:entity/roamroot/death_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.roamroot.death"
+  },
+  "entity.roamroot.step": {
+    "sounds": [
+      "thefict:entity/roamroot/step",
+      "thefict:entity/roamroot/step_2",
+      "thefict:entity/roamroot/step_3",
+      "thefict:entity/roamroot/step_4",
+      "thefict:entity/roamroot/step_5"
+    ],
+    "subtitle": "subtitles.thefict.entity.roamroot.step"
+  },
+  "entity.singer.sing": {
+    "sounds": [
+      "thefict:entity/singer/sing"
+    ],
+    "subtitle": "subtitles.thefict.entity.singer.sing"
+  },
+  "ambient.ichor_bubble": {
+    "sounds": [
+      {
+        "name": "thefict:ambient/ichor_bubble"
+      }
+    ],
+    "subtitle": "subtitles.thefict.ambient.ichor_bubble"
+  },
+  "ambient.ichor_flow": {
+    "sounds": [
+      {
+        "name": "thefict:ambient/ichor_flow"
+      }
+    ],
+    "subtitle": "subtitles.thefict.ambient.ichor_flow"
+  },
+  "ambient.ichor_burn": {
+    "sounds": [
+      {
+        "name": "thefict:ambient/ichor_burn"
+      }
+    ],
+    "subtitle": "subtitles.thefict.ambient.ichor_burn"
+  },
+  "ambient.soul_block_remove": {
+    "sounds": [
+      {
+        "name": "thefict:ambient/soul_block_remove"
+      }
+    ],
+    "subtitle": "subtitles.thefict.ambient.soul_block_remove"
+  },
+  "ambient.soul_block_restore": {
+    "sounds": [
+      {
+        "name": "thefict:ambient/soul_block_restore"
+      }
+    ],
+    "subtitle": "subtitles.thefict.ambient.soul_block_restore"
+  },
+  "ambient.portal_hum": {
+    "sounds": [
+      {
+        "name": "thefict:ambient/portal_hum"
+      }
+    ],
+    "subtitle": "subtitles.thefict.ambient.portal_hum"
+  },
+  "ambient.portal_close_original": {
+    "sounds": [
+      {
+        "name": "thefict:ambient/portal_close_original"
+      }
+    ],
+    "subtitle": "subtitles.thefict.ambient.portal_close_original"
+  },
+  "music.singers_meadow": {
+    "sounds": [
+      {
+        "name": "thefict:music/singers_meadow_ambient_original"
+      }
+    ],
+    "subtitle": "subtitles.thefict.music.singers_meadow"
+  },
+  "music.humbler_huskland": {
+    "sounds": [
+      {
+        "name": "thefict:music/humbler_huskland_ambient_original"
+      }
+    ],
+    "subtitle": "subtitles.thefict.music.humbler_huskland"
+  },
+  "music.lullaby_hills": {
+    "sounds": [
+      {
+        "name": "thefict:music/lullaby_hills_ambient_original"
+      }
+    ],
+    "subtitle": "subtitles.thefict.music.lullaby_hills"
+  },
+  "ambient.trill": {
+    "sounds": [
+      {
+        "name": "thefict:ambient/trill"
+      }
+    ],
+    "subtitle": "subtitles.thefict.ambient.trill"
+  },
+  "entity.scavenger.projectile_windup": {
+    "sounds": [
+      "thefict:entity/scavenger/projectile_windup",
+      "thefict:entity/scavenger/projectile_windup_2",
+      "thefict:entity/scavenger/projectile_windup_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.scavenger.projectile_windup"
+  },
+  "entity.scavenger.projectile_launch": {
+    "sounds": [
+      "thefict:entity/scavenger/projectile_launch",
+      "thefict:entity/scavenger/projectile_launch_2",
+      "thefict:entity/scavenger/projectile_launch_3",
+      "thefict:entity/scavenger/projectile_launch_4"
+    ],
+    "subtitle": "subtitles.thefict.entity.scavenger.projectile_launch"
+  },
+  "entity.scavenger.projectile_impact": {
+    "sounds": [
+      "thefict:entity/scavenger/projectile_impact",
+      "thefict:entity/scavenger/projectile_impact_2"
+    ],
+    "subtitle": "subtitles.thefict.entity.scavenger.projectile_impact"
+  },
+  "entity.sentinel.projectile_windup": {
+    "sounds": [
+      "thefict:entity/sentinel/projectile_windup",
+      "thefict:entity/sentinel/projectile_windup_2",
+      "thefict:entity/sentinel/projectile_windup_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.sentinel.projectile_windup"
+  },
+  "entity.sentinel.projectile_launch": {
+    "sounds": [
+      "thefict:entity/sentinel/projectile_launch",
+      "thefict:entity/sentinel/projectile_launch_2",
+      "thefict:entity/sentinel/projectile_launch_3",
+      "thefict:entity/sentinel/projectile_launch_4"
+    ],
+    "subtitle": "subtitles.thefict.entity.sentinel.projectile_launch"
+  },
+  "entity.sentinel.projectile_impact": {
+    "sounds": [
+      "thefict:entity/sentinel/projectile_impact",
+      "thefict:entity/sentinel/projectile_impact_2",
+      "thefict:entity/sentinel/projectile_impact_3",
+      "thefict:entity/sentinel/projectile_impact_4"
+    ],
+    "subtitle": "subtitles.thefict.entity.sentinel.projectile_impact"
+  },
+  "entity.blub_meadows.ambient": {
+    "sounds": [
+      "thefict:entity/blub_meadows/ambient",
+      "thefict:entity/blub_meadows/ambient_2",
+      "thefict:entity/blub_meadows/ambient_3",
+      "thefict:entity/blub_meadows/ambient_4",
+      "thefict:entity/blub_meadows/ambient_5"
+    ],
+    "subtitle": "subtitles.thefict.entity.blub_meadows.ambient"
+  },
+  "entity.blub_carapace.ambient": {
+    "sounds": [
+      "thefict:entity/blub_carapace/ambient",
+      "thefict:entity/blub_carapace/ambient_2",
+      "thefict:entity/blub_carapace/ambient_3",
+      "thefict:entity/blub_carapace/ambient_4",
+      "thefict:entity/blub_carapace/ambient_5"
+    ],
+    "subtitle": "subtitles.thefict.entity.blub_carapace.ambient"
+  },
+  "entity.pollinator.projectile_windup": {
+    "sounds": [
+      "thefict:entity/pollinator/projectile_windup",
+      "thefict:entity/pollinator/projectile_windup_2",
+      "thefict:entity/pollinator/projectile_windup_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.pollinator.projectile_windup"
+  },
+  "entity.pollinator.projectile_launch": {
+    "sounds": [
+      "thefict:entity/pollinator/projectile_launch",
+      "thefict:entity/pollinator/projectile_launch_2",
+      "thefict:entity/pollinator/projectile_launch_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.pollinator.projectile_launch"
+  },
+  "entity.pollinator.projectile_impact": {
+    "sounds": [
+      "thefict:entity/pollinator/projectile_impact",
+      "thefict:entity/pollinator/projectile_impact_2",
+      "thefict:entity/pollinator/projectile_impact_3",
+      "thefict:entity/pollinator/projectile_impact_4",
+      "thefict:entity/pollinator/projectile_impact_5"
+    ],
+    "subtitle": "subtitles.thefict.entity.pollinator.projectile_impact"
+  },
+  "entity.pollinator.projectile_burst": {
+    "sounds": [
+      "thefict:entity/pollinator/projectile_burst",
+      "thefict:entity/pollinator/projectile_burst_2",
+      "thefict:entity/pollinator/projectile_burst_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.pollinator.projectile_burst"
+  },
+  "entity.hurler.projectile_windup": {
+    "sounds": [
+      "thefict:entity/hurler/projectile_windup",
+      "thefict:entity/hurler/projectile_windup_2",
+      "thefict:entity/hurler/projectile_windup_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.hurler.projectile_windup"
+  },
+  "entity.hurler.projectile_launch": {
+    "sounds": [
+      "thefict:entity/hurler/projectile_launch",
+      "thefict:entity/hurler/projectile_launch_2",
+      "thefict:entity/hurler/projectile_launch_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.hurler.projectile_launch"
+  },
+  "entity.hurler.projectile_impact": {
+    "sounds": [
+      "thefict:entity/hurler/projectile_impact"
+    ],
+    "subtitle": "subtitles.thefict.entity.hurler.projectile_impact"
+  },
+  "entity.roamroot.projectile_windup": {
+    "sounds": [
+      "thefict:entity/roamroot/projectile_windup",
+      "thefict:entity/roamroot/projectile_windup_2",
+      "thefict:entity/roamroot/projectile_windup_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.roamroot.projectile_windup"
+  },
+  "entity.roamroot.projectile_launch": {
+    "sounds": [
+      "thefict:entity/roamroot/projectile_launch",
+      "thefict:entity/roamroot/projectile_launch_2",
+      "thefict:entity/roamroot/projectile_launch_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.roamroot.projectile_launch"
+  },
+  "entity.roamroot.projectile_impact": {
+    "sounds": [
+      "thefict:entity/roamroot/projectile_impact",
+      "thefict:entity/roamroot/projectile_impact_2",
+      "thefict:entity/roamroot/projectile_impact_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.roamroot.projectile_impact"
+  },
+  "entity.fusefly.explode": {
+    "sounds": [
+      "thefict:entity/fusefly/explode"
+    ],
+    "subtitle": "subtitles.thefict.entity.fusefly.explode"
+  },
+  "entity.bloombud.melee_hit": {
+    "sounds": [
+      "thefict:entity/bloombud/melee_hit",
+      "thefict:entity/bloombud/melee_hit_2",
+      "thefict:entity/bloombud/melee_hit_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.bloombud.melee_hit"
+  },
+  "entity.nester.lunge_windup": {
+    "sounds": [
+      "thefict:entity/nester/lunge_windup",
+      "thefict:entity/nester/lunge_windup_2",
+      "thefict:entity/nester/lunge_windup_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.nester.lunge_windup"
+  },
+  "entity.nester.lunge_hit": {
+    "sounds": [
+      "thefict:entity/nester/lunge_hit",
+      "thefict:entity/nester/lunge_hit_2",
+      "thefict:entity/nester/lunge_hit_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.nester.lunge_hit"
+  },
+  "entity.stalker.lunge_windup": {
+    "sounds": [
+      "thefict:entity/stalker/lunge_windup",
+      "thefict:entity/stalker/lunge_windup_2"
+    ],
+    "subtitle": "subtitles.thefict.entity.stalker.lunge_windup"
+  },
+  "entity.stalker.lunge_hit": {
+    "sounds": [
+      "thefict:entity/stalker/lunge_hit",
+      "thefict:entity/stalker/lunge_hit_2"
+    ],
+    "subtitle": "subtitles.thefict.entity.stalker.lunge_hit"
+  },
+  "entity.sprout.support_charge": {
+    "sounds": [
+      "thefict:entity/sprout/support_charge"
+    ],
+    "subtitle": "subtitles.thefict.entity.sprout.support_charge"
+  },
+  "entity.sprout.support_beam": {
+    "sounds": [
+      "thefict:entity/sprout/support_beam",
+      "thefict:entity/sprout/support_beam_2",
+      "thefict:entity/sprout/support_beam_3",
+      "thefict:entity/sprout/support_beam_4",
+      "thefict:entity/sprout/support_beam_5"
+    ],
+    "subtitle": "subtitles.thefict.entity.sprout.support_beam"
+  },
+  "entity.sprout.support_break": {
+    "sounds": [
+      "thefict:entity/sprout/support_break"
+    ],
+    "subtitle": "subtitles.thefict.entity.sprout.support_break"
+  },
+  "entity.blub.jump": {
+    "sounds": [
+      "thefict:entity/blub/jump",
+      "thefict:entity/blub/jump_2",
+      "thefict:entity/blub/jump_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.blub.jump"
+  }
+}

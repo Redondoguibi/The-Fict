@@ -1,0 +1,57 @@
+{
+  "name": "hurler",
+  "original_model": "Enemies (texturas talvez)\\Bonker\\SK_Bonker.glb",
+  "original_texture": "Enemies (texturas talvez)\\Bonker\\T_Bonker.png",
+  "vertices": 1209,
+  "triangles": 1224,
+  "roles": {
+    "idle": "bonker_idle",
+    "walk": "bonker_chase",
+    "action": "bonker_coughup",
+    "hurt": "bonker_staggered"
+  },
+  "clips": {
+    "bonker_chase": {
+      "source": "Enemies (texturas talvez)\\Bonker\\Animations\\Bonker_Chase.glb",
+      "frames": 10,
+      "duration": 0.4,
+      "bytes": 78036
+    },
+    "bonker_coughup": {
+      "source": "Enemies (texturas talvez)\\Bonker\\Animations\\Bonker_CoughUp.glb",
+      "frames": 40,
+      "duration": 1.933333,
+      "bytes": 287340
+    },
+    "bonker_idle": {
+      "source": "Enemies (texturas talvez)\\Bonker\\Animations\\Bonker_Idle.glb",
+      "frames": 161,
+      "duration": 8.0,
+      "bytes": 1114479
+    },
+    "bonker_retreat": {
+      "source": "Enemies (texturas talvez)\\Bonker\\Animations\\Bonker_Retreat.glb",
+      "frames": 10,
+      "duration": 0.4,
+      "bytes": 83232
+    },
+    "bonker_smash": {
+      "source": "Enemies (texturas talvez)\\Bonker\\Animations\\Bonker_Smash.glb",
+      "frames": 40,
+      "duration": 1.933333,
+      "bytes": 273828
+    },
+    "bonker_spawn": {
+      "source": "Enemies (texturas talvez)\\Bonker\\Animations\\Bonker_Spawn.glb",
+      "frames": 5,
+      "duration": 0.166667,
+      "bytes": 12069
+    },
+    "bonker_staggered": {
+      "source": "Enemies (texturas talvez)\\Bonker\\Animations\\Bonker_Staggered.glb",
+      "frames": 35,
+      "duration": 1.666667,
+      "bytes": 286630
+    }
+  }
+}

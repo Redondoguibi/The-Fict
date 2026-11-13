@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "thefict:block/ash_willow_wall_sign",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "thefict:block/ash_willow_wall_sign",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "thefict:block/ash_willow_wall_sign"
+    },
+    "facing=west": {
+      "model": "thefict:block/ash_willow_wall_sign",
+      "y": 90
+    }
+  }
+}

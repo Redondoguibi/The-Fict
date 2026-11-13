@@ -1,0 +1,63 @@
+{
+  "name": "sentinel",
+  "original_model": "Enemies (texturas talvez)\\Sentinels\\CrestedSentinel\\SK_CrestedSentinel.glb",
+  "original_texture": "Enemies (texturas talvez)\\Sentinels\\CrestedSentinel\\..\\Sentinels_Packed\\T_Sentinels_Packed.png",
+  "vertices": 840,
+  "triangles": 838,
+  "roles": {
+    "idle": "crestedsentinel_idle",
+    "walk": "crestedsentinel_walk",
+    "action": "crestedsentinel_attack",
+    "hurt": "crestedsentinel_staggered"
+  },
+  "clips": {
+    "crestedsentinel_attack": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\CrestedSentinel\\Animations\\CrestedSentinel_Attack.glb",
+      "frames": 60,
+      "duration": 2.933333,
+      "bytes": 355092
+    },
+    "crestedsentinel_idle": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\CrestedSentinel\\Animations\\CrestedSentinel_Idle.glb",
+      "frames": 41,
+      "duration": 2.0,
+      "bytes": 168692
+    },
+    "crestedsentinel_idle_aggressive": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\CrestedSentinel\\Animations\\CrestedSentinel_Idle_Aggressive.glb",
+      "frames": 81,
+      "duration": 4.0,
+      "bytes": 486554
+    },
+    "crestedsentinel_novelty": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\CrestedSentinel\\Animations\\CrestedSentinel_Novelty.glb",
+      "frames": 161,
+      "duration": 8.0,
+      "bytes": 781620
+    },
+    "crestedsentinel_run": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\CrestedSentinel\\Animations\\CrestedSentinel_Run.glb",
+      "frames": 11,
+      "duration": 0.466667,
+      "bytes": 57688
+    },
+    "crestedsentinel_spawn": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\CrestedSentinel\\Animations\\CrestedSentinel_Spawn.glb",
+      "frames": 4,
+      "duration": 0.133333,
+      "bytes": 10574
+    },
+    "crestedsentinel_staggered": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\CrestedSentinel\\Animations\\CrestedSentinel_Staggered.glb",
+      "frames": 35,
+      "duration": 1.666667,
+      "bytes": 209062
+    },
+    "crestedsentinel_walk": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\CrestedSentinel\\Animations\\CrestedSentinel_Walk.glb",
+      "frames": 22,
+      "duration": 1.033333,
+      "bytes": 135193
+    }
+  }
+}

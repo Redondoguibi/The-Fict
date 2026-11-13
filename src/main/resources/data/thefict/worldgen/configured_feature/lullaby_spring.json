@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:spring_feature",
+  "config": {
+    "state": {
+      "Name": "minecraft:water"
+    },
+    "requires_block_below": true,
+    "rock_count": 4,
+    "hole_count": 1,
+    "valid_blocks": [
+      "thefict:lullaby_cliff_rock",
+      "thefict:lullaby_hill_rock",
+      "thefict:lullaby_pale_stone"
+    ]
+  }
+}

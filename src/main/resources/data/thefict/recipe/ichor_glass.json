@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "thefict:ichor_reaction_stone"
+    }
+  ],
+  "result": {
+    "id": "thefict:ichor_glass",
+    "count": 2
+  }
+}

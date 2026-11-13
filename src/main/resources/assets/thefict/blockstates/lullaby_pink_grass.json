@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "thefict:block/lullaby_pink_grass"
+      },
+      {
+        "model": "thefict:block/lullaby_pink_grass_variation_1"
+      },
+      {
+        "model": "thefict:block/lullaby_pink_grass_variation_2"
+      }
+    ]
+  }
+}

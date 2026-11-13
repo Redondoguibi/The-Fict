@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thefict:sift_gold_block"
+    }
+  ],
+  "result": {
+    "id": "thefict:sift_gold_ingot",
+    "count": 9
+  }
+}

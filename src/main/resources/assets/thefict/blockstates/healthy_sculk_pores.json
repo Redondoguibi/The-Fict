@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "thefict:block/healthy_sculk_pores"
+      },
+      {
+        "model": "thefict:block/healthy_sculk_pores_rot90"
+      },
+      {
+        "model": "thefict:block/healthy_sculk_pores_rot180"
+      },
+      {
+        "model": "thefict:block/healthy_sculk_pores_rot270"
+      }
+    ]
+  }
+}

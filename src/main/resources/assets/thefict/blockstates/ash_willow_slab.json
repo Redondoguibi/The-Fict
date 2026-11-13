@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "thefict:block/ash_willow_slab"
+    },
+    "type=double": {
+      "model": "thefict:block/ash_willow_planks"
+    },
+    "type=top": {
+      "model": "thefict:block/ash_willow_slab_top"
+    }
+  }
+}

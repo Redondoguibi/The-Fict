@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "thefict:block/dry_healthy_sculk_growth"
+      },
+      {
+        "model": "thefict:block/dry_healthy_sculk_growth",
+        "y": 90
+      },
+      {
+        "model": "thefict:block/dry_healthy_sculk_growth",
+        "y": 180
+      },
+      {
+        "model": "thefict:block/dry_healthy_sculk_growth",
+        "y": 270
+      }
+    ]
+  }
+}

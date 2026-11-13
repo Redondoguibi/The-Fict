@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "thefict:block/lullaby_moss"
+      },
+      {
+        "model": "thefict:block/lullaby_moss_variation_1"
+      },
+      {
+        "model": "thefict:block/lullaby_moss_variation_2"
+      }
+    ]
+  }
+}

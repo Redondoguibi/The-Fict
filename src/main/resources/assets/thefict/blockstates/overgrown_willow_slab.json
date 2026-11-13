@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "thefict:block/overgrown_willow_slab"
+    },
+    "type=double": {
+      "model": "thefict:block/overgrown_willow_planks"
+    },
+    "type=top": {
+      "model": "thefict:block/overgrown_willow_slab_top"
+    }
+  }
+}

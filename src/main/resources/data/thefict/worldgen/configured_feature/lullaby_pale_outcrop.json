@@ -1,0 +1,10 @@
+{
+  "type": "thefict:outcrop",
+  "config": {
+    "state": {
+      "Name": "thefict:lullaby_pale_stone"
+    },
+    "radius": 4,
+    "height": 2
+  }
+}

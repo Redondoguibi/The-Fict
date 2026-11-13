@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "thefict:block/meadow_pink_soil"
+      },
+      {
+        "model": "thefict:block/meadow_pink_soil_variation_1"
+      },
+      {
+        "model": "thefict:block/meadow_pink_soil_variation_2"
+      }
+    ]
+  }
+}

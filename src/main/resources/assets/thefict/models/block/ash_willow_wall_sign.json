@@ -1,0 +1,7 @@
+{
+  "parent": "thefict:block/template_wall_sign",
+  "textures": {
+    "all": "thefict:block/ash_willow_sign",
+    "particle": "thefict:block/ash_willow_planks"
+  }
+}

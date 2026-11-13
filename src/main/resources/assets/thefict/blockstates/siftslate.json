@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "thefict:block/siftslate"
+      },
+      {
+        "model": "thefict:block/siftslate_mirrored"
+      }
+    ]
+  }
+}

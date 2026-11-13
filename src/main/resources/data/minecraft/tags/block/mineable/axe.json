@@ -1,0 +1,32 @@
+{
+  "replace": false,
+  "values": [
+    "thefict:ash_willow_button",
+    "thefict:ash_willow_door",
+    "thefict:ash_willow_fence",
+    "thefict:ash_willow_fence_gate",
+    "thefict:ash_willow_log",
+    "thefict:ash_willow_planks",
+    "thefict:ash_willow_pressure_plate",
+    "thefict:ash_willow_slab",
+    "thefict:ash_willow_stairs",
+    "thefict:ash_willow_trapdoor",
+    "thefict:ash_willow_wood",
+    "thefict:meadow_blue_log",
+    "thefict:overgrown_willow_button",
+    "thefict:overgrown_willow_door",
+    "thefict:overgrown_willow_fence",
+    "thefict:overgrown_willow_fence_gate",
+    "thefict:overgrown_willow_log",
+    "thefict:overgrown_willow_planks",
+    "thefict:overgrown_willow_pressure_plate",
+    "thefict:overgrown_willow_slab",
+    "thefict:overgrown_willow_stairs",
+    "thefict:overgrown_willow_trapdoor",
+    "thefict:overgrown_willow_wood",
+    "thefict:stripped_ash_willow_log",
+    "thefict:stripped_ash_willow_wood",
+    "thefict:stripped_overgrown_willow_log",
+    "thefict:stripped_overgrown_willow_wood"
+  ]
+}

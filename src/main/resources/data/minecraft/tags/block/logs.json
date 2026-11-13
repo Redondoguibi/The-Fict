@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "thefict:ash_willow_log",
+    "thefict:ash_willow_wood",
+    "thefict:meadow_blue_log",
+    "thefict:overgrown_willow_log",
+    "thefict:overgrown_willow_wood",
+    "thefict:stripped_ash_willow_log",
+    "thefict:stripped_ash_willow_wood",
+    "thefict:stripped_overgrown_willow_log",
+    "thefict:stripped_overgrown_willow_wood"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1103
+      },
+      "model": "thefict:item/singer_advancement_icon"
+    }
+  ],
+  "textures": {
+    "layer0": "thefict:item/singer_spawn_egg"
+  }
+}

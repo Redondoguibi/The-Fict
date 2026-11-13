@@ -1,0 +1,4600 @@
+{
+  "format": "thefict_assets_v1",
+  "game": "Minecraft Java 1.21.1",
+  "loader": "NeoForge 21.1.x",
+  "namespace": "thefict",
+  "scope": "RESOURCE_FILES_ONLY; Codex must register/render/synchronize in Java",
+  "excluded_mobs": [
+    "hunter",
+    "trapper",
+    "monarch",
+    "harmonizer",
+    "dartback",
+    "sculk_monstrosity"
+  ],
+  "particle_only": [
+    "trill"
+  ],
+  "entities": [
+    {
+      "id": "thefict:bloombud",
+      "geometry": {
+        "path": "geo/bloombud.geo.json",
+        "sha256": "074363d5192ec8f7674615b7f2930ec1d8dfed0dcf792dd38a2ffd7c441c100a",
+        "origin": "thefict_original_mob_model"
+      },
+      "animation": {
+        "path": "animations/bloombud.animation.json",
+        "sha256": "247608a1f8736df7fd7938c0ad315121997bc669d007f1fdcd0ac7a814fbe1d6",
+        "origin": "thefict_original_mob_model"
+      },
+      "primary_skin": {
+        "path": "textures/entity/bloombud/bloombud.png",
+        "sha256": "23753b7244f52dff3be14902ec373ded57657e1c24aebdd440fed8a2e6421f6e",
+        "origin": "thefict_repaint_reference_researched_entity_uv"
+      },
+      "additional_skins": [],
+      "runtime": "requires_EntityType_and_GeckoLib_renderer",
+      "visual_status": "candidate_not_1to1_MCD2",
+      "status": "model_assets_available"
+    },
+    {
+      "id": "thefict:blub",
+      "geometry": {
+        "path": "geo/blub.geo.json",
+        "sha256": "438a4115d166fe1dc7908f9f880978e85f6db30656bccccddd742c170f734b78",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "animation": {
+        "path": "animations/blub.animation.json",
+        "sha256": "32f51d133f8286b8e864256cef59e48105528851b1eb2250f20057bcb78b48b7",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "primary_skin": {
+        "path": "textures/entity/blub/blub.png",
+        "sha256": "6ad9730d5640ea1c15225a1f7f99cc3637aa6ca7b2920a54a2a4e6b08f56a177",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "additional_skins": [
+        {
+          "path": "textures/entity/blub.png",
+          "sha256": "037daca215a0716f8b066ab3fca1a8614bdab2029cc83c42fddd623596d8b9a9",
+          "origin": "mielon_mit_public_snapshot"
+        }
+      ],
+      "runtime": "requires_EntityType_and_GeckoLib_renderer",
+      "visual_status": "candidate_not_1to1_MCD2",
+      "status": "model_assets_available"
+    },
+    {
+      "id": "thefict:blub_carapace",
+      "geometry": {
+        "path": "geo/blub_carapace.geo.json",
+        "sha256": "431d8905af1491e3e46f84a01b01dbfce36d7593f7b0e7d86076ec4fdecd45d0",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "animation": {
+        "path": "animations/blub_carapace.animation.json",
+        "sha256": "f5b5a42b98e5665d3a5b3361f813ac3b317c74dec81a6ab659d68245fc657005",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "primary_skin": {
+        "path": "textures/entity/blub/blub_carapace.png",
+        "sha256": "b9f43c737fd4c6c69732b067c707d6977473a2ec207abc0dace134ba8da725be",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "additional_skins": [],
+      "runtime": "requires_EntityType_and_GeckoLib_renderer",
+      "visual_status": "candidate_not_1to1_MCD2",
+      "status": "model_assets_available"
+    },
+    {
+      "id": "thefict:blub_meadows",
+      "geometry": {
+        "path": "geo/blub_meadows.geo.json",
+        "sha256": "94d8d5012e86184b39797e74b495fcbe3fc814a438dc531a40d22a5632c1dc80",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "animation": {
+        "path": "animations/blub_meadows.animation.json",
+        "sha256": "4d94fa7d8dd115326f7895a8aae88df66a91afb3d36f113f346b3a4c39736f9d",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "primary_skin": {
+        "path": "textures/entity/blub/blub_meadows.png",
+        "sha256": "ffd64d4d92cf5d528529ae0da757978b4a12c68952b07e383bcdb0289f095304",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "additional_skins": [],
+      "runtime": "requires_EntityType_and_GeckoLib_renderer",
+      "visual_status": "candidate_not_1to1_MCD2",
+      "status": "model_assets_available"
+    },
+    {
+      "id": "thefict:echo_golem",
+      "geometry": {
+        "path": "geo/echo_golem.geo.json",
+        "sha256": "ad7b68f7754b2054609326b38ea78ba6b9b61ab155ceddaab55c1bd51245c211",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "animation": {
+        "path": "animations/echo_golem.animation.json",
+        "sha256": "8bfe2229f2b781fdabcb344fd8fbf31732c896c4e04631c9fa52a102a3a1c79c",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "primary_skin": {
+        "path": "textures/entity/echo_golem/echo_golem.png",
+        "sha256": "8898e2306ccc729d84f2e41c5a502ba70971c915ef3f835b21e19d3faf823146",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "additional_skins": [
+        {
+          "path": "textures/entity/echo_golem.png",
+          "sha256": "fbb2047dc6738a0b4580ea41b719fe69ca6c58ebe7a5e95ff155cd731b4ec100",
+          "origin": "mielon_mit_public_snapshot"
+        }
+      ],
+      "runtime": "requires_EntityType_and_GeckoLib_renderer",
+      "visual_status": "candidate_not_1to1_MCD2",
+      "status": "model_assets_available"
+    },
+    {
+      "id": "thefict:fusefly",
+      "geometry": {
+        "path": "geo/fusefly.geo.json",
+        "sha256": "746b309f30101817874eb58ca34d08a36a3e849b0f90e0e99d4e6a1675f84211",
+        "origin": "thefict_original_mob_model"
+      },
+      "animation": {
+        "path": "animations/fusefly.animation.json",
+        "sha256": "5324466f8bc170285b397b142e7787fdd31cb7b724acfe4dad7b67b791ac2c70",
+        "origin": "thefict_original_mob_model"
+      },
+      "primary_skin": {
+        "path": "textures/entity/fusefly/fusefly.png",
+        "sha256": "3146b139f64e7f0c14fc50ee33586ca163e7eda5e39287d67f91a7cc3a0199aa",
+        "origin": "thefict_repaint_reference_researched_entity_uv"
+      },
+      "additional_skins": [],
+      "runtime": "requires_EntityType_and_GeckoLib_renderer",
+      "visual_status": "candidate_not_1to1_MCD2",
+      "status": "model_assets_available"
+    },
+    {
+      "id": "thefict:hurler",
+      "geometry": {
+        "path": "geo/hurler.geo.json",
+        "sha256": "abd44fb23868bd1e63a390903bfd776c37c9003add18dec4686915a85036d0c2",
+        "origin": "thefict_original_mob_model"
+      },
+      "animation": {
+        "path": "animations/hurler.animation.json",
+        "sha256": "8fea695f40cd792da606dc053822c4fd3d5449fdcf856eaa2b7f0edf78e7fc48",
+        "origin": "thefict_original_mob_model"
+      },
+      "primary_skin": {
+        "path": "textures/entity/hurler/hurler.png",
+        "sha256": "b562f9a7cbebb77cbdc1cad4d63f703388d5121d3b6ff92973cd283ac3dfaa35",
+        "origin": "thefict_repaint_reference_researched_entity_uv"
+      },
+      "additional_skins": [],
+      "runtime": "requires_EntityType_and_GeckoLib_renderer",
+      "visual_status": "candidate_not_1to1_MCD2",
+      "status": "model_assets_available"
+    },
+    {
+      "id": "thefict:lootkin",
+      "geometry": {
+        "path": "geo/lootkin.geo.json",
+        "sha256": "4d6e2679fe3c02bb8c248fba436820f7c38b290a57785357707892d9eae241a7",
+        "origin": "thefict_original_mob_model"
+      },
+      "animation": {
+        "path": "animations/lootkin.animation.json",
+        "sha256": "8377da0cf66153fca2d3435f0014cf63950152b4200a12e0b6ec11635a8b1cae",
+        "origin": "thefict_original_mob_model"
+      },
+      "primary_skin": {
+        "path": "textures/entity/lootkin/lootkin.png",
+        "sha256": "1ec97b5083ffd691b149ec33338b5db88862700ee4f22ba4907b45113be7536c",
+        "origin": "thefict_repaint_reference_researched_entity_uv"
+      },
+      "additional_skins": [],
+      "runtime": "requires_EntityType_and_GeckoLib_renderer",
+      "visual_status": "candidate_not_1to1_MCD2",
+      "status": "model_assets_available"
+    },
+    {
+      "id": "thefict:nester",
+      "geometry": {
+        "path": "geo/nester.geo.json",
+        "sha256": "f487f1c20d11515eb19226fad6364758d338cdf24a828189e4eee4b38a8485d2",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "animation": {
+        "path": "animations/nester.animation.json",
+        "sha256": "0bce25a31b9ac142e195e908917a5996caad960998f0d8ca54fb5d67393da6f0",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "primary_skin": {
+        "path": "textures/entity/nester/nester.png",
+        "sha256": "1c2f4d7e97e27768fa565176e6083e655a074b6c91b85ba3a0709ece90a6e634",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "additional_skins": [],
+      "runtime": "requires_EntityType_and_GeckoLib_renderer",
+      "visual_status": "candidate_not_1to1_MCD2",
+      "status": "model_assets_available"
+    },
+    {
+      "id": "thefict:nuzzle",
+      "geometry": {
+        "path": "geo/nuzzle.geo.json",
+        "sha256": "9ee67fe199fbcc02e845826dd80eadd70ed6390c72765db373c62d6e02d4d10c",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "animation": {
+        "path": "animations/nuzzle.animation.json",
+        "sha256": "6ce9ca6cf4eb296e182c37bfb8e06827a8d091eae222674b7f751576ff6e074f",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "primary_skin": {
+        "path": "textures/entity/nuzzle/nuzzle.png",
+        "sha256": "ee2e46235cf20ad6732751b0338d677e2a0d42471f9b18b3401d0bfbbb56f5c3",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "additional_skins": [],
+      "runtime": "requires_EntityType_and_GeckoLib_renderer",
+      "visual_status": "candidate_not_1to1_MCD2",
+      "status": "model_assets_available"
+    },
+    {
+      "id": "thefict:pollinator",
+      "geometry": {
+        "path": "geo/pollinator.geo.json",
+        "sha256": "30db1dacbd899a3e3cb0d4e9bc9474c7f3c290395995bf35184e7815fdde1901",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "animation": {
+        "path": "animations/pollinator.animation.json",
+        "sha256": "5cd66dcd0866e32d814634026c095f4c7d6a8a569c37c140ccb8a933f230ee3f",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "primary_skin": {
+        "path": "textures/entity/pollinator/pollinator.png",
+        "sha256": "ef44fdc88359dac64d67d62497efc2b1215730c31b22f1fd266036bbe3d3369e",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "additional_skins": [],
+      "runtime": "requires_EntityType_and_GeckoLib_renderer",
+      "visual_status": "candidate_not_1to1_MCD2",
+      "status": "model_assets_available"
+    },
+    {
+      "id": "thefict:pollinator_projectile",
+      "geometry": {
+        "path": "geo/pollinator_projectile.geo.json",
+        "sha256": "cfe01f166a5884857a0d2cadb87200b0f799738e9a29e3d9d31d5f30d017543e",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "animation": {
+        "path": "animations/pollinator_projectile.animation.json",
+        "sha256": "16e05bb7e8b7aef1c95e9c530fd32244c19a5068a0d220bae637a776d0633589",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "primary_skin": {
+        "path": "textures/entity/pollinator/pollinator_projectile.png",
+        "sha256": "7eb49697404e9fee1e4f4e9243e81ec2c442cf53961444e10c9718c557c3ea99",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "additional_skins": [],
+      "runtime": "requires_EntityType_and_GeckoLib_renderer",
+      "visual_status": "candidate_not_1to1_MCD2",
+      "status": "model_assets_available"
+    },
+    {
+      "id": "thefict:prickle",
+      "geometry": {
+        "path": "geo/prickle.geo.json",
+        "sha256": "ae5bd21cecb9619ccb3b48819a80fb021f0e6fb90198c1a3c198118d0fe74908",
+        "origin": "thefict_original_mob_model"
+      },
+      "animation": {
+        "path": "animations/prickle.animation.json",
+        "sha256": "77e494e6d5942a5e7a46f15992665cccdcfdb73ede48cfda439a0d48fff5afd1",
+        "origin": "thefict_original_mob_model"
+      },
+      "primary_skin": {
+        "path": "textures/entity/prickle/prickle.png",
+        "sha256": "84863d5b67038f0b3d7bb6be7bd848a89c67a556074c1d27b1fe7314386c3f16",
+        "origin": "thefict_repaint_reference_researched_entity_uv"
+      },
+      "additional_skins": [],
+      "runtime": "requires_EntityType_and_GeckoLib_renderer",
+      "visual_status": "candidate_not_1to1_MCD2",
+      "status": "model_assets_available"
+    },
+    {
+      "id": "thefict:roamroot",
+      "geometry": {
+        "path": "geo/roamroot.geo.json",
+        "sha256": "c5b9a04230747e2431ab62386a95f929fc6ce19caf103b790a1152243fba088e",
+        "origin": "thefict_original_mob_model"
+      },
+      "animation": {
+        "path": "animations/roamroot.animation.json",
+        "sha256": "36113977d0e8b15d5cd6b799b92c1871ca23ed6251b43f4d19468dc1a9a502ea",
+        "origin": "thefict_original_mob_model"
+      },
+      "primary_skin": {
+        "path": "textures/entity/roamroot/roamroot.png",
+        "sha256": "a5a981459bf794da4c969ff5b92eadf409a55bb0b447be46d242c0dbfd78415a",
+        "origin": "thefict_repaint_reference_researched_entity_uv"
+      },
+      "additional_skins": [],
+      "runtime": "requires_EntityType_and_GeckoLib_renderer",
+      "visual_status": "candidate_not_1to1_MCD2",
+      "status": "model_assets_available"
+    },
+    {
+      "id": "thefict:scavenger",
+      "geometry": {
+        "path": "geo/scavenger.geo.json",
+        "sha256": "f2f60d38ec22e1147e0d6181c26cfa7cd957b428b7cfc880a2f62b4bb8e10164",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "animation": {
+        "path": "animations/scavenger.animation.json",
+        "sha256": "ccef3252d24f9d50505dde06086904f2bc3ab6c2f8b6ef2400bde30dd99dccc2",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "primary_skin": {
+        "path": "textures/entity/scavenger/scavenger.png",
+        "sha256": "8523890f7701538c0d2dd1db96124f59f832e03fc88e3d3390b1dda06e3d5e47",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "additional_skins": [],
+      "runtime": "requires_EntityType_and_GeckoLib_renderer",
+      "visual_status": "candidate_not_1to1_MCD2",
+      "status": "model_assets_available"
+    },
+    {
+      "id": "thefict:seedling",
+      "geometry": {
+        "path": "geo/seedling.geo.json",
+        "sha256": "e824cb1d54b3c3e5d810c4313dc8661be6463807bc5e0f4ea740208ed8d099c0",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "animation": {
+        "path": "animations/seedling.animation.json",
+        "sha256": "88d1f860885334bcbf06a591ed925242a843b7048ec89fc3c8f3bf89d7b43063",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "primary_skin": {
+        "path": "textures/entity/seedling/seedling.png",
+        "sha256": "bbc8d49bf6d417ac3a04777b9b457e8a968f8e1f1a771094e0d29fa0f88bef59",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "additional_skins": [],
+      "runtime": "requires_EntityType_and_GeckoLib_renderer",
+      "visual_status": "candidate_not_1to1_MCD2",
+      "status": "model_assets_available"
+    },
+    {
+      "id": "thefict:sentinel",
+      "geometry": {
+        "path": "geo/sentinel.geo.json",
+        "sha256": "fa523b339b2885be6f8436f0412262dbd12769b2131db1ea8455d64b458c3b3a",
+        "origin": "thefict_original_mob_model"
+      },
+      "animation": {
+        "path": "animations/sentinel.animation.json",
+        "sha256": "8cfe64d51c17932b882819b74f7e7efd8e44f080f8161a9f8d253d67c66826d5",
+        "origin": "thefict_original_mob_model"
+      },
+      "primary_skin": {
+        "path": "textures/entity/sentinel/sentinel.png",
+        "sha256": "49dc16333fb88ea5a0efe7bb5c436ee26e6c01bcb75f3269313542d62fc4abc0",
+        "origin": "thefict_repaint_reference_researched_entity_uv"
+      },
+      "additional_skins": [],
+      "runtime": "requires_EntityType_and_GeckoLib_renderer",
+      "visual_status": "candidate_not_1to1_MCD2",
+      "status": "model_assets_available"
+    },
+    {
+      "id": "thefict:singer",
+      "geometry": {
+        "path": "geo/singer.geo.json",
+        "sha256": "1523729090ee2d66a32837a48738fab8bed2a5dd958b8143e86d401202a6d640",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "animation": {
+        "path": "animations/singer.animation.json",
+        "sha256": "4d7bd9fdecd4cb01239627c5c981bfe372338c24e29d49e214ecf04e2b533d45",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "primary_skin": {
+        "path": "textures/entity/singer/singer.png",
+        "sha256": "8228b870c79f369150ede766e9190324362024199a532a0cee41898d00de9f90",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "additional_skins": [
+        {
+          "path": "textures/entity/singer.png",
+          "sha256": "a616e88d56be848837fffc30a518662171873e1b8f8be06616205bf7c52e31d3",
+          "origin": "mielon_mit_public_snapshot"
+        }
+      ],
+      "runtime": "requires_EntityType_and_GeckoLib_renderer",
+      "visual_status": "candidate_not_1to1_MCD2",
+      "status": "model_assets_available"
+    },
+    {
+      "id": "thefict:slabber",
+      "geometry": {
+        "path": "geo/slabber.geo.json",
+        "sha256": "00fcfb4ae7e85a917012190e0f1d234b4af5b7cb4d56b4c616afe330d7add09f",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "animation": {
+        "path": "animations/slabber.animation.json",
+        "sha256": "84443e62f47d1741d869842f0a171ee307cebd4329774ed107b2f959253f28be",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "primary_skin": {
+        "path": "textures/entity/slabber/slabber.png",
+        "sha256": "8b534b867ada64b3fec95f53491fa09f76bce8db384c0a4d16e8e0eb8f64a307",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "additional_skins": [],
+      "runtime": "requires_EntityType_and_GeckoLib_renderer",
+      "visual_status": "candidate_not_1to1_MCD2",
+      "status": "model_assets_available"
+    },
+    {
+      "id": "thefict:sprout",
+      "geometry": {
+        "path": "geo/sprout.geo.json",
+        "sha256": "5461daf4191af57d9ca8373d4d5d0a94f2b728fb9259468468d71ec15bf6a36d",
+        "origin": "thefict_original_mob_model"
+      },
+      "animation": {
+        "path": "animations/sprout.animation.json",
+        "sha256": "fa4b4e597f10b41a45341dc31c06779a9d34c3167a76075fa8fd2654c04d9c96",
+        "origin": "thefict_original_mob_model"
+      },
+      "primary_skin": {
+        "path": "textures/entity/sprout/sprout.png",
+        "sha256": "434bb8b8364bf600f36de512afa3ab3e4f17bd8d1642691e165844104af02dc6",
+        "origin": "thefict_repaint_reference_researched_entity_uv"
+      },
+      "additional_skins": [],
+      "runtime": "requires_EntityType_and_GeckoLib_renderer",
+      "visual_status": "candidate_not_1to1_MCD2",
+      "status": "model_assets_available"
+    },
+    {
+      "id": "thefict:stalker",
+      "geometry": {
+        "path": "geo/stalker.geo.json",
+        "sha256": "f2c193ab79aa25c992c0eaef34f68f39b653cd01cf6a7227c1ce2932951e68e8",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "animation": {
+        "path": "animations/stalker.animation.json",
+        "sha256": "e2223da2447f832dbdd8d70777ebf2e79939d055db5f5f17e656f0d77da4365c",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "primary_skin": {
+        "path": "textures/entity/stalker/stalker.png",
+        "sha256": "ead885e3525e5f9bdb99bf5517a50b1fba9b00f0e006187b9c6e091df488609b",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "additional_skins": [],
+      "runtime": "requires_EntityType_and_GeckoLib_renderer",
+      "visual_status": "candidate_not_1to1_MCD2",
+      "status": "model_assets_available"
+    },
+    {
+      "id": "thefict:tuner",
+      "geometry": {
+        "path": "geo/tuner.geo.json",
+        "sha256": "0dd4733abce1932b88eb3485ba428d27aab43e0e847e234f1360188002a44141",
+        "origin": "thefict_original_mob_model"
+      },
+      "animation": {
+        "path": "animations/tuner.animation.json",
+        "sha256": "a8bb2d9379c0b92cd69c99a4696944f8a5f9cc7e0e6c910cd2c111c547caddc4",
+        "origin": "thefict_original_mob_model"
+      },
+      "primary_skin": {
+        "path": "textures/entity/tuner/tuner.png",
+        "sha256": "6986969b138278a888e48badd2a0cea68db850c952af34c69f0c598f5d033521",
+        "origin": "thefict_repaint_reference_researched_entity_uv"
+      },
+      "additional_skins": [],
+      "runtime": "requires_EntityType_and_GeckoLib_renderer",
+      "visual_status": "candidate_not_1to1_MCD2",
+      "status": "model_assets_available"
+    },
+    {
+      "id": "thefict:wobble",
+      "geometry": {
+        "path": "geo/wobble.geo.json",
+        "sha256": "838293b86bdf215f3417ae971321136208750bf11af3d75660d68feb8b8b15ba",
+        "origin": "thefict_original_mob_model"
+      },
+      "animation": {
+        "path": "animations/wobble.animation.json",
+        "sha256": "bb0df77c6af622d1908594141747ca46d24691406b3632566dd19ec59868f4b6",
+        "origin": "thefict_original_mob_model"
+      },
+      "primary_skin": {
+        "path": "textures/entity/wobble/wobble.png",
+        "sha256": "85e3d1a01d076a315b340679e020414334acdf36dfcdf55609e39dfaad8eea41",
+        "origin": "thefict_repaint_reference_researched_entity_uv"
+      },
+      "additional_skins": [],
+      "runtime": "requires_EntityType_and_GeckoLib_renderer",
+      "visual_status": "candidate_not_1to1_MCD2",
+      "status": "model_assets_available"
+    },
+    {
+      "id": "thefict:sifter",
+      "geometry": {
+        "path": "geckolib/models/entity/sifter.geo.json",
+        "sha256": "094579fec37cf6b628617c75ee473ca871ff338563ecf448821662c248bb8607",
+        "origin": "mielon_mit_public_snapshot"
+      },
+      "animation": {
+        "path": "geckolib/animations/entity/sifter.animation.json",
+        "sha256": "7eab811aacc676a7b630df753bda946a5e9761c621684a8508c55424d53057b6",
+        "origin": "mielon_mit_public_snapshot"
+      },
+      "primary_skin": {
+        "path": "textures/entity/sifter.png",
+        "sha256": "d7edbb229e69d170d7bc644fec9b76c5400e92248061fa3d2c77352d8d035d9f",
+        "origin": "mielon_mit_public_snapshot"
+      },
+      "runtime": "requires_GeckoLib_legacy_format_verification",
+      "visual_status": "candidate_not_1to1_MCD2",
+      "status": "legacy_only"
+    }
+  ],
+  "particles": [
+    {
+      "id": "thefict:canyon_soul",
+      "definition": {
+        "path": "particles/canyon_soul.json",
+        "sha256": "5e2b0d11b9d66ce62a2358cc09c8353751de0160b52897d0ca9c592747d8f32e",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "textures": [
+        {
+          "path": "textures/particle/soul.png",
+          "sha256": "e57b0b950a505bb3d39618b0c03ef5b9c5778e73077043ace7f5e78bbbcbb560",
+          "origin": "mielon_mit_neoforge_1_21_1"
+        }
+      ]
+    },
+    {
+      "id": "thefict:fuse_ember",
+      "definition": {
+        "path": "particles/fuse_ember.json",
+        "sha256": "83f9ea87e3973cdd3240b92f6a3d99d610030b33c8239d936b927ebdd6eef9fb",
+        "origin": "UNCLASSIFIED"
+      },
+      "textures": [
+        {
+          "path": "textures/particle/fuse_ember_0.png",
+          "sha256": "7b6bfea4e0d5a4c1d3a9f19673b48710739232b40d1be6155e2c0f5630d3a7f9",
+          "origin": "UNCLASSIFIED"
+        },
+        {
+          "path": "textures/particle/fuse_ember_1.png",
+          "sha256": "516e3902c0f041f5acd2e465f8b5dd07b07beb66c9ea4909969bc8a33cd02c4b",
+          "origin": "UNCLASSIFIED"
+        },
+        {
+          "path": "textures/particle/fuse_ember_2.png",
+          "sha256": "7f8ac7946c27c064de30cff26b49c25a774658c55d153100720c1852cf5de884",
+          "origin": "UNCLASSIFIED"
+        }
+      ]
+    },
+    {
+      "id": "thefict:fuse_soot",
+      "definition": {
+        "path": "particles/fuse_soot.json",
+        "sha256": "9f4f4da6c31285f072acbff910eef334dfbb412bf1c95eb83aa23848cc7bbf0f",
+        "origin": "UNCLASSIFIED"
+      },
+      "textures": [
+        {
+          "path": "textures/particle/fuse_soot_0.png",
+          "sha256": "4d90e2fa105eb5220cfb269c281756d81d52f10186208ec4e07dfcb2649acd7d",
+          "origin": "UNCLASSIFIED"
+        },
+        {
+          "path": "textures/particle/fuse_soot_1.png",
+          "sha256": "42fc6a25261c1b26546bcef306f2bcdf99a0e3420284ffa370fe0fb072327c9c",
+          "origin": "UNCLASSIFIED"
+        },
+        {
+          "path": "textures/particle/fuse_soot_2.png",
+          "sha256": "fa3a3453b05bca8717e0c6fd03897fa8c3c7bee0e494cb4f17b9aff965923d6c",
+          "origin": "UNCLASSIFIED"
+        }
+      ]
+    },
+    {
+      "id": "thefict:ichor_bubble",
+      "definition": {
+        "path": "particles/ichor_bubble.json",
+        "sha256": "36c575e853079b9d24a340a5a0c786e7e61de1f8714dc7651de9219e7ee0ecd8",
+        "origin": "mielon_mit_public_snapshot"
+      },
+      "textures": [
+        {
+          "path": "textures/particle/ichor_bubble.png",
+          "sha256": "77d77a20cf5f5ac0d44ac14becff4cc3368db0ddad33c36b0409d166659196ad",
+          "origin": "mielon_mit_public_snapshot"
+        }
+      ]
+    },
+    {
+      "id": "thefict:ichor_drop",
+      "definition": {
+        "path": "particles/ichor_drop.json",
+        "sha256": "c5dd689f2b4b0664a896870b366bf85406c2fdfb4a007be4cdbf6f10c1bc8e07",
+        "origin": "UNCLASSIFIED"
+      },
+      "textures": [
+        {
+          "path": "textures/particle/ichor_drop_0.png",
+          "sha256": "70bc70c1dd47cf6efdecf23f965cb8aa81e3490ba0dfaa95f4c889e325fbe87c",
+          "origin": "UNCLASSIFIED"
+        },
+        {
+          "path": "textures/particle/ichor_drop_1.png",
+          "sha256": "09e9393496389bc3da4405ac485df8484b76f8b7bb5b564f2f2ecdcea80711b1",
+          "origin": "UNCLASSIFIED"
+        },
+        {
+          "path": "textures/particle/ichor_drop_2.png",
+          "sha256": "69952d697aeee6bae1e5ac2d33a03866ced03635ca6a779e25dc61358f234354",
+          "origin": "UNCLASSIFIED"
+        }
+      ]
+    },
+    {
+      "id": "thefict:ichor_rain_splash",
+      "definition": {
+        "path": "particles/ichor_rain_splash.json",
+        "sha256": "58495b29acaa91ce5041cb18d8a221c8dc79992801240b9451d0e2b305cd1768",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "textures": [
+        {
+          "path": "textures/particle/ichor_splash_0.png",
+          "sha256": "17032c63d3dea3ba75f2525c3af6d013e2c4b203b925efefcd9bc2aae7e1499e",
+          "origin": "mielon_mit_public_snapshot"
+        },
+        {
+          "path": "textures/particle/ichor_splash_1.png",
+          "sha256": "afc2c9a230cdc44775de0fd37e7a020add59da3007206dbbd52c7fe4542ec266",
+          "origin": "mielon_mit_public_snapshot"
+        },
+        {
+          "path": "textures/particle/ichor_splash_2.png",
+          "sha256": "92309d103146e7a6dfca4d20c3713c50664057b446937b4465f6b37b65fbb4a1",
+          "origin": "mielon_mit_public_snapshot"
+        },
+        {
+          "path": "textures/particle/ichor_splash_3.png",
+          "sha256": "ba32b4945ea86af5ee7fab9c3af107fe7d5a16279f41b2b0bfa5d2c6431a32c2",
+          "origin": "mielon_mit_public_snapshot"
+        }
+      ]
+    },
+    {
+      "id": "thefict:ichor_soul_body",
+      "definition": {
+        "path": "particles/ichor_soul_body.json",
+        "sha256": "f63957ccf1b7e5a41220c8c03aa1fdde3916a6299c53c9730a8e2479a4fa4674",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "textures": [
+        {
+          "path": "textures/particle/ichor_soul.png",
+          "sha256": "86e0eb204a3032ee9ebe98b586db5bf5f4cd7aaba4e4797377bef49724e36e83",
+          "origin": "mielon_mit_neoforge_1_21_1"
+        }
+      ]
+    },
+    {
+      "id": "thefict:ichor_soul_rising",
+      "definition": {
+        "path": "particles/ichor_soul_rising.json",
+        "sha256": "f63957ccf1b7e5a41220c8c03aa1fdde3916a6299c53c9730a8e2479a4fa4674",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "textures": [
+        {
+          "path": "textures/particle/ichor_soul.png",
+          "sha256": "86e0eb204a3032ee9ebe98b586db5bf5f4cd7aaba4e4797377bef49724e36e83",
+          "origin": "mielon_mit_neoforge_1_21_1"
+        }
+      ]
+    },
+    {
+      "id": "thefict:ichor_soul_surface",
+      "definition": {
+        "path": "particles/ichor_soul_surface.json",
+        "sha256": "f63957ccf1b7e5a41220c8c03aa1fdde3916a6299c53c9730a8e2479a4fa4674",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "textures": [
+        {
+          "path": "textures/particle/ichor_soul.png",
+          "sha256": "86e0eb204a3032ee9ebe98b586db5bf5f4cd7aaba4e4797377bef49724e36e83",
+          "origin": "mielon_mit_neoforge_1_21_1"
+        }
+      ]
+    },
+    {
+      "id": "thefict:ichor_splash",
+      "definition": {
+        "path": "particles/ichor_splash.json",
+        "sha256": "58495b29acaa91ce5041cb18d8a221c8dc79992801240b9451d0e2b305cd1768",
+        "origin": "mielon_mit_public_snapshot"
+      },
+      "textures": [
+        {
+          "path": "textures/particle/ichor_splash_0.png",
+          "sha256": "17032c63d3dea3ba75f2525c3af6d013e2c4b203b925efefcd9bc2aae7e1499e",
+          "origin": "mielon_mit_public_snapshot"
+        },
+        {
+          "path": "textures/particle/ichor_splash_1.png",
+          "sha256": "afc2c9a230cdc44775de0fd37e7a020add59da3007206dbbd52c7fe4542ec266",
+          "origin": "mielon_mit_public_snapshot"
+        },
+        {
+          "path": "textures/particle/ichor_splash_2.png",
+          "sha256": "92309d103146e7a6dfca4d20c3713c50664057b446937b4465f6b37b65fbb4a1",
+          "origin": "mielon_mit_public_snapshot"
+        },
+        {
+          "path": "textures/particle/ichor_splash_3.png",
+          "sha256": "ba32b4945ea86af5ee7fab9c3af107fe7d5a16279f41b2b0bfa5d2c6431a32c2",
+          "origin": "mielon_mit_public_snapshot"
+        }
+      ]
+    },
+    {
+      "id": "thefict:ichor_surface_mist",
+      "definition": {
+        "path": "particles/ichor_surface_mist.json",
+        "sha256": "79cb23778129f82bba77f15d3a165914b1443cf21e0caa5139bfff10374a6b9f",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "textures": []
+    },
+    {
+      "id": "thefict:sculk_flake",
+      "definition": {
+        "path": "particles/sculk_flake.json",
+        "sha256": "8e926a055fb6e584b2d34fe3b95a2c8b067249252061aca35a4ad52b7270a097",
+        "origin": "UNCLASSIFIED"
+      },
+      "textures": [
+        {
+          "path": "textures/particle/sculk_flake_0.png",
+          "sha256": "914356dfe76b1268df02f2e925fe53194b14bcd27e28f6c2d0dacb906523bce5",
+          "origin": "UNCLASSIFIED"
+        },
+        {
+          "path": "textures/particle/sculk_flake_1.png",
+          "sha256": "268f57a69f08ddf1a12668e0fd9b18313ca1440c7c88711a9d742b9b1946ada4",
+          "origin": "UNCLASSIFIED"
+        },
+        {
+          "path": "textures/particle/sculk_flake_2.png",
+          "sha256": "ff1b4664bdfa3b215ca11b69d3eb67337601467e129a1d4327d62df85090ea34",
+          "origin": "UNCLASSIFIED"
+        }
+      ]
+    },
+    {
+      "id": "thefict:sift_note",
+      "definition": {
+        "path": "particles/sift_note.json",
+        "sha256": "b3c702dbc424761ceb3dc9974570f97b9b7f630a4ac04eedadab8ec00b44551a",
+        "origin": "mielon_mit_public_snapshot"
+      },
+      "textures": [
+        {
+          "path": "textures/particle/sift_note.png",
+          "sha256": "a4489bed79f17a0ab1010de851554df2bb7fe0584fd788dfb241e058283abb3e",
+          "origin": "mielon_mit_public_snapshot"
+        }
+      ]
+    },
+    {
+      "id": "thefict:sift_parallax",
+      "definition": {
+        "path": "particles/sift_parallax.json",
+        "sha256": "fde687eef57cacab2faa38724cdad4d157772ea03c47ab41b748095ae6180982",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "textures": [
+        {
+          "path": "textures/particle/sift_portal_fragment.png",
+          "sha256": "d5a51b6aed15684ec8c123e30fe5703155359d6543b6d7b47cb5766ef44939de",
+          "origin": "mielon_mit_neoforge_1_21_1"
+        }
+      ]
+    },
+    {
+      "id": "thefict:sift_portal_mist",
+      "definition": {
+        "path": "particles/sift_portal_mist.json",
+        "sha256": "ab4ad3a8c26e770911a873fb78313889493c9371de6c7676c6cc3c0c92a4b7bd",
+        "origin": "UNCLASSIFIED"
+      },
+      "textures": [
+        {
+          "path": "textures/particle/sift_portal_mist.png",
+          "sha256": "1368d54513f479f20dcb955742af1eafa6f0eee8613122f56bb1d9e2206a0bca",
+          "origin": "mielon_mit_public_snapshot"
+        }
+      ]
+    },
+    {
+      "id": "thefict:singer_sound_wave",
+      "definition": {
+        "path": "particles/singer_sound_wave.json",
+        "sha256": "84737ac0f9ced09e3dec245ddacfb1d085e91cc179906408cb4875b304ff4e67",
+        "origin": "mielon_mit_public_snapshot"
+      },
+      "textures": [
+        {
+          "path": "textures/particle/sound_wave.png",
+          "sha256": "64e4c6c8192269dced1dfafad75786589bd3ae0f2ef619366130905f796d550f",
+          "origin": "mielon_mit_public_snapshot"
+        }
+      ]
+    },
+    {
+      "id": "thefict:soul_fragment",
+      "definition": {
+        "path": "particles/soul_fragment.json",
+        "sha256": "5e2b0d11b9d66ce62a2358cc09c8353751de0160b52897d0ca9c592747d8f32e",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "textures": [
+        {
+          "path": "textures/particle/soul.png",
+          "sha256": "e57b0b950a505bb3d39618b0c03ef5b9c5778e73077043ace7f5e78bbbcbb560",
+          "origin": "mielon_mit_neoforge_1_21_1"
+        }
+      ]
+    },
+    {
+      "id": "thefict:sound_wave",
+      "definition": {
+        "path": "particles/sound_wave.json",
+        "sha256": "84737ac0f9ced09e3dec245ddacfb1d085e91cc179906408cb4875b304ff4e67",
+        "origin": "mielon_mit_public_snapshot"
+      },
+      "textures": [
+        {
+          "path": "textures/particle/sound_wave.png",
+          "sha256": "64e4c6c8192269dced1dfafad75786589bd3ae0f2ef619366130905f796d550f",
+          "origin": "mielon_mit_public_snapshot"
+        }
+      ]
+    },
+    {
+      "id": "thefict:sprout_pollen",
+      "definition": {
+        "path": "particles/sprout_pollen.json",
+        "sha256": "8e95490297b24924a8b38767524e31cd176139413f13ca2f3a8129b19a10ed24",
+        "origin": "UNCLASSIFIED"
+      },
+      "textures": [
+        {
+          "path": "textures/particle/sprout_pollen_0.png",
+          "sha256": "fc1392202e9cdfb38e2b961b14df09c677aa5db642bc8bc881da6a4c084b2244",
+          "origin": "UNCLASSIFIED"
+        },
+        {
+          "path": "textures/particle/sprout_pollen_1.png",
+          "sha256": "740a9caeb2cc55d9ecd8c2546abefc330d70801b7a354aae72591937bde826e3",
+          "origin": "UNCLASSIFIED"
+        },
+        {
+          "path": "textures/particle/sprout_pollen_2.png",
+          "sha256": "35e352af5c9fc131362ce0d9e9d548e2cddb7d287cdf853395944bc408dbb6f7",
+          "origin": "UNCLASSIFIED"
+        }
+      ]
+    },
+    {
+      "id": "thefict:trill_blue",
+      "definition": {
+        "path": "particles/trill_blue.json",
+        "sha256": "6b1f19db51e37d87ea702122806b34ccfcb5998ae2c8c70cc68df9ac8209cd2a",
+        "origin": "thefict_original_ambient_trill"
+      },
+      "textures": [
+        {
+          "path": "textures/particle/trill_blue.png",
+          "sha256": "8f14bd4583132ea0bca8d09f15f948a5b8f5054fbd0d47379ab8db445c25c69c",
+          "origin": "thefict_original_ambient_trill"
+        }
+      ]
+    },
+    {
+      "id": "thefict:trill_purple",
+      "definition": {
+        "path": "particles/trill_purple.json",
+        "sha256": "3cc99693aa186817425165eda6e7c4317119111afd9f1103706313e0d3726ec7",
+        "origin": "thefict_original_ambient_trill"
+      },
+      "textures": [
+        {
+          "path": "textures/particle/trill_purple.png",
+          "sha256": "e76a137701fa8ceda9d043e3d41f6abaf903915fc13c8554e8501bd78c167893",
+          "origin": "thefict_original_ambient_trill"
+        }
+      ]
+    },
+    {
+      "id": "thefict:trill_yellow",
+      "definition": {
+        "path": "particles/trill_yellow.json",
+        "sha256": "d99131fc279f4ed29844794d20e7f2f1b0a55553fbaec80ee2820911025e8664",
+        "origin": "thefict_original_ambient_trill"
+      },
+      "textures": [
+        {
+          "path": "textures/particle/trill_yellow.png",
+          "sha256": "4609b7d0d78d9db5720596cdaed12a3f88113b0c14af81bf1b5bad0f0ff2079c",
+          "origin": "thefict_original_ambient_trill"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "thefict:ash_willow_button",
+      "blockstate": {
+        "path": "blockstates/ash_willow_button.json",
+        "sha256": "c480f1125324c9d1e44d2e5c7b37433cab0dc08bd7648caeb8fed9e5daf2da2f",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/ash_willow_button.json",
+        "sha256": "0f0f07a1bf7adc7ab069b8c60ec2fe76935ef68d11902ddbc0466fe42046e265",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:ash_willow_door",
+      "blockstate": {
+        "path": "blockstates/ash_willow_door.json",
+        "sha256": "70e4dc5e36fc141465cd106add1d05b05d84054a7651a3064d25cbba7d2f4545",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": null,
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:ash_willow_fence",
+      "blockstate": {
+        "path": "blockstates/ash_willow_fence.json",
+        "sha256": "4cdd59460b6046887fd95f71fe4f3ed8f3ad32ef4b66961256963211d0ad8d9f",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": null,
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:ash_willow_fence_gate",
+      "blockstate": {
+        "path": "blockstates/ash_willow_fence_gate.json",
+        "sha256": "8deee2006ea52534c256ea5a710019b512b0be251de1094f7f5123d6afcebef0",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/ash_willow_fence_gate.json",
+        "sha256": "0ac93945717ef941638e7d0b382e4fb7e817c1102d72fb2d2c65109578850f89",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:ash_willow_foliage",
+      "blockstate": {
+        "path": "blockstates/ash_willow_foliage.json",
+        "sha256": "d768c480d04f682fcea73eca797fd44beacf9582bb14900a7b775ef6c6f9fb8f",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/ash_willow_foliage.json",
+        "sha256": "073df12ff87a2934a04dbfa66b488580cefda29c35788412184b8ecd50221251",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/ash_willow_foliage.png",
+        "sha256": "396d89551c37acba323d5659e0a7aafe62c3a31fd8c30282aafcaeee9d27001f",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:ash_willow_hanging_sign",
+      "blockstate": {
+        "path": "blockstates/ash_willow_hanging_sign.json",
+        "sha256": "a07bda598653f1195020f286415c3960a7a78c802666971bbb3eb3e026300d2f",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": null,
+      "texture": {
+        "path": "textures/block/ash_willow_hanging_sign.png",
+        "sha256": "acd8bd5922190d4d56712a98c8547a9053c85141e92909bb4fcb56169b75a2f2",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:ash_willow_log",
+      "blockstate": {
+        "path": "blockstates/ash_willow_log.json",
+        "sha256": "03fa2eb849ec7199f24ba7f82d3d23beacb9c685b831949026e35c6e2e190bcb",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/ash_willow_log.json",
+        "sha256": "2d737c393813413469b0a96f78c2a7f1b1315b0d0f11e87e22777c33295fd753",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/ash_willow_log.png",
+        "sha256": "baf87ed2c9181ba9903fe0c88b35c802496c596acac5a3202a0a7d3e225f76de",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:ash_willow_planks",
+      "blockstate": {
+        "path": "blockstates/ash_willow_planks.json",
+        "sha256": "0bc9f76e7759aaa13f154ce6e5fd8e38f553501adae22f6344055ef762eac54d",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/ash_willow_planks.json",
+        "sha256": "17353367615901a0eb45f3e803c4f59c7f279b7cbcaedffdf54f8df92291bc05",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/ash_willow_planks.png",
+        "sha256": "6af8f7cf90150e60dcbecf01d935fce3e7e20e851b169a09d17137d11276bc2b",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:ash_willow_pressure_plate",
+      "blockstate": {
+        "path": "blockstates/ash_willow_pressure_plate.json",
+        "sha256": "2f8d8b04d1bf92e6b6712096eaa1e4a02ad897a7650a1c967047b3e1c5276fcf",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/ash_willow_pressure_plate.json",
+        "sha256": "5d4c6cc3209ac678a5962ec222d0c0baf110561ad72114260e2a3cade75e625d",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:ash_willow_sapling",
+      "blockstate": {
+        "path": "blockstates/ash_willow_sapling.json",
+        "sha256": "9a2ed62e50360bbc850589c178fbc91a3fee0dad8593933856809004925cfa14",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/ash_willow_sapling.json",
+        "sha256": "c8e4d668933422b78e1261027ea34bd65fb0e612e0ab0b8d9d9aeeeb40685da6",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/ash_willow_sapling.png",
+        "sha256": "768b929c931acd5a568e0316f8b41e47496af9d8bd8f14565fb185078b4b65b9",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:ash_willow_sign",
+      "blockstate": {
+        "path": "blockstates/ash_willow_sign.json",
+        "sha256": "0e87d1af7cc6db7a59c80fa99a3f767cfee2f65616d7db8f35120c50a2e42704",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": null,
+      "texture": {
+        "path": "textures/block/ash_willow_sign.png",
+        "sha256": "7df0d19e25680bf96e081deedb1607860ee28050be89c41adce86633157d954a",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:ash_willow_slab",
+      "blockstate": {
+        "path": "blockstates/ash_willow_slab.json",
+        "sha256": "e1f0a96d0d4498aca1e7d9361902e7b32b2590be7d7578eeb4a6f2dff647289b",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/ash_willow_slab.json",
+        "sha256": "0380963bbf5d9c1080f1c2e5c7fa810123877955977818b2a411edd8e6243267",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:ash_willow_stairs",
+      "blockstate": {
+        "path": "blockstates/ash_willow_stairs.json",
+        "sha256": "d03a02b25c28e4d1469e1335fb0f12fae23f9d535bd6dbe2ed1e7b1d3d2d289a",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/ash_willow_stairs.json",
+        "sha256": "b351c8f952d462d43e3337805ab34ef9eb19d2eb8beb823332c4d106dc5f34bd",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:ash_willow_trapdoor",
+      "blockstate": {
+        "path": "blockstates/ash_willow_trapdoor.json",
+        "sha256": "80f20bfd38e91f1024e966141fe442a2ec64d882f13cb38538da8d74976552cd",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": null,
+      "texture": {
+        "path": "textures/block/ash_willow_trapdoor.png",
+        "sha256": "253af42a115da3433714f918522c7bb93d42804c75ddea2a4c2f85003c5e4750",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:ash_willow_vines",
+      "blockstate": {
+        "path": "blockstates/ash_willow_vines.json",
+        "sha256": "416005c9a7fba6367b96b19b408046866f2b2a02d79bfe0ede1353db11f885fa",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/ash_willow_vines.json",
+        "sha256": "c13b8a1dec4c6edbe813738f9ebf1fd1950e7ea12650891176d8a7f9ce43dce4",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/ash_willow_vines.png",
+        "sha256": "dc056d061cef21d2c94403588a60d80a9b9952071f47799c6fd708deaf451781",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:ash_willow_vines_plant",
+      "blockstate": {
+        "path": "blockstates/ash_willow_vines_plant.json",
+        "sha256": "980bbde04f5dcb3836b76b4b6efc5590a384cfc620588c4807b0bd9a4a1795f3",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": null,
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:ash_willow_wall_hanging_sign",
+      "blockstate": {
+        "path": "blockstates/ash_willow_wall_hanging_sign.json",
+        "sha256": "ffeb5c94991407ad4ca480414b98c439b98643b1899210cac748ae86946265c3",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/ash_willow_wall_hanging_sign.json",
+        "sha256": "b60f9e7d2861bbef9b39c4be3262e12f8f0bcadf49f20ee7d336e37612446544",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:ash_willow_wall_sign",
+      "blockstate": {
+        "path": "blockstates/ash_willow_wall_sign.json",
+        "sha256": "650f6ba3701b26d90032db3672bd719280fb72ffb601cc7cfdf5744e671f0b99",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/ash_willow_wall_sign.json",
+        "sha256": "db716c08ae1bea4b59c3df510385b0565fce1d0a10e0b449ec29f4548083dac4",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:ash_willow_wood",
+      "blockstate": {
+        "path": "blockstates/ash_willow_wood.json",
+        "sha256": "689e08b894509722c1bb8773f2940089913837d48e988e14c3b3b39069d4f5ae",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/ash_willow_wood.json",
+        "sha256": "6c5325a750d80ff4ef35d0e27b896e37f9281921bc22cf809b910315f9d67130",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:blue_saucer_bloom",
+      "blockstate": {
+        "path": "blockstates/blue_saucer_bloom.json",
+        "sha256": "5bd0c83c480e3000f0247b8ba9abdb0915fa3508b16aa5d5bb7e27416075564c",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/blue_saucer_bloom.json",
+        "sha256": "27a4eaaf682102158a9f4db4ed20675d3309318cc1e59d4e6ca90fad53d71a6d",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/blue_saucer_bloom.png",
+        "sha256": "79aaa395bf1f51ce44d800d7ad65370bef383f45ad945988c75caf75959c177e",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:bright_coral_bush",
+      "blockstate": {
+        "path": "blockstates/bright_coral_bush.json",
+        "sha256": "16d4b38afe620c9987c275de64436a34c77f1cbc4574defb6a553b1edbc1b167",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/bright_coral_bush.json",
+        "sha256": "eee1eb6d254e6cbbc56cd8bc83ea0340d265197824cbe6aae015bb076c5da41a",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/bright_coral_bush.png",
+        "sha256": "fc1c942eded69bb707231eea511c289d1a347e99fc4e877b230b8ccf0e1747e7",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:bright_coral_growth",
+      "blockstate": {
+        "path": "blockstates/bright_coral_growth.json",
+        "sha256": "f41d7d5fcac0024c1645d4a12c5afebe173e8b758899e6d40d97ddf02da48f48",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/bright_coral_growth.json",
+        "sha256": "7df12cfb08c480b80031f54ccdff2edd3750593004a00719fd876e06b05fb753",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/bright_coral_growth.png",
+        "sha256": "00a656ccf3adf82dd68ea7947f329f0ddc810b035ca5ac38644a55a4d8b9d45f",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:chiseled_siftslate",
+      "blockstate": {
+        "path": "blockstates/chiseled_siftslate.json",
+        "sha256": "985c2025681059bb98607e5c2203946527154d763c57e974e3ac6bf2b1ee08a7",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/chiseled_siftslate.json",
+        "sha256": "c86db56dc4798b65c29a63076e8aadd6aad1bd2a74093a4cb8c75c317f948ed7",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/chiseled_siftslate.png",
+        "sha256": "92dc01a3013d3224bef6933ffb19b4c635a668f396bca1c957c2d203b14c1000",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:cobbled_siftslate",
+      "blockstate": {
+        "path": "blockstates/cobbled_siftslate.json",
+        "sha256": "ed4d8c5f2e0b3a0209629dc8aae42af091b6602910f6bc185754e46c677c4cf0",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/cobbled_siftslate.json",
+        "sha256": "2b9439d45b058f66bd908ef27d11c2738f8c621a577caa2dfa27f643756a9e50",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/cobbled_siftslate.png",
+        "sha256": "35cf9d7e48b74ec394e183ffa07d4b4cb31738d805873b64114bba79a209f5df",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:cobbled_siftslate_slab",
+      "blockstate": {
+        "path": "blockstates/cobbled_siftslate_slab.json",
+        "sha256": "93550d9f254faf1aee4f2fdeec6bb3bc46d0a12f43e29a159bbebec6e98f6468",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/cobbled_siftslate_slab.json",
+        "sha256": "f059483c61270620d943bb5df03919b3f9c08ff3c610f95fde3770bc8cfded1c",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:cobbled_siftslate_stairs",
+      "blockstate": {
+        "path": "blockstates/cobbled_siftslate_stairs.json",
+        "sha256": "ce875e29c0d0290de45ea1b504812d153688df8d0b5cdce1680f29048990565d",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/cobbled_siftslate_stairs.json",
+        "sha256": "6d32eba8178bded7100187d436d4080b6eb7566f6c7cfc38c5149aa0e2582242",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:cobbled_siftslate_wall",
+      "blockstate": {
+        "path": "blockstates/cobbled_siftslate_wall.json",
+        "sha256": "b5636b07e59ef2ad606c85b7776a86277353704b401bdc4e7d95c82a03f00136",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": null,
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:coral_bush",
+      "blockstate": {
+        "path": "blockstates/coral_bush.json",
+        "sha256": "5346a6efc1d0cd14683300168e6eddd1a0230fbec346f5b9ed1f5ac8c6fcdbc8",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/coral_bush.json",
+        "sha256": "aaad86c8692c9113483cb4f85f2d35bd9f676aa8c6a8f1a1aa14e7fd44c4a776",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/coral_bush.png",
+        "sha256": "7d8230411759c16dfc18e0a3206e1ebfabf72889ad776ffeb1762f499b382afd",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:coral_growth",
+      "blockstate": {
+        "path": "blockstates/coral_growth.json",
+        "sha256": "c9903ea94222ae5f209e177af7d35ea72942b64cb354fd1d5cf4ee8ee17555b6",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/coral_growth.json",
+        "sha256": "f3827f4ee70e87af16fb2580283b0b002d9da2ed81270019dcdb19ffc4c6be8a",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/coral_growth.png",
+        "sha256": "2a8070c25cca6a03cc57827325b2e8e06ba8b6aee27ca71577f6c8d2c950be9b",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:coral_soil",
+      "blockstate": {
+        "path": "blockstates/coral_soil.json",
+        "sha256": "b3dcd1b88b78e4464b00d6970076b32cb33a8645cf6d2f93287c1ca9780beaff",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/coral_soil.json",
+        "sha256": "861cdefd16b7f4984d4edd71a51342d2404b34f064426fbacac6969591373c04",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/coral_soil.png",
+        "sha256": "10637f43e53579d29cd53986537734b50402bbff95660fe55c9ddffcd0c2635f",
+        "origin": "mcd2_original_direct_authorized_local_source_not_mit_relicense"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:dry_healthy_sculk",
+      "blockstate": {
+        "path": "blockstates/dry_healthy_sculk.json",
+        "sha256": "148c4f5ee262c379e85f6d991969c824dc4d205ca6e9918ed15ad51dd8e7b2f2",
+        "origin": "mielon_mit_public_snapshot"
+      },
+      "model": {
+        "path": "models/block/dry_healthy_sculk.json",
+        "sha256": "767fabc341b3c341eec65e1a5ab3564f29d62e982e24bed29b30e24796a137f8",
+        "origin": "mielon_mit_public_snapshot"
+      },
+      "texture": {
+        "path": "textures/block/dry_healthy_sculk.png",
+        "sha256": "abb15b6070efcf773d0f5baa3ee943590f3fb1c7be923a64a352a9b29de779dd",
+        "origin": "mielon_mit_public_snapshot"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:dry_healthy_sculk_growth",
+      "blockstate": {
+        "path": "blockstates/dry_healthy_sculk_growth.json",
+        "sha256": "8a4dcb7f05b1966c6ad25d27118573260e90c4ad1e82cdeaa4dbf822d2a96be9",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/dry_healthy_sculk_growth.json",
+        "sha256": "ed77d6b58455358b5bdc622364e6ec894358afed11cf6d685815cf5d9a44391e",
+        "origin": "mielon_mit_public_snapshot"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:dry_healthy_sculk_sprouts",
+      "blockstate": {
+        "path": "blockstates/dry_healthy_sculk_sprouts.json",
+        "sha256": "eeefad4a943d51b402ae0bce16d245e00ac9401ad7074fd50582f2fbf8470df0",
+        "origin": "mielon_mit_public_snapshot"
+      },
+      "model": {
+        "path": "models/block/dry_healthy_sculk_sprouts.json",
+        "sha256": "59205b7394808f48da60c731addb6b036574ea1c704d5a7bd8bd24b7defeb496",
+        "origin": "mielon_mit_public_snapshot"
+      },
+      "texture": {
+        "path": "textures/block/dry_healthy_sculk_sprouts.png",
+        "sha256": "bcee05ae859df5c7634ed12c20e2fd030bbe96f93b1f4952ea21b7131f074b4a",
+        "origin": "mielon_mit_public_snapshot"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:echo_golem_statue",
+      "blockstate": {
+        "path": "blockstates/echo_golem_statue.json",
+        "sha256": "6b284f34fdf6724caa4601a3921896bf211b159a42bdf2506ec90c9053164c54",
+        "origin": "thefict_original_statue"
+      },
+      "model": {
+        "path": "models/block/echo_golem_statue.json",
+        "sha256": "03ac55259c14bb8da429040a5db90c696b7bce69d113dcb1648d79f447bc45ea",
+        "origin": "thefict_original_statue"
+      },
+      "texture": {
+        "path": "textures/block/echo_golem_statue.png",
+        "sha256": "2ae109a97c7322dceaa9dfda4524dee3f08ed62adbe648578052e14ae44ef820",
+        "origin": "thefict_original_refined_block_mcd2_reference"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:green_saucer_bloom",
+      "blockstate": {
+        "path": "blockstates/green_saucer_bloom.json",
+        "sha256": "6de9ca9639cfc4e9feff0834c0d42056ada578fcf902deb8ece13857edb5917f",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/green_saucer_bloom.json",
+        "sha256": "e2e79111681bb72bbac2a0c4ea3f0a7e8982aeb7e7f8a46f870eaeda3725d82d",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/green_saucer_bloom.png",
+        "sha256": "da77f578edec5ad740934993a7db08cf86aaf1b2e367e44c606850bd380ecfe2",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:healthy_sculk",
+      "blockstate": {
+        "path": "blockstates/healthy_sculk.json",
+        "sha256": "03af9a758f5a85e864646bc37df70a56bafcd7abfa652940061d80bebf481985",
+        "origin": "mielon_mit_public_snapshot"
+      },
+      "model": {
+        "path": "models/block/healthy_sculk.json",
+        "sha256": "3a617ed65d96788c805b6bbaf3295ced2d3b7e1ff2dfe17953ff89ebeefb8d25",
+        "origin": "mielon_mit_public_snapshot"
+      },
+      "texture": {
+        "path": "textures/block/healthy_sculk.png",
+        "sha256": "10637f43e53579d29cd53986537734b50402bbff95660fe55c9ddffcd0c2635f",
+        "origin": "mcd2_original_direct_authorized_local_source_not_mit_relicense"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:healthy_sculk_cartilage",
+      "blockstate": {
+        "path": "blockstates/healthy_sculk_cartilage.json",
+        "sha256": "c29f40c9897a874631fd29d9cb4829daaba566f55c9c270084d3ec7e3db2a516",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/healthy_sculk_cartilage.json",
+        "sha256": "c3aa7d477f84c240ba3339b5d813d2a669c48f622f41e31020feebc9d7586629",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/healthy_sculk_cartilage.png",
+        "sha256": "d041f5ae6e55b4ca2aae9dfc76e55e08a266556a00335939e1f67dc49aeb465e",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:healthy_sculk_cartilage_sprout",
+      "blockstate": {
+        "path": "blockstates/healthy_sculk_cartilage_sprout.json",
+        "sha256": "3214fc0baa837a25f9b091e16bcf4bcc78ac0513333a363c944c60de01c40882",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/healthy_sculk_cartilage_sprout.json",
+        "sha256": "b9efea537e858e08f4e2c0e04df89ace75be44ddc365f42a77ffdb06dda211f7",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/healthy_sculk_cartilage_sprout.png",
+        "sha256": "4f80308fbf51437316ea44419f2248bccb79e571081cb8ec346752c76e3ef70d",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:healthy_sculk_pores",
+      "blockstate": {
+        "path": "blockstates/healthy_sculk_pores.json",
+        "sha256": "ad9d04e4444c1c67109cbab2f6ca8f84dc233ae9cd8d8a125beb47e28977934d",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/healthy_sculk_pores.json",
+        "sha256": "42a8b2df965a727ea1196d8a2e7af1f005c347e6c38acd4c2bd14f07a775a111",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/healthy_sculk_pores.png",
+        "sha256": "6d879ad71069aba5da9f5b70f8798c5610d5a112eb0e7ca90aad643ada4d2974",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:healthy_sculk_sprouts",
+      "blockstate": {
+        "path": "blockstates/healthy_sculk_sprouts.json",
+        "sha256": "cf2e98ecd0cfeb05878b6694535113044a78c77fb46363539823bb345396b891",
+        "origin": "mielon_mit_public_snapshot"
+      },
+      "model": {
+        "path": "models/block/healthy_sculk_sprouts.json",
+        "sha256": "0afe64d95ab66eccf0cad59c07ca031d453805187e41165ff272898a0f6f3a29",
+        "origin": "mielon_mit_public_snapshot"
+      },
+      "texture": {
+        "path": "textures/block/healthy_sculk_sprouts.png",
+        "sha256": "deeb39162d5ebddd96eae7b7769146a5512633bc0200f99ea602593bf84daaf8",
+        "origin": "mielon_mit_public_snapshot"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:huskland_blue_stone",
+      "blockstate": {
+        "path": "blockstates/huskland_blue_stone.json",
+        "sha256": "6b32bb4f5c3ec8f4f2b4712ce48839ce7f43e56a10a7cd592b79b8b125beff6e",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/huskland_blue_stone.json",
+        "sha256": "c6c4850e827087c09386e38aafaea9eecaf871c386d37eb81538f04c234915b4",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/huskland_blue_stone.png",
+        "sha256": "215fe1dededea1606df5d4c3b8c7e99e8900341d85599c90c07360ef83a8f8d3",
+        "origin": "mcd2_original_direct_authorized_local_source_not_mit_relicense"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:huskland_blue_stone_cracked",
+      "blockstate": {
+        "path": "blockstates/huskland_blue_stone_cracked.json",
+        "sha256": "b6e275ac4b27e5fa80e0c2bd14a2c97c7b166c194f733fb4ce789b83acb74010",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/huskland_blue_stone_cracked.json",
+        "sha256": "6149b896087163cfdc31cb12f335b66b92bbfd313068b531d555278682f34ed8",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/huskland_blue_stone_cracked.png",
+        "sha256": "0a95889bf4ffb755c6b08b81603d3c52e9c9682fc3bca893aa66bdbab891eb38",
+        "origin": "thefict_original_redraw_carapaceA1_or_MeadowsA2_visual_reference"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:huskland_fossil",
+      "blockstate": {
+        "path": "blockstates/huskland_fossil.json",
+        "sha256": "c7e3d623581c7ee078a3e31d30ef7912f075c61ffb4605437526f42fe3cd9424",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/huskland_fossil.json",
+        "sha256": "43b3d8042ab90e275e00513e9150f55edaaebaf73c30dabb99484157f2b8a9c6",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/huskland_fossil.png",
+        "sha256": "f69e3e28a091a0afdf800b33d0ef9ad7d064a892870b588415c579eca3bbf397",
+        "origin": "mcd2_original_direct_authorized_local_source_not_mit_relicense"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:huskland_husk_bone",
+      "blockstate": {
+        "path": "blockstates/huskland_husk_bone.json",
+        "sha256": "8ffb471ac6f4a99670de2bfd5314001ecfec7dc6a73d9b9774933de508668ba1",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/huskland_husk_bone.json",
+        "sha256": "a6ed59691f100489a446ee9391b354d688d23bd0d55d001916ec2205f018945b",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/huskland_husk_bone.png",
+        "sha256": "9c5e180130e2bc7202f66402534da054c2de2814cd6e4608201f926a58eca826",
+        "origin": "mcd2_original_direct_authorized_local_source_not_mit_relicense"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:huskland_orange_stone",
+      "blockstate": {
+        "path": "blockstates/huskland_orange_stone.json",
+        "sha256": "cfd924a176b4be318194a3d87c005ad46e893d86d74da3b505fca90a5bcccef3",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/huskland_orange_stone.json",
+        "sha256": "ca07a341cdfdf6c77dc6647acd419f7b357954d5f92a66fcccdbaf1b25cf1b18",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/huskland_orange_stone.png",
+        "sha256": "10637f43e53579d29cd53986537734b50402bbff95660fe55c9ddffcd0c2635f",
+        "origin": "mcd2_original_direct_authorized_local_source_not_mit_relicense"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:huskland_red_stone",
+      "blockstate": {
+        "path": "blockstates/huskland_red_stone.json",
+        "sha256": "9277b329ff8ee8f09e62185662ecc18091469d480bf843149cc1e71460fbb0e8",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/huskland_red_stone.json",
+        "sha256": "e826cd84387179c3539e2f64c0af04562caebb27d89c367af26ad9f75175da97",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/huskland_red_stone.png",
+        "sha256": "10637f43e53579d29cd53986537734b50402bbff95660fe55c9ddffcd0c2635f",
+        "origin": "mcd2_original_direct_authorized_local_source_not_mit_relicense"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:huskland_sand",
+      "blockstate": {
+        "path": "blockstates/huskland_sand.json",
+        "sha256": "6d4c1e42a1d90db599c6f94163b264fdb07e581b0f161b54dd933e2dc5859402",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/huskland_sand.json",
+        "sha256": "766624703c34a704b6ead5d501e7dd498c6eb040f6a7f004311cef714ea9df6a",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/huskland_sand.png",
+        "sha256": "a047a10c16be673d2573c3b76e0779e0d1b85f08383d98500e52462d8ac17fbc",
+        "origin": "mcd2_original_direct_authorized_local_source_not_mit_relicense"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:huskland_sediment",
+      "blockstate": {
+        "path": "blockstates/huskland_sediment.json",
+        "sha256": "8c02752852a33ece6f6a8df73f864a9d517290cebf5af53d922365c3e09c4f5b",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/huskland_sediment.json",
+        "sha256": "46ea6f11729200cbfc097c241cb61ef83dff0496206e6bc70840edf218ad0ad4",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/huskland_sediment.png",
+        "sha256": "eb46bf1fb55ee2fe70cc3b777d2982a72ccea085a14bd5515214bbf7fdc903e8",
+        "origin": "thefict_original_redraw_carapaceA1_or_MeadowsA2_visual_reference"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:ichor",
+      "blockstate": {
+        "path": "blockstates/ichor.json",
+        "sha256": "b01d16d029fd784e302d5658f98ac55c10a05939d12ee6a3aa5a689b79fd5b2e",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/ichor.json",
+        "sha256": "f79541bf0d32c62a5c5bd362968088d217a93e1332b2a6875b8f41a7dd366383",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:ichor_cauldron",
+      "blockstate": {
+        "path": "blockstates/ichor_cauldron.json",
+        "sha256": "5c6bdb5d90a0ea0d7cf2c4f8b64ef57b765d9ab65d5512c82af8aa31cdcca291",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": null,
+      "texture": {
+        "path": "textures/block/ichor_cauldron.png",
+        "sha256": "f84a88868b3c3533f57b9f4465d8a73cc2f7293422c48a6285385e07f9295ab6",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:ichor_glass",
+      "blockstate": {
+        "path": "blockstates/ichor_glass.json",
+        "sha256": "d4b7b6787c4ed9fb5355e423d8ef0ac32d06b8914af030286520caff4847c982",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/ichor_glass.json",
+        "sha256": "dd04e16f3f62a060298b1e2f545b0e409f6e92087549d45e6c79563a7bb6d9a6",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/ichor_glass.png",
+        "sha256": "6b0635b4bcc954c83a8c3c8a5918f870c837d8a774c96f0e6b3a032c9e02dce3",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:ichor_glass_pane",
+      "blockstate": {
+        "path": "blockstates/ichor_glass_pane.json",
+        "sha256": "e4ec2510722a38c9cfc34bb2aae9bc5e9be9667dead4b13a234180a7f9bde0f0",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": null,
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:ichor_reaction_stone",
+      "blockstate": {
+        "path": "blockstates/ichor_reaction_stone.json",
+        "sha256": "94338b4a3c4f8883a74bbf8d6a5bbe104564cc8ecb1d468212f99f198c8af33e",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/ichor_reaction_stone.json",
+        "sha256": "30924e5f4c72e46b0cf29c58f45aebeec0cee2627128365cf1986dc63d34d6fb",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/ichor_reaction_stone.png",
+        "sha256": "cec33f94f889a68e9c6eae8979df1d9fb8ac103f159ac0073e021313e9f000ce",
+        "origin": "thefict_original_refined_block_mcd2_reference"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:lullaby_cliff_rock",
+      "blockstate": {
+        "path": "blockstates/lullaby_cliff_rock.json",
+        "sha256": "a224c8d96176d16ee7b1999fdeeff03f8ddff676a7620b6b1ad10939bfe71e6b",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/lullaby_cliff_rock.json",
+        "sha256": "311f10233e45df47317da35a331aa9d6517848590ae764d8342357deed067052",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/lullaby_cliff_rock.png",
+        "sha256": "f7f35cf270dfca2e0bea8aa17eaa57ddc4779eab47f98f1687b0ef51058f9f91",
+        "origin": "mcd2_original_direct_authorized_local_source_not_mit_relicense"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:lullaby_green_grass",
+      "blockstate": {
+        "path": "blockstates/lullaby_green_grass.json",
+        "sha256": "5bd88da3588505b9af1d2c5d88f4bc065ced1d0b89b9ba4b2faa4464e705a572",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/lullaby_green_grass.json",
+        "sha256": "2bf2b64e90bbeb58d811c5a862896bcacbb95185029064ac57ab46d03991d529",
+        "origin": "thefict_original_three_face_grass_model"
+      },
+      "texture": {
+        "path": "textures/block/lullaby_green_grass.png",
+        "sha256": "a7cd59962a1f4f2a6d73189ccc62435cdbd425a46570da1b6f2b082a5dbdec58",
+        "origin": "thefict_pilot_5_mcd2_reference_original_art_v3"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:lullaby_green_grass_side",
+      "blockstate": {
+        "path": "blockstates/lullaby_green_grass_side.json",
+        "sha256": "8137b50c6c786850daf508d0dac00c594cfc3aac0450c360d4aa371f0ad39649",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/lullaby_green_grass_side.json",
+        "sha256": "aa18ee78fd864e777f609d7505b4546d9caadc1321e161c6de5066ca903708be",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/lullaby_green_grass_side.png",
+        "sha256": "fc606dd13a719636b4b7a4999e6ad9f615f0e9546332384c4a4a3b2d3c285067",
+        "origin": "thefict_pilot_5_mcd2_reference_original_art_v3"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:lullaby_hill_rock",
+      "blockstate": {
+        "path": "blockstates/lullaby_hill_rock.json",
+        "sha256": "6b2cfefefe6ddb0fd6ee5ae22b5f5ca53608e21828668ca58015561010acb47e",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/lullaby_hill_rock.json",
+        "sha256": "4c662d36347baa5a1b7f637c9b62c329081b9e46830c4e1fdd65fc4804ec2946",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/lullaby_hill_rock.png",
+        "sha256": "9653572f63fbc3bf4fc0e79f4e4390227c6c1d74fc06e7de9ee3437afb614ffc",
+        "origin": "mcd2_original_direct_authorized_local_source_not_mit_relicense"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:lullaby_luminous_stone",
+      "blockstate": {
+        "path": "blockstates/lullaby_luminous_stone.json",
+        "sha256": "1daa50b0cdac01df8f9315b2521e27cd0644aee9190af7a29e18bebf1c81135a",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/lullaby_luminous_stone.json",
+        "sha256": "ceb9679ad8817b238450e855037d20fa8a81bc2861c0256a01117a6fe9dff04d",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/lullaby_luminous_stone.png",
+        "sha256": "6ff38f6159f3de46a454c92bb12731e6bf0aa896d3df89ce2580138cd64c8b8c",
+        "origin": "thefict_original_redraw_carapaceA1_or_MeadowsA2_visual_reference"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:lullaby_moss",
+      "blockstate": {
+        "path": "blockstates/lullaby_moss.json",
+        "sha256": "d96275953c9798fbf753f061bca33b9dec4a139b684e4e7c790be21296852cfb",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/lullaby_moss.json",
+        "sha256": "a0a9b71e64105bd47d8f435087e4c3cf10bcc9a9825c1e1de97c71ba11761a2e",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/lullaby_moss.png",
+        "sha256": "0160c1d8e20b1afa31fd786e72b2e053ba74cb6dd54fd004aefd667b99471ab3",
+        "origin": "thefict_original_redraw_carapaceA1_or_MeadowsA2_visual_reference"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:lullaby_pale_stone",
+      "blockstate": {
+        "path": "blockstates/lullaby_pale_stone.json",
+        "sha256": "a2d506882c28715491aa115be220a6046acdd716b26b69358e83451b8fd57fb0",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/lullaby_pale_stone.json",
+        "sha256": "bba9faa86b5b34daba39515cec7ea63f4bd452d4ba7d42f054febf6a9aacd18b",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/lullaby_pale_stone.png",
+        "sha256": "daa476eeca043da8ceddbb21939a67c63d5633094387e65e6cf9b8e53d7b10d6",
+        "origin": "thefict_original_redraw_carapaceA1_or_MeadowsA2_visual_reference"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:lullaby_pink_grass",
+      "blockstate": {
+        "path": "blockstates/lullaby_pink_grass.json",
+        "sha256": "b9185fa2c7f3b7a007efeba3be557b2a7b6b33ba9ff1a2ca1ab6922600127af8",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/lullaby_pink_grass.json",
+        "sha256": "78479a548bd7208c7617e70ce663424e16b6d72a8a74acefe84cbdb3418e5d86",
+        "origin": "thefict_original_three_face_grass_model"
+      },
+      "texture": {
+        "path": "textures/block/lullaby_pink_grass.png",
+        "sha256": "ea3e5240899313bd6b9f9e28df8770a3c2d71e0544a2dbb359b28fad3719a1d0",
+        "origin": "thefict_original_redraw_carapaceA1_or_MeadowsA2_visual_reference"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:lullaby_pink_grass_side",
+      "blockstate": {
+        "path": "blockstates/lullaby_pink_grass_side.json",
+        "sha256": "e8ef38c71f5e16b872edd4149664b67ce380406c96cb2929811d4bc65d3ddc00",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/lullaby_pink_grass_side.json",
+        "sha256": "793344b1bf9a21af50872a48b8f9ace65f18c8e4f6a596d49186b159d291c568",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/lullaby_pink_grass_side.png",
+        "sha256": "4586bc1365feaa6a55db774c195d982b46e3fb312ceb65b163c528f79a5180a8",
+        "origin": "thefict_original_redraw_carapaceA1_or_MeadowsA2_visual_reference"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:lullaby_sculk",
+      "blockstate": {
+        "path": "blockstates/lullaby_sculk.json",
+        "sha256": "9718da4291cb773601e5d8493e6379a49c6134f211c5762848a690e29d478669",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/lullaby_sculk.json",
+        "sha256": "28d6680b0a6e29559be8427ad4e49e12ceb0f29cfa4264d8e21d4565618741a3",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/lullaby_sculk.png",
+        "sha256": "95a2dea578c5583ba523870aec64007944681c7727c68d68fad0cbb1be273dcb",
+        "origin": "thefict_original_redraw_carapaceA1_or_MeadowsA2_visual_reference"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:lullaby_sculk_vein",
+      "blockstate": {
+        "path": "blockstates/lullaby_sculk_vein.json",
+        "sha256": "64a8ac93c5ec25988dec38cf3b9d261be2c14ecfc27c7258c071a8d3e510937b",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/lullaby_sculk_vein.json",
+        "sha256": "f90b7f4faeb24f5b3c72098d2df7e00526020b2a121b7b392f4938efad4ab101",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/lullaby_sculk_vein.png",
+        "sha256": "9643f6e7dade36cdb7cea46a8fd137b235827d47c663e3b5a89f101224f8c7c2",
+        "origin": "thefict_original_redraw_carapaceA1_or_MeadowsA2_visual_reference"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:lullaby_soil",
+      "blockstate": {
+        "path": "blockstates/lullaby_soil.json",
+        "sha256": "ad6df94147bd8dd77bad3493ac410e5a3a75cb263cb12e93fa15047fdfa3d234",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/lullaby_soil.json",
+        "sha256": "13bc391ddf31ba861eb433aebcd61cbbb2857d4437a29fa31cf6097080a3b2b6",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/lullaby_soil.png",
+        "sha256": "14f8d596d555df55eab5a846656aa0056a773979753a46cfe9a0178f41f68ec0",
+        "origin": "thefict_original_redraw_carapaceA1_or_MeadowsA2_visual_reference"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:lullaby_white_flower",
+      "blockstate": {
+        "path": "blockstates/lullaby_white_flower.json",
+        "sha256": "145e706d0c39245b02e9b5e831d082537bf7875921d07c176ad60eae49badecc",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/lullaby_white_flower.json",
+        "sha256": "6d22f1ee091efd5ab9314cacb0a6b4d92700f1f48059ff60ccba14f952eaccf0",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/lullaby_white_flower.png",
+        "sha256": "77d4db5dc94e8cf7ecf08fab2cba3e1262a1949d61308ed453bbf7c212dcc62e",
+        "origin": "thefict_original_redraw_carapaceA1_or_MeadowsA2_visual_reference"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:meadow_blue_foliage",
+      "blockstate": {
+        "path": "blockstates/meadow_blue_foliage.json",
+        "sha256": "90ca69b86012ad5d53374e3ba9393edf52a9268e54eede0b8256de95e4b8267d",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/meadow_blue_foliage.json",
+        "sha256": "e9e358ce76d1b1b2cad10a78cf148f64eb4edff4f0c51f06bd139a011548f3b0",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/meadow_blue_foliage.png",
+        "sha256": "a6ebcd9ed7599d8961129c90bb9ce4ec2f982c888ae3f2fc5f1c78350e8fb0e0",
+        "origin": "mcd2_original_direct_authorized_local_source_not_mit_relicense"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:meadow_blue_log",
+      "blockstate": {
+        "path": "blockstates/meadow_blue_log.json",
+        "sha256": "3fedfac0bfff4624cfc70f058bcae2547cc6c1b9b61be373ee64ee2973d35872",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/meadow_blue_log.json",
+        "sha256": "8ac10829e7793de83789f45c63ae62ed887160a3c333c303d58967715256df34",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/meadow_blue_log.png",
+        "sha256": "32b711b6ff196932b188d133423ba72ce57b29dc06b585fe7fd74717b4ad11e4",
+        "origin": "mcd2_original_direct_authorized_local_source_not_mit_relicense"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:meadow_blue_log_top",
+      "blockstate": {
+        "path": "blockstates/meadow_blue_log_top.json",
+        "sha256": "11b33c1488fd06cab73e503f19ae36b3dd6a4454c4b851993383600446309425",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/meadow_blue_log_top.json",
+        "sha256": "ddbb7c37648019a2d6cc94510c826e2eab27b5e3b1c552973893a97843760d56",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/meadow_blue_log_top.png",
+        "sha256": "4dd6800d694da7ee6fbdd142d1ce0b57c1f59a2e26c63a11a0a8b74d0158f6fc",
+        "origin": "thefict_original_refined_block_mcd2_reference"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:meadow_coral_ground",
+      "blockstate": {
+        "path": "blockstates/meadow_coral_ground.json",
+        "sha256": "8e00bc78c77293b29f7902b9c14a7e90736bd4cac1eaff5793e3053e83aca73e",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/meadow_coral_ground.json",
+        "sha256": "4397c87a47f86f2fbf9bb33ef33a9276ef15c80b86697b1f40f2ff628ead4f5a",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/meadow_coral_ground.png",
+        "sha256": "a3f04a063d131ae2f54876296d431b418f30d65fa6cee6b47c72aff00596f586",
+        "origin": "mcd2_original_direct_authorized_local_source_not_mit_relicense"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:meadow_ochre_stone",
+      "blockstate": {
+        "path": "blockstates/meadow_ochre_stone.json",
+        "sha256": "de11e6221cdbe73cbe3ffdbabf382e4b3de327206f8c83c8272067d4bdff14d8",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/meadow_ochre_stone.json",
+        "sha256": "95bc727ab09996b7bc67a341ac1dd2c8faf2bb0b5ccedfabd96a432b378b769e",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/meadow_ochre_stone.png",
+        "sha256": "ef01dd3a5a311ca34c48b3354b325eb8869de8c3d93a6cbacaf530dea2984ab4",
+        "origin": "mcd2_original_direct_authorized_local_source_not_mit_relicense"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:meadow_pink_soil",
+      "blockstate": {
+        "path": "blockstates/meadow_pink_soil.json",
+        "sha256": "90c3fe4914ff0362b6cb7d450e46774d34c653e8bc23ca93f2275f5b30d447dc",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/meadow_pink_soil.json",
+        "sha256": "5a08351b379251f05ab597a1296d432be244d72f675fc3460bb30c78ba0a2922",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/meadow_pink_soil.png",
+        "sha256": "395015eaf8b417c8cbc370c1682513d475d85b9f3bb43d7939d345b47747ad37",
+        "origin": "mcd2_original_direct_authorized_local_source_not_mit_relicense"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:meadow_red_sculk",
+      "blockstate": {
+        "path": "blockstates/meadow_red_sculk.json",
+        "sha256": "00bb59cd74390e8c1d2e0ffaa7b63df179da64eaeeff9f3189f41acff908c493",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/meadow_red_sculk.json",
+        "sha256": "7c7f9c5e78e2b6f0421cab531a7c8a9ee08ede76526aa8abac72ad41a862754a",
+        "origin": "thefict_original_cube_face_fix"
+      },
+      "texture": {
+        "path": "textures/block/meadow_red_sculk.png",
+        "sha256": "10637f43e53579d29cd53986537734b50402bbff95660fe55c9ddffcd0c2635f",
+        "origin": "mcd2_original_direct_authorized_local_source_not_mit_relicense"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:meadow_red_sculk_side",
+      "blockstate": {
+        "path": "blockstates/meadow_red_sculk_side.json",
+        "sha256": "16f4b0390e6d137c6f99504aca991a92eaaa394c1c6ed990dabdd9162036f9e3",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/meadow_red_sculk_side.json",
+        "sha256": "5257c3193957011d812fe96238246f0e494d379f8807d5b2b442bc52439ff347",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/meadow_red_sculk_side.png",
+        "sha256": "2deedc7bd3deea59f149c892162f6e7e9352aa76e7116762c365924cd343a585",
+        "origin": "mcd2_original_direct_authorized_local_source_not_mit_relicense"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:meadow_teal_grass",
+      "blockstate": {
+        "path": "blockstates/meadow_teal_grass.json",
+        "sha256": "4117eff424b465d26b4ce654b86cc191ff1bc03a416147a0bc17db3f63db0f7e",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/meadow_teal_grass.json",
+        "sha256": "8c2d30d7f8d100ee52a20f0f213380b1c501deb42ae3e7593bd723869fadf54b",
+        "origin": "thefict_original_cube_face_fix"
+      },
+      "texture": {
+        "path": "textures/block/meadow_teal_grass.png",
+        "sha256": "c202cbab55cabfebe03cb930021ba08d36f13e65942454cbd4fd819245d71bc9",
+        "origin": "mcd2_original_direct_authorized_local_source_not_mit_relicense"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:meadow_teal_grass_side",
+      "blockstate": {
+        "path": "blockstates/meadow_teal_grass_side.json",
+        "sha256": "56b0dfa125259f4d9bf93cedb3d5da5424a1ec91fa90b664bb867d3dbc158197",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/meadow_teal_grass_side.json",
+        "sha256": "636f058f57bdca440723b000878a148c2908a18202859f6e0400b1a8b38d8596",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/meadow_teal_grass_side.png",
+        "sha256": "986c06ddffcf06a9966fac69c4d2d442b9208243d45d265c5f70651600a0fcbb",
+        "origin": "mcd2_original_direct_authorized_local_source_not_mit_relicense"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:overgrown_chard",
+      "blockstate": {
+        "path": "blockstates/overgrown_chard.json",
+        "sha256": "4bbe9371813fd15ec62359c74cae8e326fa3cd047534a604d116309de95c8253",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/overgrown_chard.json",
+        "sha256": "3743c00f6e4c4157408a250e192d56d76a570f82143c2bc17a9f2cc46e1c11b7",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/overgrown_chard.png",
+        "sha256": "ad86b55900da07edc6b4849f250c02da8e979c19036840fcc300b6c3b174281a",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:overgrown_fronds",
+      "blockstate": {
+        "path": "blockstates/overgrown_fronds.json",
+        "sha256": "0693ec74b5918c2286d03dfcc508f14e57c75e8e251c093ec8094ae1b066d889",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/overgrown_fronds.json",
+        "sha256": "fd436ff9ad7960f05989e1bf480cb18a214ec26bab07cfd9296996732c511cb9",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/overgrown_fronds.png",
+        "sha256": "f4247d0614ab804a80a7ebe17890a9f1b56e297eabe9ccc22b59b508271feb2a",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:overgrown_hanging_roots",
+      "blockstate": {
+        "path": "blockstates/overgrown_hanging_roots.json",
+        "sha256": "e740a6fce08281717d91cdbd04acc8c9fe9915d3f8bf593dd600af300f6e62fa",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/overgrown_hanging_roots.json",
+        "sha256": "1fb5ad7b4f0eba1db061d0c31291e1d2ae9eeabd2142c2e27d6fd0939d3d185f",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/overgrown_hanging_roots.png",
+        "sha256": "60ff6e06fe4b7ee113d3c2b71ea5f1f6bc04da2183981a4944aff6bdc47bfa84",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:overgrown_stalks",
+      "blockstate": {
+        "path": "blockstates/overgrown_stalks.json",
+        "sha256": "f6318b613595305909078669bb9e3f4a0bc95dbba1cbcec93a23327b2292e7be",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/overgrown_stalks.json",
+        "sha256": "1bd1b560cb53ea5a66ed294e185ccad6f1c404658dafd1233370042c9158fe73",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/overgrown_stalks.png",
+        "sha256": "4c17a4fad66238a1b724c8fb9018efecc3b92468629155a30eed56192ffa2346",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:overgrown_willow_button",
+      "blockstate": {
+        "path": "blockstates/overgrown_willow_button.json",
+        "sha256": "8fa3ac1fc7d64278d162d18d0356118de731f140071115e00f410026925d57ce",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/overgrown_willow_button.json",
+        "sha256": "6f71eb1be1f79d9bd8a8b3eb0a3b8f39c358524ea05427876908221ba9af862a",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:overgrown_willow_door",
+      "blockstate": {
+        "path": "blockstates/overgrown_willow_door.json",
+        "sha256": "1526aa4798c5a8d2193581b7cf20d867caad2947836dd1ac775b0e26d5e24637",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": null,
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:overgrown_willow_fence",
+      "blockstate": {
+        "path": "blockstates/overgrown_willow_fence.json",
+        "sha256": "f9752f92f783bc024d4fbbeea1133cd1d1f2712300f5d41b85e255a9e390d3b0",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": null,
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:overgrown_willow_fence_gate",
+      "blockstate": {
+        "path": "blockstates/overgrown_willow_fence_gate.json",
+        "sha256": "79cee77f5cca19f64260895d14cba6a47c7c800df6bfa473f272c7bd3ddb8bdb",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/overgrown_willow_fence_gate.json",
+        "sha256": "ec175c83b26f19e9d2b4df5c6d0ec9d15b26650a68ee3dd519d6470165c31ab1",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:overgrown_willow_foliage",
+      "blockstate": {
+        "path": "blockstates/overgrown_willow_foliage.json",
+        "sha256": "1f1111c37876c12990915866edc6b17b6738a1ed6ce26011b8a943b0e449362c",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/overgrown_willow_foliage.json",
+        "sha256": "1bb286b06d3264367e9762b774967da0a1328268750f6c38ae37365b52355277",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/overgrown_willow_foliage.png",
+        "sha256": "e2653397a399dd91bd6c292cfcbabd5adba74639eb7f9c0c3ef458aacd29829e",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:overgrown_willow_hanging_sign",
+      "blockstate": {
+        "path": "blockstates/overgrown_willow_hanging_sign.json",
+        "sha256": "965ab4b0fb4a7a07c06a4842e255ad0663fc000793ddf68b68c2d15a9ae228b0",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": null,
+      "texture": {
+        "path": "textures/block/overgrown_willow_hanging_sign.png",
+        "sha256": "386982ac2d442305cbf5fed74db415adb57b83f567e686a67a0bcf1e2b15358c",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:overgrown_willow_log",
+      "blockstate": {
+        "path": "blockstates/overgrown_willow_log.json",
+        "sha256": "da620d9f1cb8e789bc06e33af2e7f044deaca10daca182770293a57b5cd9f379",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/overgrown_willow_log.json",
+        "sha256": "a5552132ecdf710eb676039de0d6ffe4245a1c650b93b6ca1860424e995e2b1c",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/overgrown_willow_log.png",
+        "sha256": "476c48bda8a924722c128a9c5aea267b0dec0cd45556524397bb81f0b9871787",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:overgrown_willow_planks",
+      "blockstate": {
+        "path": "blockstates/overgrown_willow_planks.json",
+        "sha256": "b03d24a90f569d0b8436d46c588844eea3cd129ec85d1d011eda1b0cf7db0c27",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/overgrown_willow_planks.json",
+        "sha256": "1bd2df321b6ee5d50d8266445e5f1fc6988f015a3fc3f20463d74741a11e3818",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/overgrown_willow_planks.png",
+        "sha256": "4995d84c4839b21114363e5c7bcafc38f230d563ae9254eb38e2739c2576bbb0",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:overgrown_willow_pressure_plate",
+      "blockstate": {
+        "path": "blockstates/overgrown_willow_pressure_plate.json",
+        "sha256": "60ce87093848c09be095801456d2e5bc21225d241ae3cccf32f02193366d0440",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/overgrown_willow_pressure_plate.json",
+        "sha256": "b6fc5ffceeb09cde2e90a6287e5a66398542ddbe0c899657d361152044080409",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:overgrown_willow_sapling",
+      "blockstate": {
+        "path": "blockstates/overgrown_willow_sapling.json",
+        "sha256": "6eb937e9ec3d7fecb9f34048368e38a8b8b0fba5ea6ef9a2a94cbefcd5436f9c",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/overgrown_willow_sapling.json",
+        "sha256": "514db36ccddaab6a729fceabad972be8f44f13338b45eb79c5829377ba6893db",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/overgrown_willow_sapling.png",
+        "sha256": "90123630a3fbe86cf41a7ef541c30b2fe91f051a180dd373acfaeb37919fae5e",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:overgrown_willow_sign",
+      "blockstate": {
+        "path": "blockstates/overgrown_willow_sign.json",
+        "sha256": "6ae19d11ddffb0c4dab092daf5d444c0001c10f3182167d4987f9a659c940ae0",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": null,
+      "texture": {
+        "path": "textures/block/overgrown_willow_sign.png",
+        "sha256": "f29cc68289efc71accda4e87ab118b6747559c0f590cb1e95b513acebab05283",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:overgrown_willow_slab",
+      "blockstate": {
+        "path": "blockstates/overgrown_willow_slab.json",
+        "sha256": "55ad5741b495857a0ee84230b1fcbd8582be7f86c0db8cee0eff9a2fda80d933",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/overgrown_willow_slab.json",
+        "sha256": "aad8ad5b6f592af08980851354bffba723146ad7232207a7401cddaf47d981cc",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:overgrown_willow_stairs",
+      "blockstate": {
+        "path": "blockstates/overgrown_willow_stairs.json",
+        "sha256": "749909116659044357aeff2b857c47da2385d446a22de3ee226bb13ac71eff30",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/overgrown_willow_stairs.json",
+        "sha256": "7891d52cfbb1b32af9837b897ba047838dc122feb79746e247b876137d541739",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:overgrown_willow_trapdoor",
+      "blockstate": {
+        "path": "blockstates/overgrown_willow_trapdoor.json",
+        "sha256": "32794bb30d1ad3eaefa4235cc02d8b7955f62ec235ce375f1141a7c39b6bf4d3",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": null,
+      "texture": {
+        "path": "textures/block/overgrown_willow_trapdoor.png",
+        "sha256": "957e55466d991d2d57e65e6dc377cf14c59b1c37d452da2cb306efff4249f9f8",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:overgrown_willow_vines",
+      "blockstate": {
+        "path": "blockstates/overgrown_willow_vines.json",
+        "sha256": "4ac8503bf27b899592eefe295bde6d4aabe0f7090aa7b60eb68cde72c306ef64",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/overgrown_willow_vines.json",
+        "sha256": "02e7e2e109a01860430334c648455898e6f31a0a3287625dc52dd595528e1ef1",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/overgrown_willow_vines.png",
+        "sha256": "ae0834fce69e65cc51f7db0a243a46680056ec60753f57006a03017cd54b180f",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:overgrown_willow_vines_plant",
+      "blockstate": {
+        "path": "blockstates/overgrown_willow_vines_plant.json",
+        "sha256": "67fca60b203a4d4061e68bed9879f992feccd3e88c3bcb6826b4457560d502eb",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": null,
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:overgrown_willow_wall_hanging_sign",
+      "blockstate": {
+        "path": "blockstates/overgrown_willow_wall_hanging_sign.json",
+        "sha256": "134acb4bfba9c9d32201384dcbb84efe2a34cb631fecbfa846da081ec6b42a5d",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/overgrown_willow_wall_hanging_sign.json",
+        "sha256": "ad283f3da0c271a3fd12832d7653fbd35b27daf7dcef734beec8767d1c60359b",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:overgrown_willow_wall_sign",
+      "blockstate": {
+        "path": "blockstates/overgrown_willow_wall_sign.json",
+        "sha256": "cf0c0569416385ecbc6f3dfa656088269ce450becb96927bbe02be18614be6ad",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/overgrown_willow_wall_sign.json",
+        "sha256": "22013564c0c918591f45771d16efd03d0352098e34d92234632921d8f7a83ee6",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:overgrown_willow_wood",
+      "blockstate": {
+        "path": "blockstates/overgrown_willow_wood.json",
+        "sha256": "807e1d0a04bc9ab3ee62633d7923c0e5e346aae0a29f11891d70e2bf2c01234f",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/overgrown_willow_wood.json",
+        "sha256": "cde9da158a6f79488b3af55b9a8ad6e901f05d2e240a36802bcebeca0ec83801",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:reinforced_siftslate",
+      "blockstate": {
+        "path": "blockstates/reinforced_siftslate.json",
+        "sha256": "14476cbe455200c51c737583bd9cb0ba810d1469cd847f94aaef34d970076a90",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/reinforced_siftslate.json",
+        "sha256": "d16967bf79abfdb39601f09ddc9165b2619947272914f3e2d1611c11e9846a4d",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:sculkflower",
+      "blockstate": {
+        "path": "blockstates/sculkflower.json",
+        "sha256": "2fd38ece94ed3765df5b849caa5ed9ad076fbe9830604d3e05c0374d741338af",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/sculkflower.json",
+        "sha256": "d38d4acc53e0d9fd93ce1e00e51c63d0a3903e9ec3613fe17f0c02eb32132f35",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/sculkflower.png",
+        "sha256": "014dc839aa0236d6e8e1a253ac9082e0935022c7495d0d96712a17010f58188e",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:sculkflower_crop",
+      "blockstate": {
+        "path": "blockstates/sculkflower_crop.json",
+        "sha256": "a24143911d01499bd6a0d63649fb351bd60df1589142438b525b341cdeaaed21",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": null,
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:sift_blue_grass",
+      "blockstate": {
+        "path": "blockstates/sift_blue_grass.json",
+        "sha256": "6c8fc7af3d32d4de23334981e97e3668cb61a67ddf4c6cae0532ebd56d7ef2f6",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/sift_blue_grass.json",
+        "sha256": "0403d2312a0e7b8f7347effb5a2fe9c72f93e16676778b58a5c0ef0cea33961f",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/sift_blue_grass.png",
+        "sha256": "d554b5e59cd9e623d7ac258852c48423edab0b2328df7ed427c8a5d26323c953",
+        "origin": "thefict_repaint_reference_researched_flora"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:sift_coral_sprout",
+      "blockstate": {
+        "path": "blockstates/sift_coral_sprout.json",
+        "sha256": "eda0e2fff75b8bcd50193112c33410bae523c1e9e4b89db328061cdf3f184d26",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/sift_coral_sprout.json",
+        "sha256": "5dd31058bc347a407190c7765427dc081682e7c7182fb8e9eac53141365ec2d3",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/sift_coral_sprout.png",
+        "sha256": "34ffe7d591dc4e29df8e7e57d71808ad5d98a0be46656e6f70efc42def21d791",
+        "origin": "thefict_repaint_reference_researched_flora"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:sift_glow_grass",
+      "blockstate": {
+        "path": "blockstates/sift_glow_grass.json",
+        "sha256": "842411bfa4df1dd468a765af303f2bc2e9eeb359e250d17ff111f2604c77909b",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/sift_glow_grass.json",
+        "sha256": "3c2a45592f8c4cc7a55f95ee322155654b72da386a79d1bfe0aa73cc6968202b",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/sift_glow_grass.png",
+        "sha256": "9f9db11b1fd73f24c6579331ad711049ee9b1a7c1df84c38dfb3ae62b87b729f",
+        "origin": "thefict_repaint_reference_researched_flora"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:sift_gold_block",
+      "blockstate": {
+        "path": "blockstates/sift_gold_block.json",
+        "sha256": "9581434064cbc377ca40e345eaf3d32b366e11a11036568df416f0f8c1860cb9",
+        "origin": "thefict_model_json_for_sift_gold"
+      },
+      "model": {
+        "path": "models/block/sift_gold_block.json",
+        "sha256": "886b951339f9af7169e7f59fccadac71b7fcde93a099413677ca40f75911f9a5",
+        "origin": "thefict_model_json_for_sift_gold"
+      },
+      "texture": {
+        "path": "textures/block/sift_gold_block.png",
+        "sha256": "6fa264ff0d3fbba9514d4548f3db6ca08420e3feb03799f530a7c1d5d6f6e16e",
+        "origin": "mojang_derived_vanilla_repalette_NOT_MIT_rights_review"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:sift_gold_ore",
+      "blockstate": {
+        "path": "blockstates/sift_gold_ore.json",
+        "sha256": "b96d69ee3e4fd654af1ad8f9441e2c6d29502db986c027b1afa91e198600fbd4",
+        "origin": "thefict_model_json_for_sift_gold"
+      },
+      "model": {
+        "path": "models/block/sift_gold_ore.json",
+        "sha256": "b1b0b79d9b47423d551dc76aa6f924c1e9c5e7a28b1477660ec894bc6482e5d0",
+        "origin": "thefict_model_json_for_sift_gold"
+      },
+      "texture": {
+        "path": "textures/block/sift_gold_ore.png",
+        "sha256": "598d4f17aad8617c4839b4bb596211a928516a4998de501fdb36f6cfc03a3e38",
+        "origin": "mojang_derived_vanilla_repalette_NOT_MIT_rights_review"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:sift_gold_ore_deepslate",
+      "blockstate": {
+        "path": "blockstates/sift_gold_ore_deepslate.json",
+        "sha256": "1e063978db5953d11672a09fefae1f505451c0022d383f97dedb70811e212912",
+        "origin": "thefict_model_json_for_sift_gold"
+      },
+      "model": {
+        "path": "models/block/sift_gold_ore_deepslate.json",
+        "sha256": "48caeabecf4b69506169f6820716314f77004998937a9b8d66afb1a722b34753",
+        "origin": "thefict_model_json_for_sift_gold"
+      },
+      "texture": {
+        "path": "textures/block/sift_gold_ore_deepslate.png",
+        "sha256": "bf60b611179881588f4e8f513fbedc2b367ffaada9b9905bfbb57c6e90d6c8b6",
+        "origin": "mojang_derived_vanilla_repalette_NOT_MIT_rights_review"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:sift_gold_raw_block",
+      "blockstate": {
+        "path": "blockstates/sift_gold_raw_block.json",
+        "sha256": "b0ca872171c73005bce6dd796025e53e0deb86cadeb73ea900899a481438e238",
+        "origin": "thefict_model_json_for_sift_gold"
+      },
+      "model": {
+        "path": "models/block/sift_gold_raw_block.json",
+        "sha256": "640851bb18adbdad182f1cb8491f00fb819a1b14406ec5bfa4e8cf4e38dc1564",
+        "origin": "thefict_model_json_for_sift_gold"
+      },
+      "texture": {
+        "path": "textures/block/sift_gold_raw_block.png",
+        "sha256": "f06502684ed10529c4b4d9a7b684b81055be30301d48b4fcc47ff6ae70eba275",
+        "origin": "mojang_derived_vanilla_repalette_NOT_MIT_rights_review"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:sift_green_flower",
+      "blockstate": {
+        "path": "blockstates/sift_green_flower.json",
+        "sha256": "cffaa439a065481f83fb9678700df325a68dfa9cd13d6f18ec181cbb938e4973",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/sift_green_flower.json",
+        "sha256": "c90b67a51bdf2b1d6f751724b2fb95a2a561449ec9f2ad86520469ed41b84529",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/sift_green_flower.png",
+        "sha256": "adb1081c4dc405b9c06a35d3b44bc88bff01d893d0f04792a30ca80c2c118a1e",
+        "origin": "thefict_repaint_reference_researched_flora"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:sift_hanging_blue_vines",
+      "blockstate": {
+        "path": "blockstates/sift_hanging_blue_vines.json",
+        "sha256": "50852e50f427bf64f62ca34952bc981fa1c95d7a8c2956c564e019b8b84887dd",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/sift_hanging_blue_vines.json",
+        "sha256": "aad4e42aa3f18cfa363a7a49c773e23abd9fe3934d6e08b7b0343ecd8415d0af",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/sift_hanging_blue_vines.png",
+        "sha256": "f0e63f358b01dec7577af04a0e57fdef15ec43663a5b3695cb0606606f2defcf",
+        "origin": "thefict_repaint_reference_researched_flora"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:sift_hills_fungus",
+      "blockstate": {
+        "path": "blockstates/sift_hills_fungus.json",
+        "sha256": "74c6fc490d853db23b947e8528c86bdde774952b846982a9a43994f3a8f8cf4c",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/sift_hills_fungus.json",
+        "sha256": "a73f544a21825ee04e8ebcf36a40ea9e72c0cf3fb699e9a7e8ca5fe3d326e0f9",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/sift_hills_fungus.png",
+        "sha256": "1d16d3751e8f140023e05ca3f41ff4b36ef0cd213cccad1caf75f7c39d322c17",
+        "origin": "thefict_repaint_reference_researched_flora"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:sift_hills_sculk_sprouts",
+      "blockstate": {
+        "path": "blockstates/sift_hills_sculk_sprouts.json",
+        "sha256": "0552f1c2e48dcefe8294df0384b1af2427b72de545129fab3487faa23d44b9a9",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/sift_hills_sculk_sprouts.json",
+        "sha256": "65ad09acf98044d4f783ce58298119d40f6e14c94ef94b47006fea04985254dd",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/sift_hills_sculk_sprouts.png",
+        "sha256": "6f4ff26cc96a896c2307b5f35dd839f644bd587f848b963deffe8dce5d08bee8",
+        "origin": "thefict_repaint_reference_researched_flora"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:sift_orange_reed",
+      "blockstate": {
+        "path": "blockstates/sift_orange_reed.json",
+        "sha256": "b989e07ef3a8d4e8c6ba0488886db9a5d1211667eb94fe836dc3f5b6a0b4e5b7",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/sift_orange_reed.json",
+        "sha256": "4a688f4f86cb0ebf9542a056f4245e5d97ea3963897cb350256982ae61a4afd4",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/sift_orange_reed.png",
+        "sha256": "feac3f3015c50af524d808e20d7a9907cdaadd90980baa9dc1e08cdcf2864276",
+        "origin": "thefict_repaint_reference_researched_flora"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:sift_pale_blue_flower",
+      "blockstate": {
+        "path": "blockstates/sift_pale_blue_flower.json",
+        "sha256": "d031233a849a5923c1987ba2e884116c5c81fd6856d1f75b1c0feb4dbd7e2008",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/sift_pale_blue_flower.json",
+        "sha256": "459663e0a35aae4bfaa2945f74a42a4efafe176caaecb5daaec6a52b63bc1bf2",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/sift_pale_blue_flower.png",
+        "sha256": "33493ec9a258bb4b6db978c7d4b1ab2042c53953b93c7a61dcfe8f9f8a232f19",
+        "origin": "thefict_repaint_reference_researched_flora"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:sift_pink_flower",
+      "blockstate": {
+        "path": "blockstates/sift_pink_flower.json",
+        "sha256": "97c78e1b052513d8dc855029260c1bf269d6df123b6d0c9341556eb00fcb2833",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/sift_pink_flower.json",
+        "sha256": "cca82d19274f836af1daffa5ce30a6a178e7fb2078ab9f0b71dca5e2cc32e7fd",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/sift_pink_flower.png",
+        "sha256": "f85c70702d28c185071e69edb61d474f575dbbc10ec5a022f961beb12d696554",
+        "origin": "thefict_repaint_reference_researched_flora"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:sift_portal",
+      "blockstate": {
+        "path": "blockstates/sift_portal.json",
+        "sha256": "1a7677761c3810768f4d1767bcd8fe55d0749174123bfc014308900f4fc6d7c7",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": null,
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:sift_rubble",
+      "blockstate": {
+        "path": "blockstates/sift_rubble.json",
+        "sha256": "e02c5992f1890c8501e79e709e16e2bd620fae07759dd1e2ee98936394917743",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/sift_rubble.json",
+        "sha256": "7e40723c94d5ee8e6489ce2c3b3cdb652e6ab8187507782be1b5b6f198ce666a",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/sift_rubble.png",
+        "sha256": "9a3577b71d12f6fda105602bf6ba88f4517b65d137d4df08908f2bd3d872da2a",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:sift_tall_blue_grass",
+      "blockstate": {
+        "path": "blockstates/sift_tall_blue_grass.json",
+        "sha256": "d60679ca82f8cf8ac4446f5d32eba45d24d1fc5af10ef4bb4c1985148cf110a1",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/sift_tall_blue_grass.json",
+        "sha256": "37cab0edb25314f6281273fa8d450a7e3b0a5759fde0c10feb78ce720d0f567a",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/sift_tall_blue_grass.png",
+        "sha256": "d00094faf5b4f71e398b1f254b46e1466a3570510f3e6b0b108db535684eac95",
+        "origin": "thefict_repaint_reference_researched_flora"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:sift_yellow_flower",
+      "blockstate": {
+        "path": "blockstates/sift_yellow_flower.json",
+        "sha256": "ab754d8e9b004607766860daffaf51fcb5e7e5119e2b720bb3520fc4903d4c5d",
+        "origin": "thefict_original_generated"
+      },
+      "model": {
+        "path": "models/block/sift_yellow_flower.json",
+        "sha256": "62dc3de579996a370e194adc26a3dbb26f2a1fbe01379e7f417f5f196ae521af",
+        "origin": "thefict_original_generated"
+      },
+      "texture": {
+        "path": "textures/block/sift_yellow_flower.png",
+        "sha256": "cfac49ae3b9fc96e51aa9cd457490f51b4a9371615c8b648696fe3c350366a88",
+        "origin": "thefict_repaint_reference_researched_flora"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:siftslate",
+      "blockstate": {
+        "path": "blockstates/siftslate.json",
+        "sha256": "ff173c96479bbcf1881f6e959c8df7317a161d8f823a5a3c831e047e8588c806",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/siftslate.json",
+        "sha256": "4cc8713ace29e65f71bb57d27fc57b062cc875f9b389cb253d9986a469a0ecdc",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/siftslate.png",
+        "sha256": "c9965c69f30f47745b91d25e1e6b80eab5e94a313ee08561bc4702cffff8e0d4",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:siftslate_brick_slab",
+      "blockstate": {
+        "path": "blockstates/siftslate_brick_slab.json",
+        "sha256": "c1c5093cd0a9fff8415760d46cec776299b2bf6618af1d079d71f95a371b26ae",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/siftslate_brick_slab.json",
+        "sha256": "603e92a13448e19c7743a8705cc354a1b98c8e1a701741a772ef58c1541645da",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:siftslate_brick_stairs",
+      "blockstate": {
+        "path": "blockstates/siftslate_brick_stairs.json",
+        "sha256": "53fbfb44935e6fa29444209b744eb41abac193b71d24fc7095d645cdd728d397",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/siftslate_brick_stairs.json",
+        "sha256": "06a76d1ba8c9b3237b0021bc112793feedf85b12bcc534d8a58cbfce123292da",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:siftslate_brick_wall",
+      "blockstate": {
+        "path": "blockstates/siftslate_brick_wall.json",
+        "sha256": "c1984cd5ed16ff9b44693f28c024c0008d7f15337fd1914024770e4e771ea10e",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": null,
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:siftslate_bricks",
+      "blockstate": {
+        "path": "blockstates/siftslate_bricks.json",
+        "sha256": "e67b507368a98c4a71d0eed3bc22caaabd83060b27a4bb90bfe092f5c7b8bb2f",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/siftslate_bricks.json",
+        "sha256": "bb703fd75d4b8d4a5a2b3f11555261f0279b8c05d23184364e82645637594f0c",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/siftslate_bricks.png",
+        "sha256": "001da705dfd08821a71d755c11199355ef802ac2ff6f67618369b60574bd6810",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:siftslate_growth",
+      "blockstate": {
+        "path": "blockstates/siftslate_growth.json",
+        "sha256": "d1ace7bbbb1496929976fd960d8a6b768a5da4d47b7552df717fb7fea8dd553e",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/siftslate_growth.json",
+        "sha256": "305eb338420c5b77afda7457fc1f8346dcf34ba8da14d40532acf12511ee2e3c",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:siftslate_hanging_roots",
+      "blockstate": {
+        "path": "blockstates/siftslate_hanging_roots.json",
+        "sha256": "fdeb5efc294cac9df69586ab09201b7bee487aade9a12d60312e555e639873c5",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/siftslate_hanging_roots.json",
+        "sha256": "1d36d5d7abc9d5cb1e88b38c13e6439c183a31c8b470a3cbaa53cfd9ba78cc71",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/siftslate_hanging_roots.png",
+        "sha256": "b891b8993aade31d46d1ed162e947c51f848a44370c2f280105ae8841f6ed75e",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:siftslate_stalks",
+      "blockstate": {
+        "path": "blockstates/siftslate_stalks.json",
+        "sha256": "cab231b55de74bf8bb503c937947351fcaf47120b21f886e12d4ef91897169e8",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/siftslate_stalks.json",
+        "sha256": "02d7ecf90153f16f739cfe6c02b2df271238df1df053d330bb848168773078e0",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/siftslate_stalks.png",
+        "sha256": "c5c6f9d0531265981b80c65309178033e1ed3b82d8ad845617642ab3e3d7b2c6",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:sonorous_deepslate",
+      "blockstate": {
+        "path": "blockstates/sonorous_deepslate.json",
+        "sha256": "acacb7ce6d37fd290037881a05836b164f56e7e513c9bdc34364e063eb46067b",
+        "origin": "mielon_mit_public_snapshot"
+      },
+      "model": null,
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:soul_block",
+      "blockstate": {
+        "path": "blockstates/soul_block.json",
+        "sha256": "52cd564bb06bd5abd52c62600f59bccd4411f53fa61d02bc3b00e56c9a8c67dd",
+        "origin": "mielon_mit_public_snapshot"
+      },
+      "model": {
+        "path": "models/block/soul_block.json",
+        "sha256": "16d413cefd972b5562a2093d1297df0a27ed77aa56f0b629aee3f46dfa203990",
+        "origin": "mielon_mit_public_snapshot"
+      },
+      "texture": {
+        "path": "textures/block/soul_block.png",
+        "sha256": "5c3395cd48d8b37e6e12fb30c28b33c4c6ba2beb77a2d2b81707006b8f6cd143",
+        "origin": "mielon_mit_public_snapshot"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:stripped_ash_willow_log",
+      "blockstate": {
+        "path": "blockstates/stripped_ash_willow_log.json",
+        "sha256": "56131ff090ffbacbf27db48239a08462659abffa073bc5540d4338e25146b577",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/stripped_ash_willow_log.json",
+        "sha256": "060ded86ac826b79c36ac2683a233ac318213ca442436aaf24079606602e3e0c",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/stripped_ash_willow_log.png",
+        "sha256": "ed3efe04b241db0112bcf55b4b073ba3347f5368574bfb64841864a049b42951",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:stripped_ash_willow_wood",
+      "blockstate": {
+        "path": "blockstates/stripped_ash_willow_wood.json",
+        "sha256": "e78c4ef6fee6279665549b83ae594535a2cb9ff963c639f06f94048b65890aed",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/stripped_ash_willow_wood.json",
+        "sha256": "8d77dc4bdfc629d475593f0144fbebe7e3deb32b1123ae70d9a352fc128db775",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:stripped_overgrown_willow_log",
+      "blockstate": {
+        "path": "blockstates/stripped_overgrown_willow_log.json",
+        "sha256": "dad98dc9809e2405b14ad1ba283b884f8ebbbf530d39558064d84c6d5882b2ad",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/stripped_overgrown_willow_log.json",
+        "sha256": "5daeecf2e9914374cc212d28aa990a08e2fc055b62228799bc18bb58f3a7c3f3",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/stripped_overgrown_willow_log.png",
+        "sha256": "2f9fe883ae9b80a69f5d8f80b3025399692f8a215eb64f76bd43f09348763237",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:stripped_overgrown_willow_wood",
+      "blockstate": {
+        "path": "blockstates/stripped_overgrown_willow_wood.json",
+        "sha256": "690a20e16d96360a721fb2ee31bf9c09af75bf296f56694d62811d1d29740e05",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/stripped_overgrown_willow_wood.json",
+        "sha256": "3c1a2645a57602a759310859a1b2cb6d79a9effd2f75f1798571603ab1805906",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:sunburst_plant",
+      "blockstate": {
+        "path": "blockstates/sunburst_plant.json",
+        "sha256": "00374112ad7072fb8854f8b784881368363aefa510449bc9e1436933a35c9dca",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/sunburst_plant.json",
+        "sha256": "5bdee50287c438f55b5529ae2f6fc66229773666941d02dafbdeefb3da2c036a",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": null,
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    },
+    {
+      "id": "thefict:whisperbloom",
+      "blockstate": {
+        "path": "blockstates/whisperbloom.json",
+        "sha256": "859a96361a852efe5fa6c7f5029041921b1df8723de6b4ef7bf465411f92e29b",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "model": {
+        "path": "models/block/whisperbloom.json",
+        "sha256": "c9b83e24d040ba2414c0a65507856e4bf49c5409dfd251f90692e2ace931366e",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "texture": {
+        "path": "textures/block/whisperbloom.png",
+        "sha256": "77e64e6db6a6a18e21023be9bdc7767787adcd4ff0ae8cb4019cd00098462e34",
+        "origin": "mielon_mit_neoforge_1_21_1"
+      },
+      "registration": "requires_DeferredRegister_block_and_BlockItem_when_applicable"
+    }
+  ],
+  "sounds": [
+    {
+      "id": "thefict:ambient.ichor_bubble",
+      "samples": [
+        {
+          "path": "sounds/ambient/ichor_bubble.ogg",
+          "sha256": "e78ab727dcffdec2bcf6d26c063089b39539051f52f7234d6a6e97341db08112",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.ambient.ichor_bubble",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:ambient.ichor_burn",
+      "samples": [
+        {
+          "path": "sounds/ambient/ichor_burn.ogg",
+          "sha256": "34f21e8e41e1264222291dc86cfcf7e3a29cf9279a4708db8a502e8e86fa0646",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.ambient.ichor_burn",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:ambient.ichor_flow",
+      "samples": [
+        {
+          "path": "sounds/ambient/ichor_flow.ogg",
+          "sha256": "dc33c35c867ddc54f830b293a5680dc3793ef328b5c93d391b71dcc4ee95c355",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.ambient.ichor_flow",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:ambient.portal_close_original",
+      "samples": [
+        {
+          "path": "sounds/ambient/portal_close_original.ogg",
+          "sha256": "e1f52d5b5847d0b71b6ddd8e61e41a5c32b93be6badcb9de42f54c13cfa71486",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.ambient.portal_close_original",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:ambient.portal_hum",
+      "samples": [
+        {
+          "path": "sounds/ambient/portal_hum.ogg",
+          "sha256": "d20f4edcd10f1b48d3eda72f0a0459783602e633c3e6978d6c48f0cda02ce632",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.ambient.portal_hum",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:ambient.soul_block_remove",
+      "samples": [
+        {
+          "path": "sounds/ambient/soul_block_remove.ogg",
+          "sha256": "72f34d8a25b18a1f9b179aaca56a7c39477e8c4a38ffbdcb00d7597106ee005f",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.ambient.soul_block_remove",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:ambient.soul_block_restore",
+      "samples": [
+        {
+          "path": "sounds/ambient/soul_block_restore.ogg",
+          "sha256": "8c4df5c2646d6ba1659b6a4703c367a1ec2614addd0fd8c47bd30f5f94122c7f",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.ambient.soul_block_restore",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:ambient.trill",
+      "samples": [
+        {
+          "path": "sounds/ambient/trill.ogg",
+          "sha256": "22f144caf61643402d18c537a004c2c7571af858e5e8c659e87bf3e71355df6b",
+          "origin": "thefict_original_ambient_trill"
+        }
+      ],
+      "subtitle": "subtitles.thefict.ambient.trill",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:block.sonorous_deepslate.sound_1",
+      "samples": [
+        {
+          "path": "sounds/block/sonorous/sonorous_deepslate_sound_1.ogg",
+          "sha256": "565e222388def42c3405d63b27554c69fce99c4c5fd382ac99bfa9615a1816f4",
+          "origin": "mielon_mit_public_snapshot"
+        }
+      ],
+      "subtitle": "subtitles.thefict.block.sonorous_deepslate.sound_1",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:block.sonorous_deepslate.sound_2",
+      "samples": [
+        {
+          "path": "sounds/block/sonorous/sonorous_deepslate_sound_2.ogg",
+          "sha256": "4d1e2e253daf601cd38dd9e04baeaa952c89e579cc017c355c700079ded96f23",
+          "origin": "mielon_mit_public_snapshot"
+        }
+      ],
+      "subtitle": "subtitles.thefict.block.sonorous_deepslate.sound_2",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:block.sonorous_deepslate.sound_3",
+      "samples": [
+        {
+          "path": "sounds/block/sonorous/sonorous_deepslate_sound_3.ogg",
+          "sha256": "301ce780bf8a9ff67862dc88d2a63b34945f998e4c2b4d4c0e91fa396b35e5b9",
+          "origin": "mielon_mit_public_snapshot"
+        }
+      ],
+      "subtitle": "subtitles.thefict.block.sonorous_deepslate.sound_3",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:block.sonorous_deepslate.sound_4",
+      "samples": [
+        {
+          "path": "sounds/block/sonorous/sonorous_deepslate_sound_4.ogg",
+          "sha256": "11c27e9f2f274bfdc613882afd2054a7d25bfa7753ea224826f68c88e81fe9c4",
+          "origin": "mielon_mit_public_snapshot"
+        }
+      ],
+      "subtitle": "subtitles.thefict.block.sonorous_deepslate.sound_4",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:block.sonorous_deepslate.sound_5",
+      "samples": [
+        {
+          "path": "sounds/block/sonorous/sonorous_deepslate_sound_5.ogg",
+          "sha256": "c1ac85f3b73e0b4b6082c790b62946c48750c23c9166df0777e2c6e37a15c43a",
+          "origin": "mielon_mit_public_snapshot"
+        }
+      ],
+      "subtitle": "subtitles.thefict.block.sonorous_deepslate.sound_5",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:block.sonorous_deepslate.sound_6",
+      "samples": [
+        {
+          "path": "sounds/block/sonorous/sonorous_deepslate_sound_6.ogg",
+          "sha256": "2b28ea560cad87f30fb480e39bceb2c56e2e570a88090321b694cd54346e2f1e",
+          "origin": "mielon_mit_public_snapshot"
+        }
+      ],
+      "subtitle": "subtitles.thefict.block.sonorous_deepslate.sound_6",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:block.sonorous_deepslate.sound_7",
+      "samples": [
+        {
+          "path": "sounds/block/sonorous/sonorous_deepslate_sound_7.ogg",
+          "sha256": "a27839bfd0786358c7a52be61c2efe818f52c7d496568295d89d7365e34b0ccf",
+          "origin": "mielon_mit_public_snapshot"
+        }
+      ],
+      "subtitle": "subtitles.thefict.block.sonorous_deepslate.sound_7",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:block.sonorous_deepslate.sound_8",
+      "samples": [
+        {
+          "path": "sounds/block/sonorous/sonorous_deepslate_sound_8.ogg",
+          "sha256": "39fb28e6264ff13f2213d5345429283b4240ed0382289f319332fdad2df33d71",
+          "origin": "mielon_mit_public_snapshot"
+        }
+      ],
+      "subtitle": "subtitles.thefict.block.sonorous_deepslate.sound_8",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.bloombud.ambient",
+      "samples": [
+        {
+          "path": "sounds/entity/bloombud/ambient.ogg",
+          "sha256": "7ca2a833c44544a118bf7ec922fd40a526d7f5c8e0bda1c3f5da366d5dc4d413",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.bloombud.ambient",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.bloombud.death",
+      "samples": [
+        {
+          "path": "sounds/entity/bloombud/death.ogg",
+          "sha256": "1374695fbff1b6fe79de7f2922a2097d8f29320adfad465495a0ca74eb3f37f0",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.bloombud.death",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.bloombud.hurt",
+      "samples": [
+        {
+          "path": "sounds/entity/bloombud/hurt.ogg",
+          "sha256": "ea110cf8bbd91bebb9dc171d32b742f8e16c13378f79653e93a0485308944db7",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.bloombud.hurt",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.bloombud.step",
+      "samples": [
+        {
+          "path": "sounds/entity/bloombud/step.ogg",
+          "sha256": "300e3cb8f6849467465e9742e954d82950dd2bbacc3ea4c3a6780d25e52a83b6",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.bloombud.step",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.blub.ambient",
+      "samples": [
+        {
+          "path": "sounds/entity/blub/ambient.ogg",
+          "sha256": "aaacb02ca259e105a6fcf6d647076cab4d38b518c4a79f2ae9f2c2ad31d8db1c",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.blub.ambient",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.blub.death",
+      "samples": [
+        {
+          "path": "sounds/entity/blub/death.ogg",
+          "sha256": "e5a9c79c6010be48522fe1b746c0eaf33d8dd6b96fe667eaad0b314aca6d75e6",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.blub.death",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.blub.hurt",
+      "samples": [
+        {
+          "path": "sounds/entity/blub/hurt.ogg",
+          "sha256": "b6680ce45f1628437527fbe738b349f639a4b8498b51573c2fa33e4c4ebadfea",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.blub.hurt",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.blub.step",
+      "samples": [
+        {
+          "path": "sounds/entity/blub/step.ogg",
+          "sha256": "29f2c285864e61874081c1a1e12d49bb05a9426409d57e33c818c6cc682306af",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.blub.step",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.echo_golem.ambient",
+      "samples": [
+        {
+          "path": "sounds/entity/echo_golem/ambient.ogg",
+          "sha256": "5fe289cb390cc00d879a89f54913d4d97bc4d2267e57e38c02514660621c31cb",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.echo_golem.ambient",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.echo_golem.death",
+      "samples": [
+        {
+          "path": "sounds/entity/echo_golem/death.ogg",
+          "sha256": "228018c1007d7545b79426e2e9cf8c38250f4a357df92cc632247da731de180a",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.echo_golem.death",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.echo_golem.hurt",
+      "samples": [
+        {
+          "path": "sounds/entity/echo_golem/hurt.ogg",
+          "sha256": "bbf9b67e5df1ffca6321f46582a5218d7b0d7859967d3e8b391400be524e98c5",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.echo_golem.hurt",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.echo_golem.step",
+      "samples": [
+        {
+          "path": "sounds/entity/echo_golem/step.ogg",
+          "sha256": "e7032839d92c0ffa3bead2eededcabc109131d220558044a4ed6fa911415ee79",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.echo_golem.step",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.fusefly.ambient",
+      "samples": [
+        {
+          "path": "sounds/entity/fusefly/ambient.ogg",
+          "sha256": "d4f5b8a4d90f0df5eba287612a61013423211dca3ee7d65705501005318ddbed",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.fusefly.ambient",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.fusefly.death",
+      "samples": [
+        {
+          "path": "sounds/entity/fusefly/death.ogg",
+          "sha256": "c2939f4bf4898a66daf31d35d8264b4b1791405362968b119a3f8a4eeec6cb57",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.fusefly.death",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.fusefly.hurt",
+      "samples": [
+        {
+          "path": "sounds/entity/fusefly/hurt.ogg",
+          "sha256": "f6a92d8792009527027fa4cea1be6b730e5bbd69519aae83ebe2a0a4ef319419",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.fusefly.hurt",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.fusefly.step",
+      "samples": [
+        {
+          "path": "sounds/entity/fusefly/step.ogg",
+          "sha256": "fcb01cb7c87a9f9f33aa2b8d3fbb67b03ab2c8b90b10f0aa1b7065a2eb89e71f",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.fusefly.step",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.hurler.ambient",
+      "samples": [
+        {
+          "path": "sounds/entity/hurler/ambient.ogg",
+          "sha256": "1355e44e6566d118ce57ab9f4609aa542c605cddd654fac08d9c48a82937be0b",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.hurler.ambient",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.hurler.death",
+      "samples": [
+        {
+          "path": "sounds/entity/hurler/death.ogg",
+          "sha256": "fa52c3ba569347875bb59c3dcdbad4716a28177d0d80cdb3ebd3a6e4995b7beb",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.hurler.death",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.hurler.hurt",
+      "samples": [
+        {
+          "path": "sounds/entity/hurler/hurt.ogg",
+          "sha256": "d162cbec55bc2d9b46fb875a585e4b7d91a2bae56cf80eb4bc53c6a867cc03c7",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.hurler.hurt",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.hurler.step",
+      "samples": [
+        {
+          "path": "sounds/entity/hurler/step.ogg",
+          "sha256": "70d8266c3010ee9b6f8b98d01202d9b82676bdce5ba443c81eccba301175ff0e",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.hurler.step",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.lootkin.ambient",
+      "samples": [
+        {
+          "path": "sounds/entity/lootkin/ambient.ogg",
+          "sha256": "292f464acea409f8b2d4f7e1bb4a00ac9deb8d19e39dc33324bf0dfc38635c6a",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.lootkin.ambient",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.lootkin.death",
+      "samples": [
+        {
+          "path": "sounds/entity/lootkin/death.ogg",
+          "sha256": "6e6dcf9cc0e0f3b58e2075039bf8b5b8d4d0c212d1fcc2603ed3a0711a52df9b",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.lootkin.death",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.lootkin.hurt",
+      "samples": [
+        {
+          "path": "sounds/entity/lootkin/hurt.ogg",
+          "sha256": "92cee11fcab8139bf9e0bbaed84d556e889c692c3e43077589293d0d33457154",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.lootkin.hurt",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.lootkin.step",
+      "samples": [
+        {
+          "path": "sounds/entity/lootkin/step.ogg",
+          "sha256": "a5097d314c398deacf8361e3e95b36b8df44fcfd2edeaf50530d940e344cc12d",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.lootkin.step",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.nester.ambient",
+      "samples": [
+        {
+          "path": "sounds/entity/nester/ambient.ogg",
+          "sha256": "60c7216bb5bc35d201c4e1f8223961c28db82d8702c748a0200db1440784718b",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.nester.ambient",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.nester.death",
+      "samples": [
+        {
+          "path": "sounds/entity/nester/death.ogg",
+          "sha256": "be4a595a76adf74c4baccd648d0d686264cf4c386e57b27908e41357ac850134",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.nester.death",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.nester.hurt",
+      "samples": [
+        {
+          "path": "sounds/entity/nester/hurt.ogg",
+          "sha256": "6763a90cfcc626651f167f02f71de5e2b8f0817bd6692fd99304b0999a4849dc",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.nester.hurt",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.nester.step",
+      "samples": [
+        {
+          "path": "sounds/entity/nester/step.ogg",
+          "sha256": "8e8cd42a8d33792107692e21f8a2e7ce43ca37445bbecec5753d942f890a73dd",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.nester.step",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.nuzzle.ambient",
+      "samples": [
+        {
+          "path": "sounds/entity/nuzzle/ambient.ogg",
+          "sha256": "7fb5b513d816d08e9b2c0e2dd8bb8771da32e0d5a3cad89c3987d997666d1436",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.nuzzle.ambient",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.nuzzle.death",
+      "samples": [
+        {
+          "path": "sounds/entity/nuzzle/death.ogg",
+          "sha256": "21f71a286e9e386c7bec1e0f5ea8924b00468d519b77589a0d1fc40dccd5ecc9",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.nuzzle.death",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.nuzzle.hurt",
+      "samples": [
+        {
+          "path": "sounds/entity/nuzzle/hurt.ogg",
+          "sha256": "351c6fd9d7a3b13df18fb3382b009c78891c42818b9e2e7d2d74bcdf9eed137d",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.nuzzle.hurt",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.nuzzle.step",
+      "samples": [
+        {
+          "path": "sounds/entity/nuzzle/step.ogg",
+          "sha256": "1b8382b0bca768927736f4f2ee2bc3d43a29271422a52f7715ac481ec5041dfe",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.nuzzle.step",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.pollinator.ambient",
+      "samples": [
+        {
+          "path": "sounds/entity/pollinator/ambient.ogg",
+          "sha256": "2eb2117941d6b22655769102f597ed48f0975e25d7534e6261e6237b8844abde",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.pollinator.ambient",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.pollinator.death",
+      "samples": [
+        {
+          "path": "sounds/entity/pollinator/death.ogg",
+          "sha256": "983bc85e34beb02abd96980874809a98f282f563044b8fa6c3b25b2b3bb565ce",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.pollinator.death",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.pollinator.hurt",
+      "samples": [
+        {
+          "path": "sounds/entity/pollinator/hurt.ogg",
+          "sha256": "54aa7c6e8c1b80d0340314dcf38ef43f9cfd986c9c9da7f9d71d4836b8f1e86e",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.pollinator.hurt",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.pollinator.step",
+      "samples": [
+        {
+          "path": "sounds/entity/pollinator/step.ogg",
+          "sha256": "d1af04456b6583fee530dbba99bbc3ea94697d823de66f3220b8c186b1d2fecd",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.pollinator.step",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.prickle.ambient",
+      "samples": [
+        {
+          "path": "sounds/entity/prickle/ambient.ogg",
+          "sha256": "b3735a7bfadb47e74761ce78341cfd94024b79aaeea38cc6c83c45d7c56197ea",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.prickle.ambient",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.prickle.death",
+      "samples": [
+        {
+          "path": "sounds/entity/prickle/death.ogg",
+          "sha256": "62af46520aa87b8e4bab424a06927ee401e203ff46ad196c88bb65a61ed42647",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.prickle.death",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.prickle.hurt",
+      "samples": [
+        {
+          "path": "sounds/entity/prickle/hurt.ogg",
+          "sha256": "5deced2d77fa3e7f4d68032c84e40d8cfc046a0a2b921a84d45c79d9bb817492",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.prickle.hurt",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.prickle.step",
+      "samples": [
+        {
+          "path": "sounds/entity/prickle/step.ogg",
+          "sha256": "13a26efff5cc55df86499771327e90c7f2113113cb4727a1ed141f86aeba2def",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.prickle.step",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.roamroot.ambient",
+      "samples": [
+        {
+          "path": "sounds/entity/roamroot/ambient.ogg",
+          "sha256": "e736a94b9fe4ffc9d2baeb99e1bbe8397e151c34b03da6c7c2921e6d0bb88ab9",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.roamroot.ambient",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.roamroot.death",
+      "samples": [
+        {
+          "path": "sounds/entity/roamroot/death.ogg",
+          "sha256": "f72935258692c3a3f4546701d4793d149cf136e0444b617dc9184eb5558bf950",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.roamroot.death",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.roamroot.hurt",
+      "samples": [
+        {
+          "path": "sounds/entity/roamroot/hurt.ogg",
+          "sha256": "638cfec89411e8f3a4c633b4dbc5c12851d3782e5d3c2a2faf4f561213d75ca7",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.roamroot.hurt",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.roamroot.step",
+      "samples": [
+        {
+          "path": "sounds/entity/roamroot/step.ogg",
+          "sha256": "a46dd0679840aa70725a4834a676dc8df8744f10a7d58021bcd834202065e74d",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.roamroot.step",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.scavenger.ambient",
+      "samples": [
+        {
+          "path": "sounds/entity/scavenger/ambient.ogg",
+          "sha256": "0ef9be52b936def3645beb5151f79c2da4a19569ce9290d06287bdc3f32bd3cc",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.scavenger.ambient",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.scavenger.death",
+      "samples": [
+        {
+          "path": "sounds/entity/scavenger/death.ogg",
+          "sha256": "cbcd5f8bddc88e621b4c25c534c80da79f343dc30ea0ecd020b76d6c1e0a9f08",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.scavenger.death",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.scavenger.hurt",
+      "samples": [
+        {
+          "path": "sounds/entity/scavenger/hurt.ogg",
+          "sha256": "5937495cfe95dbea85b7a16fdcb26406175d3f27ef1dde49ead0d001e6b15c7b",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.scavenger.hurt",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.scavenger.step",
+      "samples": [
+        {
+          "path": "sounds/entity/scavenger/step.ogg",
+          "sha256": "1263c9e3b5c55e320918604ea8f224a7265550bb583fb4d910befa23317331ca",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.scavenger.step",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.seedling.ambient",
+      "samples": [
+        {
+          "path": "sounds/entity/seedling/ambient.ogg",
+          "sha256": "e5207a01a48e507d13f32a2a383da555a393016d92fed6887c8865c19c652319",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.seedling.ambient",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.seedling.death",
+      "samples": [
+        {
+          "path": "sounds/entity/seedling/death.ogg",
+          "sha256": "e8e55bfa472926baecef75dbcb825c0e44195ec59f9fb2168126110a66b15c3f",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.seedling.death",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.seedling.hurt",
+      "samples": [
+        {
+          "path": "sounds/entity/seedling/hurt.ogg",
+          "sha256": "42841b2a0c9dd89c828e382a989aa10a5ea5846bd6c05bbec7608dd2596b9530",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.seedling.hurt",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.seedling.step",
+      "samples": [
+        {
+          "path": "sounds/entity/seedling/step.ogg",
+          "sha256": "3fed62a7ef339d6e51564e48b6c7b7407cc0ab250f7a40c5e19493a557b112f1",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.seedling.step",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.sentinel.ambient",
+      "samples": [
+        {
+          "path": "sounds/entity/sentinel/ambient.ogg",
+          "sha256": "688715d0e5f8eaa8fc7646030d3de548bfd29c4aa2d243596ed7e274ebd03c35",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.sentinel.ambient",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.sentinel.death",
+      "samples": [
+        {
+          "path": "sounds/entity/sentinel/death.ogg",
+          "sha256": "87a440978031142724685fb0d76044f9d2ac3f29b4fa837328eb3be3427f8662",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.sentinel.death",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.sentinel.hurt",
+      "samples": [
+        {
+          "path": "sounds/entity/sentinel/hurt.ogg",
+          "sha256": "514c88af9da2f26ba50f455eb8726dfa63c2bb23c22e933493671e9a3c04d275",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.sentinel.hurt",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.sentinel.step",
+      "samples": [
+        {
+          "path": "sounds/entity/sentinel/step.ogg",
+          "sha256": "09167e950f70b9ac9432c0505280ca8ee31659d88c8358369a2c7c99a2a78e69",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.sentinel.step",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.sifter.ambient",
+      "samples": [
+        {
+          "path": "sounds/entity/sifter/ambient.ogg",
+          "sha256": "d66ca31959e43adc94db1eb3c0f04f47fbdee8f9bc121416139c6d5250bc95de",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.sifter.ambient",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.sifter.death",
+      "samples": [
+        {
+          "path": "sounds/entity/sifter/death.ogg",
+          "sha256": "737d6e801dba3f56dfcdc38192050fded54b153518f4da7252de0eb67f1c5a1c",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.sifter.death",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.sifter.hurt",
+      "samples": [
+        {
+          "path": "sounds/entity/sifter/hurt.ogg",
+          "sha256": "f20187acd28844ce296d1999410f4195ecf17a7dc7e6ccdaec031fcea8b082ff",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.sifter.hurt",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.sifter.step",
+      "samples": [
+        {
+          "path": "sounds/entity/sifter/step.ogg",
+          "sha256": "2f462231cf94b41004d7c09f2d6b90a3cf7d06ae5f58ff36f10d79adf6aeb76e",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.sifter.step",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.singer.ambient",
+      "samples": [
+        {
+          "path": "sounds/entity/singer/ambient.ogg",
+          "sha256": "b9d0e8acae8b46ccfc2bb22dd51ca82f27442cd701ef96966d780a85ef182c23",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.singer.ambient",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.singer.death",
+      "samples": [
+        {
+          "path": "sounds/entity/singer/death.ogg",
+          "sha256": "004016b1ce0351fb579fe7367d885b42aefd93d98716ee0888aa25e1da616289",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.singer.death",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.singer.hurt",
+      "samples": [
+        {
+          "path": "sounds/entity/singer/hurt.ogg",
+          "sha256": "9e35dbe845f321e0e6987af4323191d24e62c881a21ef7e6e06dfdacd822d3d6",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.singer.hurt",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.singer.sing",
+      "samples": [
+        {
+          "path": "sounds/entity/singer/sing_original.ogg",
+          "sha256": "784609405e793d9efd7da327d41ea300c51350cd194b6baf89ca746ef8b25352",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.singer.sing",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.singer.step",
+      "samples": [
+        {
+          "path": "sounds/entity/singer/step.ogg",
+          "sha256": "e8f1381dc56bb7b61911c92f978ef6c60f3f618dc5869992eac2a2144efd09e3",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.singer.step",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.slabber.ambient",
+      "samples": [
+        {
+          "path": "sounds/entity/slabber/ambient.ogg",
+          "sha256": "5eb177d9a1a866bf56755fda032820b2e8348885694bed90ec7ab8524d75b8d7",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.slabber.ambient",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.slabber.death",
+      "samples": [
+        {
+          "path": "sounds/entity/slabber/death.ogg",
+          "sha256": "2f5b9280504f6bc76279d201ebd7594b52d312910ee42406f5cb74cfc42bd4ff",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.slabber.death",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.slabber.hurt",
+      "samples": [
+        {
+          "path": "sounds/entity/slabber/hurt.ogg",
+          "sha256": "2c986a9b690f5012bc349957e15ccd3fbc673688c8ec8ecc1ae02695ee673b36",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.slabber.hurt",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.slabber.step",
+      "samples": [
+        {
+          "path": "sounds/entity/slabber/step.ogg",
+          "sha256": "1d58f0a7bca97b2e64ea9da2bb9d9d21fd6726520dc45dab746be5c71d9eab34",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.slabber.step",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.sprout.ambient",
+      "samples": [
+        {
+          "path": "sounds/entity/sprout/ambient.ogg",
+          "sha256": "212e5cebc054222c76423833638e660ec0b16e8702d2914e09fa9e770b46d39b",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.sprout.ambient",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.sprout.death",
+      "samples": [
+        {
+          "path": "sounds/entity/sprout/death.ogg",
+          "sha256": "7567b99efb0957e8fc306fff9ec2a17a33f2031a284c088592c14ec04eb5693a",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.sprout.death",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.sprout.hurt",
+      "samples": [
+        {
+          "path": "sounds/entity/sprout/hurt.ogg",
+          "sha256": "c248d2adfc3b209eadeee0d21e38b365325f4ffa5f112adfa99501efe4b618fe",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.sprout.hurt",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.sprout.step",
+      "samples": [
+        {
+          "path": "sounds/entity/sprout/step.ogg",
+          "sha256": "83289fea03c32aae027f1292a31d50de5bc5d18a435a72cc51d1aa1abcbe201a",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.sprout.step",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.stalker.ambient",
+      "samples": [
+        {
+          "path": "sounds/entity/stalker/ambient.ogg",
+          "sha256": "486195931bb2ab8a283b541c5ed71a7c78e208c7006cf1c3242d269e29f033b8",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.stalker.ambient",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.stalker.death",
+      "samples": [
+        {
+          "path": "sounds/entity/stalker/death.ogg",
+          "sha256": "f321e7fe964ce95cdcd1ff267d3a7873b9d17edac1b51affa01f3538b0e5a46e",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.stalker.death",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.stalker.hurt",
+      "samples": [
+        {
+          "path": "sounds/entity/stalker/hurt.ogg",
+          "sha256": "10e0d079006d7853ea6cc7c7b64cccb893d0a23b929067f0ae674df3c16c1243",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.stalker.hurt",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.stalker.step",
+      "samples": [
+        {
+          "path": "sounds/entity/stalker/step.ogg",
+          "sha256": "22a12f4d2b816455ca22cea34bbbcf5f2fd6b699a971c2eb127434032301c3a8",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.stalker.step",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.tuner.ambient",
+      "samples": [
+        {
+          "path": "sounds/entity/tuner/ambient.ogg",
+          "sha256": "867fb06301c7a08f0d53a71a706a5b98eeb0ff960e5699913a4f6228a40cf1b3",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.tuner.ambient",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.tuner.death",
+      "samples": [
+        {
+          "path": "sounds/entity/tuner/death.ogg",
+          "sha256": "3737862e72c88df7888568aa59a3a6862f24aa98acf83eb3992f1caaf194228f",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.tuner.death",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.tuner.hurt",
+      "samples": [
+        {
+          "path": "sounds/entity/tuner/hurt.ogg",
+          "sha256": "9d3380ea5ced0e3d937f57c88f49f357d4cf5e34d6378088a6e242cc0e6ff376",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.tuner.hurt",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.tuner.step",
+      "samples": [
+        {
+          "path": "sounds/entity/tuner/step.ogg",
+          "sha256": "3dfa5a38bb10f7bae2080241d10aa26a93793ac4e896b6f2d305a78b6fc3a91a",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.tuner.step",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.wobble.ambient",
+      "samples": [
+        {
+          "path": "sounds/entity/wobble/ambient.ogg",
+          "sha256": "2b8f8d6ec7dd6ed96ba1d3fe3c9a1bf47989bc103608c2927c3d9257d28864b8",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.wobble.ambient",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.wobble.death",
+      "samples": [
+        {
+          "path": "sounds/entity/wobble/death.ogg",
+          "sha256": "cac54acb1a7c6ac4f4de0d1604ed5f192a313c7ff1bfe3c39910aaedaf9b31c4",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.wobble.death",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.wobble.hurt",
+      "samples": [
+        {
+          "path": "sounds/entity/wobble/hurt.ogg",
+          "sha256": "6f905f6d964f067556d4533d0beafca5f64018961c43a53ae1a3877f0a12b8e7",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.wobble.hurt",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:entity.wobble.step",
+      "samples": [
+        {
+          "path": "sounds/entity/wobble/step.ogg",
+          "sha256": "7e8777365589eaac749f053cde07d45b89b1a1611fb864ccaa628f1033ead7b7",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.entity.wobble.step",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:music.humbler_huskland",
+      "samples": [
+        {
+          "path": "sounds/music/humbler_huskland_ambient_original.ogg",
+          "sha256": "81f398ee6663f88a274c9193fddba932c17c97b806413f7e882f66232027c28a",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.music.humbler_huskland",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:music.lullaby_hills",
+      "samples": [
+        {
+          "path": "sounds/music/lullaby_hills_ambient_original.ogg",
+          "sha256": "8308234f10f5350888ffeb23c1665b4cd2ed43af3777f091c83f154fde938e03",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.music.lullaby_hills",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:music.singers_meadow",
+      "samples": [
+        {
+          "path": "sounds/music/singers_meadow_ambient_original.ogg",
+          "sha256": "9af449b965d7b7ff2f493f59c62d22660bc84a4626bfe68d1fbb8ea141b10b5c",
+          "origin": "thefict_original_synthesized_audio"
+        }
+      ],
+      "subtitle": "subtitles.thefict.music.singers_meadow",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:the_sift_portal_close",
+      "samples": [
+        {
+          "path": "sounds/block/sift_portal/close.ogg",
+          "sha256": "cb0d2b59af66fb83aec906007a55aaced5fb80dac34b0c570598531d9e8fad16",
+          "origin": "mielon_mit_public_snapshot"
+        }
+      ],
+      "subtitle": "subtitles.thefict.the_sift_portal_close",
+      "registration": "requires_SoundEvent_registration"
+    },
+    {
+      "id": "thefict:the_sift_portal_open",
+      "samples": [
+        {
+          "path": "sounds/block/sift_portal/open.ogg",
+          "sha256": "4c230ea106b3bdb7543e9a9724ae944303e7a0939159edb175e197a53644073f",
+          "origin": "mielon_mit_public_snapshot"
+        }
+      ],
+      "subtitle": "subtitles.thefict.the_sift_portal_open",
+      "registration": "requires_SoundEvent_registration"
+    }
+  ],
+  "note": "No assets are automatically in-game functional without runtime code. Some entities/blocks are speculative candidates and must pass visual QA."
+}

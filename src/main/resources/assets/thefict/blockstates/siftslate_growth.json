@@ -1,0 +1,36 @@
+{
+    "variants":  {
+                     "":  [
+                              {
+                                  "model":  "thefict:block/siftslate_growth"
+                              },
+                              {
+                                  "model":  "thefict:block/siftslate_growth",
+                                  "y":  90
+                              },
+                              {
+                                  "model":  "thefict:block/siftslate_growth",
+                                  "y":  180
+                              },
+                              {
+                                  "model":  "thefict:block/siftslate_growth",
+                                  "y":  270
+                              },
+                              {
+                                  "model":  "thefict:block/siftslate_growth_mirrored"
+                              },
+                              {
+                                  "model":  "thefict:block/siftslate_growth_mirrored",
+                                  "y":  90
+                              },
+                              {
+                                  "model":  "thefict:block/siftslate_growth_mirrored",
+                                  "y":  180
+                              },
+                              {
+                                  "model":  "thefict:block/siftslate_growth_mirrored",
+                                  "y":  270
+                              }
+                          ]
+                 }
+}

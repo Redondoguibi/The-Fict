@@ -1,0 +1,32 @@
+{
+  "name": "lootkin",
+  "original_model": "Friendlies (texturas talvez)\\Crawler-Chestfinder\\SK_Crawler-ChestFinder.glb",
+  "original_texture": "Friendlies (texturas talvez)\\Crawler-Chestfinder\\T_Crawler_Chestfinder.png",
+  "vertices": 292,
+  "triangles": 146,
+  "roles": {
+    "idle": "crawler_chestfinder_idle",
+    "walk": "crawling_chestfinder_walk",
+    "action": "crawler_chestfinder_interact"
+  },
+  "clips": {
+    "crawler_chestfinder_idle": {
+      "source": "Friendlies (texturas talvez)\\Crawler-Chestfinder\\Animations\\Crawler-ChestFinder_Idle.glb",
+      "frames": 34,
+      "duration": 1.633333,
+      "bytes": 52363
+    },
+    "crawler_chestfinder_interact": {
+      "source": "Friendlies (texturas talvez)\\Crawler-Chestfinder\\Animations\\Crawler-ChestFinder_Interact.glb",
+      "frames": 37,
+      "duration": 1.766667,
+      "bytes": 67527
+    },
+    "crawling_chestfinder_walk": {
+      "source": "Friendlies (texturas talvez)\\Crawler-Chestfinder\\Animations\\Crawling-ChestFinder_Walk.glb",
+      "frames": 19,
+      "duration": 0.866667,
+      "bytes": 31409
+    }
+  }
+}

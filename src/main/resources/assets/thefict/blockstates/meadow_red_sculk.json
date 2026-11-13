@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "thefict:block/meadow_red_sculk"
+      },
+      {
+        "model": "thefict:block/meadow_red_sculk_variation_1"
+      },
+      {
+        "model": "thefict:block/meadow_red_sculk_variation_2"
+      }
+    ]
+  }
+}

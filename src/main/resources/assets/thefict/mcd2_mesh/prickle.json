@@ -1,0 +1,38 @@
+{
+  "name": "prickle",
+  "original_model": "Friendlies (texturas talvez)\\Puke\\SK_Prickle.glb",
+  "original_texture": "Friendlies (texturas talvez)\\Puke\\T_Prickle.png",
+  "vertices": 396,
+  "triangles": 368,
+  "roles": {
+    "idle": "prickle_idle",
+    "walk": "prickle_walk",
+    "action": "prickle_barb"
+  },
+  "clips": {
+    "prickle_barb": {
+      "source": "Friendlies (texturas talvez)\\Puke\\Animations\\Prickle_Barb.glb",
+      "frames": 26,
+      "duration": 1.2,
+      "bytes": 76964
+    },
+    "prickle_idle": {
+      "source": "Friendlies (texturas talvez)\\Puke\\Animations\\Prickle_Idle.glb",
+      "frames": 68,
+      "duration": 3.333333,
+      "bytes": 169066
+    },
+    "prickle_splay": {
+      "source": "Friendlies (texturas talvez)\\Puke\\Animations\\Prickle_Splay.glb",
+      "frames": 61,
+      "duration": 2.966667,
+      "bytes": 157697
+    },
+    "prickle_walk": {
+      "source": "Friendlies (texturas talvez)\\Puke\\Animations\\Prickle_Walk.glb",
+      "frames": 66,
+      "duration": 3.2,
+      "bytes": 202174
+    }
+  }
+}

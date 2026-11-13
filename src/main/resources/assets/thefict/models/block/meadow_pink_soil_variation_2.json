@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "thefict:block/meadow_pink_soil_variation_2"
+  }
+}

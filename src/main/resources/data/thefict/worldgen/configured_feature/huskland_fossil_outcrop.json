@@ -1,0 +1,10 @@
+{
+  "type": "thefict:outcrop",
+  "config": {
+    "state": {
+      "Name": "thefict:huskland_fossil"
+    },
+    "radius": 5,
+    "height": 3
+  }
+}

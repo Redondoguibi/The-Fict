@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "thefict:block/lullaby_green_grass_variation_2",
+    "side": "thefict:block/lullaby_green_grass_side_variation_2",
+    "bottom": "thefict:block/lullaby_soil",
+    "particle": "thefict:block/lullaby_green_grass_side_variation_2"
+  }
+}

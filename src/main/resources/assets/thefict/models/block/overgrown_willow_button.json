@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button",
+  "textures": {
+    "texture": "thefict:block/overgrown_willow_planks"
+  }
+}
