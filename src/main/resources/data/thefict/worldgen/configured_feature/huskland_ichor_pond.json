@@ -1,20 +1,19 @@
 {
-  "type": "minecraft:lake",
+  "type": "thefict:surface_basin",
   "config": {
     "fluid": {
-      "type": "minecraft:simple_state_provider",
-      "state": {
-        "Name": "thefict:ichor",
-        "Properties": {
-          "level": "0"
-        }
-      }
+      "Name": "thefict:ichor"
     },
-    "barrier": {
-      "type": "minecraft:simple_state_provider",
-      "state": {
-        "Name": "thefict:huskland_blue_stone"
-      }
+    "bed": {
+      "Name": "thefict:huskland_blue_stone_cracked"
+    },
+    "shore": {
+      "Name": "thefict:huskland_blue_stone"
+    },
+    "radius": 10,
+    "depth": 4,
+    "shore_plant": {
+      "Name": "thefict:sift_orange_reed"
     }
   }
 }

@@ -1,0 +1,22 @@
+{
+  "structures": [
+    {
+      "structure": "thefict:meadow_illager_cache",
+      "weight": 1
+    },
+    {
+      "structure": "thefict:huskland_carapace_fragment",
+      "weight": 1
+    },
+    {
+      "structure": "thefict:lullaby_stone_brazier",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 10,
+    "separation": 5,
+    "salt": 1285276145
+  }
+}

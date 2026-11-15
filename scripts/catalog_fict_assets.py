@@ -104,6 +104,15 @@ if srcmanifest.is_file():
   for row in csv.DictReader(fi):
    rel=row.get("destination")
    if rel:known[rel]="mcd2_original_direct_authorized_local_source_not_mit_relicense"
+# 2026-11-13 direct MCD2 source pixels: eleven previously-unmapped
+# block resources and both grassy-block side textures (37 RGBA PNGs).
+# These are third-party source pixels, not MIT-authored by The Fict.
+more_direct=Path("docs/assets_mcd2_pending11_exact_import.csv")
+if more_direct.exists():
+ with more_direct.open("r",encoding="utf-8-sig",newline="") as fi:
+  for row in csv.DictReader(fi):
+   rel=row.get("destination")
+   if rel:known[rel]="mcd2_original_authorized_direct_pixel_copy_mapping_may_be_proxy"
 known["lang/en_us.json"]="thefict_lang_generated_and_initial_template"
 known["sounds.json"]="mixed_mielon_events_and_thefict_generated_events"
 rows=[]

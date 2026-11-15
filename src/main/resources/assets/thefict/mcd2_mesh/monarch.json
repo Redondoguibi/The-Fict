@@ -1,0 +1,116 @@
+{
+  "name": "monarch",
+  "original_model": "Enemies (texturas talvez)\\Bosses\\Shade\\SK_ScavengerBoss.glb",
+  "original_texture": "Enemies (texturas talvez)\\Bosses\\Shade\\T_Scavenger_Shade.png",
+  "vertices": 1048,
+  "triangles": 1144,
+  "roles": {
+    "idle": "shade_idle",
+    "walk": "shade_walk",
+    "death": "shade_death",
+    "monarch_sweep": "shade_meleesweep",
+    "monarch_dash": "shade_dashstrike",
+    "monarch_dash_slash": "shade_dashstrikerecovery",
+    "monarch_leap": "shade_calamitycombo_start",
+    "monarch_dive": "shade_calamitycombo_attack1",
+    "monarch_combo_slash": "shade_calamitycombo_attack2",
+    "monarch_combo_dash": "shade_calamitycombo_dashattack",
+    "monarch_second_leap": "shade_calamitycombo_followstart",
+    "monarch_stomp": "shade_calamitycombo_heelstomp",
+    "monarch_summon": "shade_summon",
+    "monarch_clone": "shade_clone",
+    "monarch_spawn": "shade_spawn"
+  },
+  "clips": {
+    "shade_calamitycombo_attack1": {
+      "source": "Enemies (texturas talvez)\\Bosses\\Shade\\Animation\\Shade_CalamityCombo_Attack1.glb",
+      "frames": 16,
+      "duration": 0.733333,
+      "bytes": 118792
+    },
+    "shade_calamitycombo_attack2": {
+      "source": "Enemies (texturas talvez)\\Bosses\\Shade\\Animation\\Shade_CalamityCombo_Attack2.glb",
+      "frames": 34,
+      "duration": 1.6,
+      "bytes": 261508
+    },
+    "shade_calamitycombo_dashattack": {
+      "source": "Enemies (texturas talvez)\\Bosses\\Shade\\Animation\\Shade_CalamityCombo_DashAttack.glb",
+      "frames": 34,
+      "duration": 1.633333,
+      "bytes": 260482
+    },
+    "shade_calamitycombo_followstart": {
+      "source": "Enemies (texturas talvez)\\Bosses\\Shade\\Animation\\Shade_CalamityCombo_FollowStart.glb",
+      "frames": 27,
+      "duration": 1.3,
+      "bytes": 204073
+    },
+    "shade_calamitycombo_heelstomp": {
+      "source": "Enemies (texturas talvez)\\Bosses\\Shade\\Animation\\Shade_CalamityCombo_HeelStomp.glb",
+      "frames": 19,
+      "duration": 0.866667,
+      "bytes": 142089
+    },
+    "shade_calamitycombo_start": {
+      "source": "Enemies (texturas talvez)\\Bosses\\Shade\\Animation\\Shade_CalamityCombo_Start.glb",
+      "frames": 26,
+      "duration": 1.2,
+      "bytes": 198024
+    },
+    "shade_clone": {
+      "source": "Enemies (texturas talvez)\\Bosses\\Shade\\Animation\\Shade_Clone.glb",
+      "frames": 77,
+      "duration": 3.8,
+      "bytes": 547558
+    },
+    "shade_dashstrike": {
+      "source": "Enemies (texturas talvez)\\Bosses\\Shade\\Animation\\Shade_DashStrike.glb",
+      "frames": 31,
+      "duration": 1.5,
+      "bytes": 237984
+    },
+    "shade_dashstrikerecovery": {
+      "source": "Enemies (texturas talvez)\\Bosses\\Shade\\Animation\\Shade_DashStrikeRecovery.glb",
+      "frames": 26,
+      "duration": 1.2,
+      "bytes": 163209
+    },
+    "shade_death": {
+      "source": "Enemies (texturas talvez)\\Bosses\\Shade\\Animation\\Shade_Death.glb",
+      "frames": 66,
+      "duration": 3.2,
+      "bytes": 485685
+    },
+    "shade_idle": {
+      "source": "Enemies (texturas talvez)\\Bosses\\Shade\\Animation\\Shade_Idle.glb",
+      "frames": 76,
+      "duration": 3.733333,
+      "bytes": 551180
+    },
+    "shade_meleesweep": {
+      "source": "Enemies (texturas talvez)\\Bosses\\Shade\\Animation\\Shade_MeleeSweep.glb",
+      "frames": 58,
+      "duration": 2.833333,
+      "bytes": 433393
+    },
+    "shade_spawn": {
+      "source": "Enemies (texturas talvez)\\Bosses\\Shade\\Animation\\Shade_Spawn.glb",
+      "frames": 71,
+      "duration": 3.466667,
+      "bytes": 529644
+    },
+    "shade_summon": {
+      "source": "Enemies (texturas talvez)\\Bosses\\Shade\\Animation\\Shade_Summon.glb",
+      "frames": 66,
+      "duration": 3.2,
+      "bytes": 455984
+    },
+    "shade_walk": {
+      "source": "Enemies (texturas talvez)\\Bosses\\Shade\\Animation\\Shade_Walk.glb",
+      "frames": 19,
+      "duration": 0.9,
+      "bytes": 145886
+    }
+  }
+}

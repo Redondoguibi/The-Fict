@@ -17,6 +17,7 @@ final class SiftOutcropFeature extends Feature<SiftOutcropFeature.Configuration>
 
     static void register(IEventBus bus) {
         FEATURES.register("outcrop", SiftOutcropFeature::new);
+        FEATURES.register("surface_basin", SiftLakeFeature::new);
         FEATURES.register(bus);
     }
 

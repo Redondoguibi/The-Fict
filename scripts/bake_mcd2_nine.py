@@ -38,6 +38,14 @@ CASES = {
     "roamroot": ("Enemies (texturas talvez)/WellspringRangedFella", "SK_WellspringRanged.glb",
                  "T_Wellspring_Ranged.png",
                  {"idle":"Wellspring_Ranged_Idle", "walk":"Wellspring_Ranged_Walk", "action":"Wellspring_Ranged_RangedAttack", "hurt":"Wellspring_Ranged_Staggered"}),
+    "monarch": ("Enemies (texturas talvez)/Bosses/Shade", "SK_ScavengerBoss.glb", "T_Scavenger_Shade.png",
+                {"idle":"Shade_Idle", "walk":"Shade_Walk", "death":"Shade_Death",
+                 "monarch_sweep":"Shade_MeleeSweep", "monarch_dash":"Shade_DashStrike",
+                 "monarch_dash_slash":"Shade_DashStrikeRecovery", "monarch_leap":"Shade_CalamityCombo_Start",
+                 "monarch_dive":"Shade_CalamityCombo_Attack1", "monarch_combo_slash":"Shade_CalamityCombo_Attack2",
+                 "monarch_combo_dash":"Shade_CalamityCombo_DashAttack", "monarch_second_leap":"Shade_CalamityCombo_FollowStart",
+                 "monarch_stomp":"Shade_CalamityCombo_HeelStomp", "monarch_summon":"Shade_Summon",
+                 "monarch_clone":"Shade_Clone", "monarch_spawn":"Shade_Spawn"}),
 }
 DTYPE = {5120:np.dtype('i1'),5121:np.dtype('u1'),5122:np.dtype('<i2'),
          5123:np.dtype('<u2'),5125:np.dtype('<u4'),5126:np.dtype('<f4')}
@@ -198,6 +206,38 @@ def bake_clip(glb, expected_indices, expected_count, dest, fps=20):
 def slug(stem):
     return re.sub(r'[^a-z0-9]+','_',stem.lower()).strip('_')
 
+def bake_monarch_shard(base, folder):
+    source = base / 'VFX' / 'SoulShard'
+    glb = GLB(source / 'SM_Shade_Projectile_01.glb')
+    primitive = glb.doc['meshes'][0]['primitives'][0]
+    attrs = primitive['attributes']
+    uv = glb.accessor(attrs['TEXCOORD_0']).astype('>f4')
+    vertices = glb.accessor(attrs['POSITION'])
+    indices = glb.accessor(primitive['indices']).ravel().astype('>i4')
+    name = 'monarch_shard'
+    (folder / (name + '.fmesh')).write_bytes(
+        b'FMB1' + struct.pack('>II', len(uv), len(indices)) + uv.tobytes() + indices.tobytes())
+    (folder / (name + '__idle.fanim')).write_bytes(
+        b'FAN1' + struct.pack('>IIf', len(uv), 2, 0) + zlib.compress(vertices.astype('>f4').tobytes() * 2))
+    texture = source / 'T_Shade_Projectile_01.png'
+    (DEST / 'textures' / 'entity' / 'monarch' / 'shard.png').write_bytes(texture.read_bytes())
+    (folder / (name + '.json')).write_text(json.dumps({
+        'original_model': str(glb.path.relative_to(SRC)),
+        'original_texture': str(texture.relative_to(SRC)),
+        'roles': {'idle': 'idle'}
+    }, indent=2), encoding='utf-8')
+
+def bake_monarch_eyes(texture, destination):
+    from PIL import Image
+    with Image.open(texture) as color, Image.open(texture.with_name(texture.stem + '_MRES.png')) as material:
+        emissive = np.array(color.convert('RGBA'))
+        strength = np.asarray(material.getchannel('B'))
+        # Minecraft's eyes layer adds RGB to the base color. Bake the
+        # original emission strength into RGB so dark pixels stay dark.
+        emissive[:, :, :3] = (emissive[:, :, :3].astype(np.uint16) * strength[:, :, None]) // 255
+        emissive[:, :, 3] = np.where(strength > 0, emissive[:, :, 3], 0)
+        Image.fromarray(emissive).save(destination)
+
 def build(name):
     source_dir,model_file,texture_file,roles=CASES[name]
     base=SRC/source_dir
@@ -211,7 +251,11 @@ def build(name):
     texdest.write_bytes(texture.read_bytes())
     clips={}
     anim_dir=base/'Animations'
+    if not anim_dir.is_dir():
+        anim_dir=base/'Animation'
     files=sorted(anim_dir.glob('*.glb'))
+    if name == 'monarch':
+        files=[file for file in files if file.stem in roles.values()]
     if not files:
         raise ValueError(f"Missing original animation files: {anim_dir}")
     for file in files:
@@ -228,6 +272,9 @@ def build(name):
               "vertices":nverts,"triangles":len(indexes)//3,
               "roles":rolemap,"clips":clips}
     (dest/(name+'.json')).write_text(json.dumps(manifest,indent=2),encoding='utf-8')
+    if name == 'monarch':
+        bake_monarch_shard(base, dest)
+        bake_monarch_eyes(texture, texdest.with_name('eyes.png'))
     print(name, "triangles",len(indexes)//3,"vertices",nverts,"clips",len(clips),
           "rest_bounds",np.min(rest,axis=0).round(3).tolist(),np.max(rest,axis=0).round(3).tolist())
     return manifest

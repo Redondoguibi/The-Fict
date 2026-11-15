@@ -1,0 +1,8 @@
+{
+  "type": "thefict:surface_landmark",
+  "template": "thefict:huskland_carapace_fragment",
+  "biomes": "thefict:humbler_huskland",
+  "step": "raw_generation",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

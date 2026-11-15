@@ -14,6 +14,7 @@ import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -52,6 +53,8 @@ final class SiftEquipment {
         ARMOR_MATERIALS.register(bus);
         SiftSickleItem.registerCombat();
         SiftBlocks.ITEMS.registerSimpleItem("sift_gold_raw_nugget");
+        SiftBlocks.ITEMS.register("sift_gold_sword", () -> new SwordItem(TOOL_MATERIAL,
+                tool(SwordItem.createAttributes(TOOL_MATERIAL, 3.0F, -2.4F))));
         SiftBlocks.ITEMS.register("sift_gold_pickaxe", () -> new PickaxeItem(TOOL_MATERIAL,
                 tool(PickaxeItem.createAttributes(TOOL_MATERIAL, 1.0F, -2.8F))));
         SiftBlocks.ITEMS.register("sift_gold_axe", () -> new AxeItem(TOOL_MATERIAL,

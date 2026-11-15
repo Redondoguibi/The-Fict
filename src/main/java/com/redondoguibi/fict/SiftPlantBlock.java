@@ -44,7 +44,12 @@ final class SiftPlantBlock extends BushBlock {
 
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        return (hangsFromLeaves && level.getBlockState(pos.above()).is(BlockTags.LEAVES))
-                || super.canSurvive(state, level, pos);
+        if (hangsFromLeaves) {
+            var above = level.getBlockState(pos.above());
+            if (above.is(BlockTags.LEAVES) || above.is(this)) {
+                return true;
+            }
+        }
+        return super.canSurvive(state, level, pos);
     }
 }

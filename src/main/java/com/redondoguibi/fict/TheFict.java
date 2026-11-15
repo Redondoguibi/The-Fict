@@ -11,6 +11,8 @@ public class TheFict {
     public TheFict(IEventBus modBus) {
         SiftBlocks.register(modBus);
         SiftOutcropFeature.register(modBus);
+        SiftHangingVinesDecorator.register(modBus);
+        SiftLandmarkStructure.register(modBus);
         SiftEquipment.register(modBus);
         SiftFluids.register(modBus);
         SiftSounds.register(modBus);
@@ -19,6 +21,7 @@ public class TheFict {
         SiftEntities.register(modBus);
         EchoStatueBlock.register(modBus);
         SiftPortals.register();
+        SiftMonarchEncounter.register();
     }
 
     public static ResourceLocation id(String path) {

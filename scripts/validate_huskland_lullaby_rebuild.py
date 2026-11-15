@@ -10,11 +10,16 @@ problems=[]
 if not A.is_file():raise SystemExit("manifest missing")
 items=list(csv.DictReader(A.open(encoding="utf-8-sig")))
 vars=list(csv.DictReader(V.open(encoding="utf-8-sig")))
+# Historical 11/11 SHA-256 entries remain in the original manifest. A later
+# authorized 15/11 texture pass records the installed bytes separately.
+ACTIVE=Path("docs/assets_nov15_huskland_lullaby_active_sha256.csv")
+current={r["path"]:r["sha256"] for r in csv.DictReader(ACTIVE.open(encoding="utf8"))} if ACTIVE.is_file() else {}
 if len(items)!=61:problems.append(("rebuild","expected_61_png_found_"+str(len(items))))
+if current and set(current)!={row["path"] for row in items}:problems.append(("current_baseline","incomplete_path_coverage"))
 for row in items:
  p=R/row["path"]
  if not p.is_file():problems.append((str(p),"missing_file"));continue
- if hashlib.sha256(p.read_bytes()).hexdigest()!=row["after_sha256"]:
+ if hashlib.sha256(p.read_bytes()).hexdigest()!=current.get(row["path"],row["after_sha256"]):
   problems.append((str(p),"hash_mismatch"))
  try:
   with Image.open(p) as src:

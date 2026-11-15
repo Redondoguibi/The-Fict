@@ -31,7 +31,7 @@ public class TheFictClient {
         event.registerSpriteSet(SiftParticles.ICHOR.get(), SoulParticle.Provider::new);
         event.registerSpriteSet(SiftParticles.SINGER_WAVE.get(), SiftAttackParticle::wave);
         event.registerSpriteSet(SiftParticles.ICHOR_SPLASH.get(), SiftAttackParticle::splash);
-        event.registerSpriteSet(SiftParticles.SOUL_FRAGMENT.get(), SoulParticle.EmissiveProvider::new);
+        event.registerSpriteSet(SiftParticles.SOUL_FRAGMENT.get(), SiftSoulParticle::provider);
         event.registerSpriteSet(SiftParticles.ICHOR_DROP.get(), SiftCombatParticle.Material.ICHOR::provider);
         event.registerSpriteSet(SiftParticles.SCULK_FLAKE.get(), SiftCombatParticle.Material.SCULK::provider);
         event.registerSpriteSet(SiftParticles.SPROUT_POLLEN.get(), SiftCombatParticle.Material.POLLEN::provider);

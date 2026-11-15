@@ -1001,5 +1001,161 @@
       "thefict:entity/blub/jump_3"
     ],
     "subtitle": "subtitles.thefict.entity.blub.jump"
+  },
+  "entity.monarch.ambient": {
+    "sounds": [
+      "thefict:entity/monarch/ambient",
+      "thefict:entity/monarch/ambient_2"
+    ],
+    "subtitle": "subtitles.thefict.entity.monarch.ambient"
+  },
+  "entity.monarch.hurt": {
+    "sounds": [
+      "thefict:entity/monarch/hurt",
+      "thefict:entity/monarch/hurt_2"
+    ],
+    "subtitle": "subtitles.thefict.entity.monarch.hurt"
+  },
+  "entity.monarch.death": {
+    "sounds": [
+      "thefict:entity/monarch/death"
+    ],
+    "subtitle": "subtitles.thefict.entity.monarch.death"
+  },
+  "entity.monarch.spawn": {
+    "sounds": [
+      "thefict:entity/monarch/spawn"
+    ],
+    "subtitle": "subtitles.thefict.entity.monarch.spawn"
+  },
+  "entity.monarch.clone": {
+    "sounds": [
+      "thefict:entity/monarch/clone"
+    ],
+    "subtitle": "subtitles.thefict.entity.monarch.clone"
+  },
+  "entity.monarch.echo_spawn": {
+    "sounds": [
+      "thefict:entity/monarch/echo_spawn"
+    ],
+    "subtitle": "subtitles.thefict.entity.monarch.echo_spawn"
+  },
+  "entity.monarch.summon": {
+    "sounds": [
+      "thefict:entity/monarch/summon"
+    ],
+    "subtitle": "subtitles.thefict.entity.monarch.summon"
+  },
+  "entity.monarch.sweep_draw": {
+    "sounds": [
+      "thefict:entity/monarch/sweep_draw",
+      "thefict:entity/monarch/sweep_draw_2"
+    ],
+    "subtitle": "subtitles.thefict.entity.monarch.sweep_draw"
+  },
+  "entity.monarch.sweep_hit": {
+    "sounds": [
+      "thefict:entity/monarch/sweep_hit",
+      "thefict:entity/monarch/sweep_hit_2"
+    ],
+    "subtitle": "subtitles.thefict.entity.monarch.sweep_hit"
+  },
+  "entity.monarch.dash_draw": {
+    "sounds": [
+      "thefict:entity/monarch/dash_draw",
+      "thefict:entity/monarch/dash_draw_2"
+    ],
+    "subtitle": "subtitles.thefict.entity.monarch.dash_draw"
+  },
+  "entity.monarch.dash_rush": {
+    "sounds": [
+      "thefict:entity/monarch/dash_rush",
+      "thefict:entity/monarch/dash_rush_2"
+    ],
+    "subtitle": "subtitles.thefict.entity.monarch.dash_rush"
+  },
+  "entity.monarch.dash_hit": {
+    "sounds": [
+      "thefict:entity/monarch/dash_hit",
+      "thefict:entity/monarch/dash_hit_2"
+    ],
+    "subtitle": "subtitles.thefict.entity.monarch.dash_hit"
+  },
+  "entity.monarch.calamity_draw": {
+    "sounds": [
+      "thefict:entity/monarch/calamity_draw"
+    ],
+    "subtitle": "subtitles.thefict.entity.monarch.calamity_draw"
+  },
+  "entity.monarch.calamity_dive": {
+    "sounds": [
+      "thefict:entity/monarch/calamity_dive",
+      "thefict:entity/monarch/calamity_dive_2"
+    ],
+    "subtitle": "subtitles.thefict.entity.monarch.calamity_dive"
+  },
+  "entity.monarch.calamity_slash": {
+    "sounds": [
+      "thefict:entity/monarch/calamity_slash"
+    ],
+    "subtitle": "subtitles.thefict.entity.monarch.calamity_slash"
+  },
+  "entity.monarch.calamity_dash_draw": {
+    "sounds": [
+      "thefict:entity/monarch/calamity_dash_draw"
+    ],
+    "subtitle": "subtitles.thefict.entity.monarch.calamity_dash_draw"
+  },
+  "entity.monarch.calamity_dash_rush": {
+    "sounds": [
+      "thefict:entity/monarch/calamity_dash_rush"
+    ],
+    "subtitle": "subtitles.thefict.entity.monarch.calamity_dash_rush"
+  },
+  "entity.monarch.calamity_dash_hit": {
+    "sounds": [
+      "thefict:entity/monarch/calamity_dash_hit"
+    ],
+    "subtitle": "subtitles.thefict.entity.monarch.calamity_dash_hit"
+  },
+  "entity.monarch.calamity_return": {
+    "sounds": [
+      "thefict:entity/monarch/calamity_return"
+    ],
+    "subtitle": "subtitles.thefict.entity.monarch.calamity_return"
+  },
+  "entity.monarch.calamity_stomp": {
+    "sounds": [
+      "thefict:entity/monarch/calamity_stomp",
+      "thefict:entity/monarch/calamity_stomp_2"
+    ],
+    "subtitle": "subtitles.thefict.entity.monarch.calamity_stomp"
+  },
+  "entity.monarch.shard_form": {
+    "sounds": [
+      "thefict:entity/monarch/shard_form",
+      "thefict:entity/monarch/shard_form_2",
+      "thefict:entity/monarch/shard_form_3",
+      "thefict:entity/monarch/shard_form_4",
+      "thefict:entity/monarch/shard_form_5"
+    ],
+    "subtitle": "subtitles.thefict.entity.monarch.shard_form"
+  },
+  "entity.monarch.shard_seek": {
+    "sounds": [
+      "thefict:entity/monarch/shard_seek",
+      "thefict:entity/monarch/shard_seek_2",
+      "thefict:entity/monarch/shard_seek_3"
+    ],
+    "subtitle": "subtitles.thefict.entity.monarch.shard_seek"
+  },
+  "entity.monarch.shard_crack": {
+    "sounds": [
+      "thefict:entity/monarch/shard_crack",
+      "thefict:entity/monarch/shard_crack_2",
+      "thefict:entity/monarch/shard_crack_3",
+      "thefict:entity/monarch/shard_crack_4"
+    ],
+    "subtitle": "subtitles.thefict.entity.monarch.shard_crack"
   }
 }

@@ -59,3 +59,5 @@ Na inspeção inicial via Corant Bridge, o projeto ainda era o template NeoForge
 ## Estado dos assets (11/11/2026)
 
 Foram instalados **932 recursos**, com **231 PNG, 106 OGG, 592 JSON e 3 arquivos `.mcmeta`**. Os **932** foram comparados por SHA-256 com o diretório processado do Gradle (`build/resources/main`), sem diferenças. Validações de JSON, referências locais, áudio e geometria passaram; **integração Java e fidelidade final em gameplay ainda são trabalho do Codex e do criador**, conforme `17_handoff_assets_codex.md`. Prévias dos recursos reais em `docs/asset_previews/`.
+
+- [27 — Integração dos 11 blocos pendentes com pixels originais do MCD2](27_importacao_direta_11_blocos_pendentes.md)

@@ -24,10 +24,11 @@ enum SiftSpecies {
     HURLER(Behavior.RANGED, 1.60F, 1.30F, 24),
     ROAMROOT(Behavior.RANGED, 2.00F, 3.15F, 20),
     SCAVENGER(Behavior.RANGED, 1.0F, 1.25F, 22, "idle", "move", "shoot"),
-    STALKER(Behavior.CHARGE, 0.9F, 1.15F, 22, "idle", "run", "dash");
+    STALKER(Behavior.CHARGE, 0.9F, 1.15F, 22, "idle", "run", "dash"),
+    MONARCH(Behavior.BOSS, 2.3F, 5.4F, 240);
 
     enum Behavior {
-        SINGER, PASSIVE, PANIC, MELEE, CHARGE, RANGED, SUPPORT, FUSE
+        SINGER, PASSIVE, PANIC, MELEE, CHARGE, RANGED, SUPPORT, FUSE, BOSS
     }
 
     final String id = name().toLowerCase(Locale.ROOT);
@@ -56,7 +57,7 @@ enum SiftSpecies {
 
     boolean hostile() {
         return switch (behavior) {
-            case MELEE, CHARGE, RANGED, SUPPORT, FUSE -> true;
+            case MELEE, CHARGE, RANGED, SUPPORT, FUSE, BOSS -> true;
             default -> false;
         };
     }
@@ -71,7 +72,7 @@ enum SiftSpecies {
 
     boolean hasOriginalMesh() {
         return switch (this) {
-            case LOOTKIN, PRICKLE, TUNER, WOBBLE, SENTINEL, SPROUT, FUSEFLY, HURLER, ROAMROOT -> true;
+            case LOOTKIN, PRICKLE, TUNER, WOBBLE, SENTINEL, SPROUT, FUSEFLY, HURLER, ROAMROOT, MONARCH -> true;
             default -> false;
         };
     }

@@ -12,6 +12,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
@@ -294,8 +295,89 @@ public final class SiftGameTests {
         test.succeed();
     }
 
+    @GameTest(template = "sift_test_floor", timeoutTicks = 180)
+    public static void monarchSweepHealsAndLeavesDormantShards(GameTestHelper test) {
+        var level = test.getLevel();
+        var boss = (SiftMonarch) test.spawnWithNoFreeWill(SiftEntities.type(SiftSpecies.MONARCH), new BlockPos(3, 2, 3));
+        var target = test.spawnWithNoFreeWill(EntityType.COW, new BlockPos(6, 2, 3));
+        boss.setInvulnerable(true);
+        target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(80);
+        target.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
+        target.setHealth(80);
+        boss.setHealth(220);
+        boss.setTarget(target);
+        var fight = new SiftMonarchGoal(boss);
+        test.runAfterDelay(3, () -> {
+            fight.tick();
+            test.assertTrue(SiftMonarchGoal.Move.fromKind(boss.mcd2ActionKind()) == SiftMonarchGoal.Move.SWEEP,
+                    "The Monarch should start the matching sweep animation");
+            test.runAfterDelay(23, () -> {
+                fight.tick();
+                test.assertTrue(target.getHealth() == 80, "The sweep hit before its animation made contact");
+            });
+            test.runAfterDelay(24, () -> {
+                fight.tick();
+                test.assertTrue(target.getHealth() == 71 && Math.abs(boss.getHealth() - 227.2F) < 0.001F,
+                        "The sweep should heal the Monarch for 80% of the target's lost health"
+                                + " (target " + target.getHealth() + ", Monarch " + boss.getHealth()
+                                + ", action tick " + (level.getGameTime() - boss.mcd2ActionStartTick()) + ")");
+                var shards = level.getEntitiesOfClass(SiftMonarchShard.class, boss.getBoundingBox().inflate(6),
+                        shard -> shard.getOwner() == boss);
+                test.assertTrue(shards.size() == 8 && shards.stream().noneMatch(SiftMonarchShard::fired),
+                        "The sweep should leave eight stationary shards");
+            });
+            test.runAfterDelay(147, () -> {
+                test.assertTrue(target.getHealth() < 71, "The delayed soul shards never struck their target");
+                test.assertTrue(Math.abs(boss.getHealth() - 227.2F) < 0.001F,
+                        "Soul shard damage should not heal the Monarch");
+                test.succeed();
+            });
+        });
+    }
+
+    @GameTest(template = "sift_test_floor", timeoutTicks = 90)
+    public static void monarchCreatesOnlyOneEchoAndRemovesItOnDeath(GameTestHelper test) {
+        var level = test.getLevel();
+        for (int x = 0; x <= 8; x++) {
+            for (int z = 0; z <= 8; z++) {
+                test.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+            }
+        }
+        var boss = (SiftMonarch) test.spawnWithNoFreeWill(SiftEntities.type(SiftSpecies.MONARCH), new BlockPos(4, 2, 4));
+        var target = test.spawnWithNoFreeWill(EntityType.COW, new BlockPos(6, 2, 4));
+        boss.setHealth(150);
+        boss.setTarget(target);
+        var fight = new SiftMonarchGoal(boss);
+        test.runAfterDelay(3, () -> {
+            fight.tick();
+            test.assertTrue(SiftMonarchGoal.Move.fromKind(boss.mcd2ActionKind()) == SiftMonarchGoal.Move.CLONE,
+                    "Below 65% health the Monarch should begin the split");
+            test.runAfterDelay(25, () -> {
+                fight.tick();
+                var echoes = level.getEntitiesOfClass(SiftMonarch.class, boss.getBoundingBox().inflate(10),
+                        SiftMonarch::isEcho);
+                test.assertTrue(echoes.size() == 1, "The Monarch did not summon exactly one echo");
+                var echo = echoes.getFirst();
+                test.assertTrue(echo.getMaxHealth() == 56 && !echo.shouldDropExperience()
+                                && !echo.shouldDropLoot() && !echo.summonEcho(level)
+                                && !boss.summonEcho(level),
+                        "The echo must have its own health and may not grant rewards or duplicate the encounter");
+                boss.kill();
+                test.assertTrue(echo.isRemoved(), "The echo must vanish when its original dies");
+                test.succeed();
+            });
+        });
+    }
+
     @GameTest(template = "sift_test_floor")
     public static void sproutPrefersPollinatorsAndRemovesItsBuff(GameTestHelper test) {
+        // The stone-floor template leaves all blocks above it as generated.
+        // Keep this sightline clear even when the test lands in natural terrain.
+        for (int x = 2; x <= 6; x++) {
+            for (int y = 2; y <= 6; y++) {
+                test.setBlock(new BlockPos(x, y, 4), Blocks.AIR);
+            }
+        }
         var sprout = test.spawnWithNoFreeWill(SiftEntities.type(SiftSpecies.SPROUT), new BlockPos(2, 2, 4));
         var sentinel = test.spawnWithNoFreeWill(SiftEntities.type(SiftSpecies.SENTINEL), new BlockPos(4, 2, 4));
         var pollinator = test.spawnWithNoFreeWill(SiftEntities.type(SiftSpecies.POLLINATOR), new BlockPos(6, 2, 4));
@@ -418,6 +500,42 @@ public final class SiftGameTests {
     private static void playNote(GameTestHelper test, BlockPos pos) {
         var level = test.getLevel();
         level.getBlockState(pos).triggerEvent(level, pos, 0, 0);
+    }
+
+    @GameTest(template = "sift_test_floor", timeoutTicks = 200)
+    public static void husklandIchorPondHasASealedBed(GameTestHelper test) {
+        var level = test.getLevel();
+        var generator = level.getChunkSource().getGenerator();
+        var features = level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE);
+        BlockPos origin = test.absolutePos(new BlockPos(3, 88, 3));
+        for (BlockPos block : BlockPos.betweenClosed(origin.offset(-15, -10, -15), origin.offset(15, -1, 15))) {
+            level.setBlock(block, Blocks.STONE.defaultBlockState(), 2);
+        }
+        var basin = features.get(TheFict.id("huskland_ichor_pond"));
+        test.assertTrue(basin != null && basin.place(level, generator, RandomSource.create(118), origin),
+                "The Ichor pond should carve a basin on a solid plateau");
+        var ichor = SiftFluids.ICHOR.get();
+        test.assertTrue(level.getFluidState(origin.below(2)).is(ichor) && level.isEmptyBlock(origin.below()),
+                "The pond should contain Ichor and open to the sky");
+        int columns = 0;
+        for (BlockPos block : BlockPos.betweenClosed(origin.offset(-15, -7, -15), origin.offset(15, -2, 15))) {
+            if (!level.getFluidState(block).is(ichor)) {
+                continue;
+            }
+            if (block.getY() == origin.getY() - 2) {
+                columns++;
+            }
+            for (Direction direction : Direction.values()) {
+                if (direction != Direction.UP) {
+                    var adjacent = block.relative(direction);
+                    test.assertTrue(level.getFluidState(adjacent).is(ichor)
+                            || level.getBlockState(adjacent).isFaceSturdy(level, adjacent, direction.getOpposite()),
+                            "The pond should be sealed below its surface");
+                }
+            }
+        }
+        test.assertTrue(columns > 55, "The pond should cover a substantial surface");
+        test.succeed();
     }
 
     @GameTest(template = "sift_test_floor", timeoutTicks = 200)

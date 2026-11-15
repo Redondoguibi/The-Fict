@@ -47,7 +47,7 @@ import software.bernie.geckolib.animation.PlayState;
 import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-final class SiftMob extends PathfinderMob implements GeoEntity, RangedAttackMob {
+class SiftMob extends PathfinderMob implements GeoEntity, RangedAttackMob {
     private static final EntityDataAccessor<Integer> MCD2_ACTION =
             SynchedEntityData.defineId(SiftMob.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> MCD2_ACTION_KIND =
@@ -123,8 +123,12 @@ final class SiftMob extends PathfinderMob implements GeoEntity, RangedAttackMob 
             }
             default -> {}
         }
+        setPathfindingMalus(PathType.DANGER_OTHER, 12);
         if (species.hostile()) {
             targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        }
+        if (species == SiftSpecies.MONARCH) {
+            return;
         }
         if (species.flies()) {
             goalSelector.addGoal(5, new WaterAvoidingRandomFlyingGoal(this, 1));
@@ -139,7 +143,6 @@ final class SiftMob extends PathfinderMob implements GeoEntity, RangedAttackMob 
         }
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8));
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
-        setPathfindingMalus(PathType.DANGER_OTHER, 12);
     }
 
     void bindToPortal(BlockPos pos) {
@@ -381,7 +384,7 @@ final class SiftMob extends PathfinderMob implements GeoEntity, RangedAttackMob 
         }
     }
 
-    private void triggerActionKind(int kind) {
+    void triggerActionKind(int kind) {
         if (!level().isClientSide()) {
             // Update kind and start time BEFORE the sequence used to detect a new
             // event client-side. This also lets late observers catch the right frame.

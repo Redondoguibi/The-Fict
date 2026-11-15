@@ -18,6 +18,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -40,6 +41,7 @@ import org.slf4j.LoggerFactory;
 final class Mcd2ExactMeshRenderer extends EntityRenderer<SiftMob> {
     private static final Logger LOGGER = LoggerFactory.getLogger(Mcd2ExactMeshRenderer.class);
     private static final Map<SiftSpecies, Model> MODELS = new EnumMap<>(SiftSpecies.class);
+    private static final ResourceLocation MONARCH_EYES = TheFict.id("textures/entity/monarch/eyes.png");
     private final Map<SiftMob, Playback> playback = new WeakHashMap<>();
     private final ResourceLocation texture;
     private final SiftSpecies species;
@@ -62,13 +64,16 @@ final class Mcd2ExactMeshRenderer extends EntityRenderer<SiftMob> {
     @Override
     public void render(SiftMob mob, float entityYaw, float partialTicks, PoseStack pose,
                        MultiBufferSource buffers, int packedLight) {
-        Model model = MODELS.computeIfAbsent(species, Mcd2ExactMeshRenderer::readModel);
+        Model model = MODELS.computeIfAbsent(species, key -> readModel(key.id));
         if (model == null || model.indices.length == 0) {
             return;
         }
-        float age = mob.level().getGameTime() + partialTicks;
-        Playback state = playback.computeIfAbsent(mob, ignored -> new Playback(mob.mcd2ActionSequence()));
-        Clip clip = chooseClip(model, mob, state, age);
+        double age = mob.level().getGameTime() + (double) partialTicks;
+        // The sync field keeps only the low 32 bits of the server tick.
+        float actionAge = (int) mob.level().getGameTime() - mob.mcd2ActionStartTick() + partialTicks;
+        var move = mob instanceof SiftMonarch ? SiftMonarchGoal.Move.fromKind(mob.mcd2ActionKind()) : null;
+        Playback state = playback.computeIfAbsent(mob, ignored -> new Playback());
+        Clip clip = chooseClip(model, mob, state, age, move, actionAge);
         if (clip == null) {
             return;
         }
@@ -76,25 +81,46 @@ final class Mcd2ExactMeshRenderer extends EntityRenderer<SiftMob> {
         // Server-authoritative action start tick prevents latency from shifting
         // muzzle/projectile cues. Idle/walk loops restart on each state change.
         float time;
-        if (clip == model.action || clip == model.support) {
-            time = Math.max(0, age - mob.mcd2ActionStartTick()) / 20.0F;
+        boolean monarchAction = move != null && clip == model.roles.get(move.role);
+        if (monarchAction) {
+            time = Math.max(0, actionAge) / move.ticks * clip.duration;
+        } else if (clip == model.action || clip == model.support) {
+            time = Math.max(0, actionAge) / 20.0F;
         } else if (clip == model.hurt) {
-            time = Math.max(0, age - state.hurtStartAge) / 20.0F;
+            time = (float) Math.max(0, age - state.hurtStartAge) / 20.0F;
         } else if (clip == model.death) {
             time = Math.max(0, mob.deathTime + partialTicks) / 20.0F;
         } else {
-            time = Math.max(0, age - state.clipStartAge) / 20.0F;
+            time = (float) Math.max(0, age - state.clipStartAge) / 20.0F;
         }
         // The original 14s Sprout lifelink track is retimed to the 100-tick
         // support ability; otherwise it visibly continues after the beam stops.
         if (clip == model.support) {
             time *= clip.duration / (SiftCombatTiming.supportDurationTicks() / 20.0F);
         }
-        boolean oneShot = clip == model.action || clip == model.support
+        boolean oneShot = monarchAction || clip == model.action || clip == model.support
                 || clip == model.hurt || clip == model.death;
         float progress = clip.frames.length < 2 || clip.duration <= 0
                 ? 0 : oneShot ? Mth.clamp(time / clip.duration, 0, 1)
                 : (time % clip.duration) / clip.duration;
+        pose.pushPose();
+        float rotation = monarchAction ? Mth.rotLerp(partialTicks, mob.yRotO, mob.getYRot())
+                : Mth.rotLerp(partialTicks, mob.yBodyRotO, mob.yBodyRot);
+        pose.mulPose(Axis.YP.rotationDegrees(-rotation));
+        boolean echo = mob instanceof SiftMonarch monarch && monarch.isEcho();
+        RenderType material = echo ? RenderType.entityTranslucent(texture) : RenderType.entityCutoutNoCull(texture);
+        draw(model, clip, progress, pose.last(), buffers.getBuffer(material), packedLight,
+                echo ? 0x9A8DDDFF : 0xFFFFFFFF);
+        if (species == SiftSpecies.MONARCH) {
+            draw(model, clip, progress, pose.last(), buffers.getBuffer(RenderType.eyes(MONARCH_EYES)),
+                    LightTexture.FULL_BRIGHT, echo ? 0x8877BAFF : 0xFFFFFFFF);
+        }
+        pose.popPose();
+        super.render(mob, entityYaw, partialTicks, pose, buffers, packedLight);
+    }
+
+    private static void draw(Model model, Clip clip, float progress, PoseStack.Pose normalPose,
+                             VertexConsumer output, int packedLight, int color) {
         float f = progress * (clip.frames.length - 1);
         int first = Mth.clamp((int) f, 0, clip.frames.length - 1);
         int second = Math.min(first + 1, clip.frames.length - 1);
@@ -102,13 +128,7 @@ final class Mcd2ExactMeshRenderer extends EntityRenderer<SiftMob> {
         float[] a = clip.frames[first];
         float[] b = clip.frames[second];
 
-        pose.pushPose();
-        // MCD2 GLB geometry faces the opposite direction from the former cube model.
-        // The previous extra 180 degrees made every imported mob walk backwards.
-        pose.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(partialTicks, mob.yBodyRotO, mob.yBodyRot)));
-        Matrix4f matrix = pose.last().pose();
-        PoseStack.Pose normalPose = pose.last();
-        VertexConsumer output = buffers.getBuffer(RenderType.entityCutoutNoCull(texture));
+        Matrix4f matrix = normalPose.pose();
 
         for (int i = 0; i < model.indices.length; i += 3) {
             int ia = model.indices[i], ib = model.indices[i + 1], ic = model.indices[i + 2];
@@ -128,32 +148,31 @@ final class Mcd2ExactMeshRenderer extends EntityRenderer<SiftMob> {
             }
             nx /= len; ny /= len; nz /= len;
             emit(output, matrix, normalPose, x1, y1, z1, model.uv[ia * 2], model.uv[ia * 2 + 1],
-                    nx, ny, nz, packedLight);
+                    nx, ny, nz, packedLight, color);
             emit(output, matrix, normalPose, x2, y2, z2, model.uv[ib * 2], model.uv[ib * 2 + 1],
-                    nx, ny, nz, packedLight);
+                    nx, ny, nz, packedLight, color);
             emit(output, matrix, normalPose, x3, y3, z3, model.uv[ic * 2], model.uv[ic * 2 + 1],
-                    nx, ny, nz, packedLight);
+                    nx, ny, nz, packedLight, color);
             // The vanilla entity render buffer is QUADS: degenerate fourth
             // vertex preserves the triangle without changing its silhouette.
             emit(output, matrix, normalPose, x3, y3, z3, model.uv[ic * 2], model.uv[ic * 2 + 1],
-                    nx, ny, nz, packedLight);
+                    nx, ny, nz, packedLight, color);
         }
-        pose.popPose();
-        super.render(mob, entityYaw, partialTicks, pose, buffers, packedLight);
     }
 
     private static void emit(VertexConsumer out, Matrix4f pose, PoseStack.Pose normal,
                              float x, float y, float z, float u, float v,
-                             float nx, float ny, float nz, int light) {
+                             float nx, float ny, float nz, int light, int color) {
         out.addVertex(pose, x, y, z)
-                .setColor(255, 255, 255, 255)
+                .setColor(color)
                 .setUv(u, v)
                 .setOverlay(OverlayTexture.NO_OVERLAY)
                 .setLight(light)
                 .setNormal(normal, nx, ny, nz);
     }
 
-    private static Clip chooseClip(Model model, SiftMob mob, Playback state, float age) {
+    private static Clip chooseClip(Model model, SiftMob mob, Playback state, double age,
+                                   SiftMonarchGoal.Move move, float actionAge) {
         if (mob.hurtTime > 0 && state.lastHurtTime <= 0) {
             state.hurtStartAge = age;
         }
@@ -162,20 +181,20 @@ final class Mcd2ExactMeshRenderer extends EntityRenderer<SiftMob> {
             return state.changeTo(model.death, age);
         }
 
-        int actionStart = mob.mcd2ActionStartTick();
         int actionKind = mob.mcd2ActionKind();
-        Clip activeAction = actionKind == 1 ? model.support : actionKind == 0 ? model.action : null;
+        Clip activeAction = move != null ? model.roles.get(move.role)
+                : actionKind == 1 ? model.support : actionKind == 0 ? model.action : null;
         // Sequence zero is the default before any action occurred. A cancelled
         // support spell is kind 2 and must not accidentally play a basic attack.
-        if (mob.mcd2ActionSequence() > 0 && actionStart >= 0 && activeAction != null) {
-            float actionDuration = activeAction == model.support
+        if (mob.mcd2ActionSequence() != 0 && activeAction != null) {
+            float actionDuration = move != null ? move.ticks : activeAction == model.support
                     ? SiftCombatTiming.supportDurationTicks()
                     : activeAction.duration * 20.0F;
-            if (age >= actionStart && age - actionStart < actionDuration) {
+            if (actionAge >= 0 && actionAge < actionDuration) {
                 return state.changeTo(activeAction, age);
             }
         }
-        if (model.hurt != null && !Float.isNaN(state.hurtStartAge)
+        if (model.hurt != null && !Double.isNaN(state.hurtStartAge)
                 && age - state.hurtStartAge < model.hurt.duration * 20.0F) {
             return state.changeTo(model.hurt, age);
         }
@@ -189,8 +208,8 @@ final class Mcd2ExactMeshRenderer extends EntityRenderer<SiftMob> {
         return state.changeTo(visuallyMoving && model.walk != null ? model.walk : model.idle, age);
     }
 
-    private static Model readModel(SiftSpecies species) {
-        String base = "mcd2_mesh/" + species.id;
+    private static Model readModel(String name) {
+        String base = "mcd2_mesh/" + name;
         try {
             JsonObject manifest;
             try (InputStream stream = open(base + ".json");
@@ -204,13 +223,13 @@ final class Mcd2ExactMeshRenderer extends EntityRenderer<SiftMob> {
                 byte[] magic = new byte[4];
                 in.readFully(magic);
                 if (!Arrays.equals(magic, new byte[]{'F', 'M', 'B', '1'})) {
-                    throw new IOException("Invalid MCD2 mesh signature: " + species.id);
+                    throw new IOException("Invalid MCD2 mesh signature: " + name);
                 }
                 vertices = in.readInt();
                 int indexCount = in.readInt();
                 if (vertices < 1 || vertices > 100000 || indexCount < 3 || indexCount > 1000000
                         || indexCount % 3 != 0) {
-                    throw new IOException("Invalid mesh dimensions: " + species.id);
+                    throw new IOException("Invalid mesh dimensions: " + name);
                 }
                 uv = new float[vertices * 2];
                 for (int i = 0; i < uv.length; i++) uv[i] = in.readFloat();
@@ -218,12 +237,13 @@ final class Mcd2ExactMeshRenderer extends EntityRenderer<SiftMob> {
                 for (int i = 0; i < indices.length; i++) {
                     indices[i] = in.readInt();
                     if (indices[i] < 0 || indices[i] >= vertices) {
-                        throw new IOException("Invalid vertex index in " + species.id);
+                        throw new IOException("Invalid vertex index in " + name);
                     }
                 }
             }
             JsonObject roles = manifest.getAsJsonObject("roles");
             Map<String, Clip> clips = new HashMap<>();
+            Map<String, Clip> byRole = new HashMap<>();
             for (String key : roles.keySet()) {
                 String clipName = roles.get(key).getAsString();
                 Clip clip = clips.get(clipName);
@@ -231,22 +251,17 @@ final class Mcd2ExactMeshRenderer extends EntityRenderer<SiftMob> {
                     clip = readClip(base + "__" + clipName + ".fanim", vertices);
                     clips.put(clipName, clip);
                 }
+                byRole.put(key, clip);
             }
-            Model model = new Model(indices, uv,
-                    clip(clips, roles, "idle"), clip(clips, roles, "walk"),
-                    clip(clips, roles, "action"), clip(clips, roles, "support"), clip(clips, roles, "hurt"),
-                    clip(clips, roles, "death"));
+            Model model = new Model(indices, uv, byRole.get("idle"), byRole.get("walk"),
+                    byRole.get("action"), byRole.get("support"), byRole.get("hurt"), byRole.get("death"), byRole);
             LOGGER.info("Loaded authentic MCD2 mesh for {}: {} triangles and {} animation roles",
-                    species.id, indices.length / 3, roles.size());
+                    name, indices.length / 3, roles.size());
             return model;
         } catch (Exception error) {
-            LOGGER.error("Could not load authentic MCD2 mesh for {}", species.id, error);
-            return new Model(new int[0], new float[0], null, null, null, null, null, null);
+            LOGGER.error("Could not load authentic MCD2 mesh for {}", name, error);
+            return new Model(new int[0], new float[0], null, null, null, null, null, null, Map.of());
         }
-    }
-
-    private static Clip clip(Map<String, Clip> clips, JsonObject roles, String role) {
-        return roles.has(role) ? clips.get(roles.get(role).getAsString()) : null;
     }
 
     private static Clip readClip(String path, int vertices) throws IOException {
@@ -281,18 +296,59 @@ final class Mcd2ExactMeshRenderer extends EntityRenderer<SiftMob> {
 
     private record Clip(float[][] frames, float duration) {}
     private record Model(int[] indices, float[] uv, Clip idle, Clip walk, Clip action,
-                         Clip support, Clip hurt, Clip death) {}
+                         Clip support, Clip hurt, Clip death, Map<String, Clip> roles) {}
+
+    static final class ShardRenderer extends EntityRenderer<SiftMonarchShard> {
+        private static final ResourceLocation SHARD = TheFict.id("textures/entity/monarch/shard.png");
+        private Model model;
+
+        ShardRenderer(EntityRendererProvider.Context context) {
+            super(context);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(SiftMonarchShard entity) {
+            return SHARD;
+        }
+
+        @Override
+        public void render(SiftMonarchShard shard, float yaw, float partialTicks, PoseStack pose,
+                           MultiBufferSource buffers, int light) {
+            if (model == null) {
+                model = readModel("monarch_shard");
+            }
+            if (model.idle == null) {
+                return;
+            }
+            float age = shard.tickCount + partialTicks;
+            pose.pushPose();
+            pose.translate(0, 0.16 + Mth.sin(age * 0.24F) * 0.05, 0);
+            if (shard.fired()) {
+                var velocity = shard.getDeltaMovement();
+                float turn = (float) Math.atan2(velocity.x, velocity.z);
+                float pitch = (float) Math.atan2(velocity.y, velocity.horizontalDistance());
+                pose.mulPose(Axis.YP.rotation(turn));
+                pose.mulPose(Axis.XP.rotation(-pitch));
+                pose.mulPose(Axis.ZP.rotationDegrees(age * 16));
+            } else {
+                pose.mulPose(Axis.YP.rotationDegrees(age * 5 + shard.getId() * 47));
+                pose.mulPose(Axis.XP.rotationDegrees(68 + Mth.sin(age * 0.12F) * 8));
+            }
+            draw(model, model.idle, 0, pose.last(), buffers.getBuffer(RenderType.entityCutoutNoCull(SHARD)),
+                    LightTexture.FULL_BRIGHT, 0xFFFFFFFF);
+            pose.popPose();
+            super.render(shard, yaw, partialTicks, pose, buffers, light);
+        }
+    }
 
     private static final class Playback {
         private Clip currentClip;
-        private float clipStartAge;
-        private float hurtStartAge = Float.NaN;
+        private double clipStartAge;
+        private double hurtStartAge = Double.NaN;
         private int lastHurtTime;
-        private float lastMovingAge = Float.NEGATIVE_INFINITY;
+        private double lastMovingAge = Double.NEGATIVE_INFINITY;
 
-        private Playback(int unusedSequence) {}
-
-        private Clip changeTo(Clip selected, float age) {
+        private Clip changeTo(Clip selected, double age) {
             if (currentClip != selected) {
                 currentClip = selected;
                 clipStartAge = age;

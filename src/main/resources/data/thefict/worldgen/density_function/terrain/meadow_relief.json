@@ -1,0 +1,53 @@
+{
+  "type": "minecraft:spline",
+  "spline": {
+    "coordinate": "thefict:terrain/relief",
+    "points": [
+      {
+        "location": -0.85,
+        "value": -13,
+        "derivative": 0
+      },
+      {
+        "location": -0.52,
+        "value": -9,
+        "derivative": 8
+      },
+      {
+        "location": -0.27,
+        "value": -4,
+        "derivative": 12
+      },
+      {
+        "location": 0,
+        "value": 0,
+        "derivative": 12
+      },
+      {
+        "location": 0.3,
+        "value": 4,
+        "derivative": 11
+      },
+      {
+        "location": 0.44,
+        "value": 8,
+        "derivative": 35
+      },
+      {
+        "location": 0.59,
+        "value": 24,
+        "derivative": 90
+      },
+      {
+        "location": 0.78,
+        "value": 36,
+        "derivative": 30
+      },
+      {
+        "location": 1.1,
+        "value": 43,
+        "derivative": 0
+      }
+    ]
+  }
+}

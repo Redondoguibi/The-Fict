@@ -48,6 +48,7 @@ final class SiftEntityRenderers {
         }
         event.registerEntityRenderer(SiftEntities.SPIT.get(), SiftProjectileRenderer::new);
         event.registerEntityRenderer(SiftEntities.SICKLE_ARC.get(), SiftSickleClient.ArcRenderer::new);
+        event.registerEntityRenderer(SiftEntities.MONARCH_SHARD.get(), Mcd2ExactMeshRenderer.ShardRenderer::new);
     }
 
     private static final class CombatMobRenderer extends GeoEntityRenderer<SiftMob> {

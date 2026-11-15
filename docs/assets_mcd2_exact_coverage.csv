@@ -40,31 +40,31 @@ healthy_sculk_cartilage_sprout,,no unambiguous direct material mapping,No source
 healthy_sculk_pores,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
 healthy_sculk_sprouts,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
 huskland_blue_stone,MCD2 original atlas,source-pixel import prepared,"Carapace blue rock, exact 16px UV region"
-huskland_blue_stone_cracked,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+huskland_blue_stone_cracked,Dungeons (autorizado)/Environment/CarapaceA1/Interactables/T_CarapaceBoulder.png,source_original_pixels_imported,"Quality=related_carapace_material; Carapace blue stone with pale cracked/marble face, native original cell; not proof of canonical exact UV"
 huskland_fossil,MCD2 original atlas,source-pixel import prepared,"Carapace fossil-bearing limestone, atlas upper-left fossil cell"
 huskland_husk_bone,MCD2 original atlas,source-pixel import prepared,Carapace remnant's beige-grey bone/limestone material
 huskland_orange_stone,MCD2 original atlas,source-pixel import prepared,Carapace coral red rock; orange is project ID only
 huskland_red_stone,MCD2 original atlas,source-pixel import prepared,"Carapace pink-red rock, native contiguous atlas cells"
 huskland_sand,MCD2 original atlas,source-pixel import prepared,"Carapace beige sand, exact 16px UV region"
-huskland_sediment,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+huskland_sediment,Dungeons (autorizado)/Environment/CarapaceA1/Interactables/T_CarapaceBoulder.png,source_original_pixels_imported,"Quality=related_carapace_material; Carapace red/cyan mineral sediment, native original cell; not proof of canonical exact UV"
 ichor,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
 ichor_cauldron,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
 ichor_glass,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
 ichor_glass_pane,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
 ichor_reaction_stone,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
 lullaby_cliff_rock,MCD2 original atlas,source-pixel import prepared,MeadowsA2 grey-blue rock / falling block material (not necessarily every outdoor cliff)
-lullaby_green_grass,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
-lullaby_green_grass_side,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+lullaby_green_grass,Dungeons (autorizado)/Environment/LushT1/Interactable/Blocker/T_LushBoulder.png,source_original_pixels_imported,Quality=original_MCD2_visual_proxy; Green terrain from LushT1; no confirmed Lullaby grass material 16x16 was supplied; not proof of canonical exact UV
+lullaby_green_grass_side,Dungeons (autorizado)/Environment/LushT1/Interactable/Blocker/T_LushBoulder.png,source_original_pixels_imported,"Quality=original_MCD2_visual_proxy; Natural mixed stone/vegetation side from LushT1, not verified Lullaby; not proof of canonical exact UV"
 lullaby_hill_rock,MCD2 original atlas,source-pixel import prepared,"MeadowsA2 mauve-grey backdrop/rock texture, 16x16 original"
-lullaby_luminous_stone,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
-lullaby_moss,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
-lullaby_pale_stone,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
-lullaby_pink_grass,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
-lullaby_pink_grass_side,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
-lullaby_sculk,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
-lullaby_sculk_vein,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
-lullaby_soil,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
-lullaby_white_flower,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.
+lullaby_luminous_stone,Dungeons (autorizado)/Enemies (texturas talvez)/Bosses/Monstrosities/Sculk/T_Monstrosity_Sculk.png,source_original_pixels_imported,"Quality=original_MCD2_visual_proxy; Original Sculk Monstrosity luminous mineral palette, not confirmed standalone Lullaby stone; not proof of canonical exact UV"
+lullaby_moss,Dungeons (autorizado)/Environment/PeaksA1/Nature/Foliage/T_PeaksA1_Moss_D.png,source_original_pixels_imported,"Quality=matching_material_other_region; Original MCD2 moss, PeaksA1, not confirmed Lullaby material; not proof of canonical exact UV"
+lullaby_pale_stone,Dungeons (autorizado)/Environment/ForestA1/Props/TerrainPatch/T_Stone_FA1.png,source_original_pixels_imported,"Quality=matching_material_other_region; Original pale stone, ForestA1; no verified Lullaby pale-stone diffuse found; not proof of canonical exact UV"
+lullaby_pink_grass,Dungeons (autorizado)/Environment/MeadowsA2/Props/WarHall/Background/T_MeadowA2_BGTex.png,source_original_pixels_imported,"Quality=original_MCD2_visual_proxy; Mauve-grey regional ground/background in MeadowsA2, not proven grass surface; not proof of canonical exact UV"
+lullaby_pink_grass_side,Dungeons (autorizado)/Environment/MeadowsA2/Interactables/FallingBlockMeshes/T_MA2_fallingblocksAtlas.png,source_original_pixels_imported,Quality=original_MCD2_visual_proxy; Mauve-grey MeadowA2 fallblock material for side; not proven grass-dirt texture; not proof of canonical exact UV
+lullaby_sculk,Dungeons (autorizado)/Enemies (texturas talvez)/Bosses/Monstrosities/Sculk/T_Monstrosity_Sculk.png,source_original_pixels_imported,Quality=original_MCD2_visual_proxy; Original cyan/dark sculk creature diffuse; not verified Lullaby terrain sculk UV; not proof of canonical exact UV
+lullaby_sculk_vein,Dungeons (autorizado)/Enemies (texturas talvez)/Bosses/Monstrosities/Sculk/T_Monstrosity_Sculk.png,source_original_pixels_imported,Quality=original_MCD2_visual_proxy; Original sculk pixels in varied cyan vein locations of monster atlas; not proof of canonical exact UV
+lullaby_soil,Dungeons (autorizado)/Environment/MeadowsA2/Interactables/FallingBlockMeshes/T_MA2_fallingblocksAtlas.png,source_original_pixels_imported,"Quality=original_MCD2_visual_proxy; MeadowsA2 regional mauve-grey debris material, not confirmed topsoil; not proof of canonical exact UV"
+lullaby_white_flower,Dungeons (autorizado)/Environment/MeadowsA2/Nature/Foliage/T_MA2_Folaige.png,source_original_pixels_imported,"Quality=matching_Lullaby_white_foliage; Original white foliage from MeadowsA2. White plant, not proven exact flower species; not proof of canonical exact UV"
 meadow_blue_foliage,MCD2 original atlas,source-pixel import prepared,Wellspring original translucent leaf cluster; preserve source alpha
 meadow_blue_log,MCD2 original atlas,source-pixel import prepared,Wellspring teal tree bark from original tree texture atlas
 meadow_blue_log_top,,no unambiguous direct material mapping,No source 16x16 match verified; preserve existing asset. Some have non-cube UV/foliage/fluid/wood/third-party rendering.

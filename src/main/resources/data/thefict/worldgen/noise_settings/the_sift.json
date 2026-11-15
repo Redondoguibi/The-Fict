@@ -168,10 +168,30 @@
                                   "type": "minecraft:steep"
                                 },
                                 "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "thefict:meadow_ochre_stone"
-                                  }
+                                  "type": "minecraft:sequence",
+                                  "sequence": [
+                                    {
+                                      "type": "minecraft:condition",
+                                      "if_true": {
+                                        "type": "minecraft:noise_threshold",
+                                        "noise": "thefict:terrain/relief",
+                                        "min_threshold": 0.47,
+                                        "max_threshold": 100
+                                      },
+                                      "then_run": {
+                                        "type": "minecraft:block",
+                                        "result_state": {
+                                          "Name": "thefict:meadow_red_sculk"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "minecraft:block",
+                                      "result_state": {
+                                        "Name": "thefict:meadow_ochre_stone"
+                                      }
+                                    }
+                                  ]
                                 }
                               },
                               {
@@ -239,6 +259,32 @@
                     }
                   }
                 ]
+              }
+            },
+            {
+              "type": "minecraft:condition",
+              "if_true": {
+                "type": "minecraft:y_above",
+                "anchor": {
+                  "absolute": 85
+                },
+                "surface_depth_multiplier": 0,
+                "add_stone_depth": false
+              },
+              "then_run": {
+                "type": "minecraft:condition",
+                "if_true": {
+                  "type": "minecraft:noise_threshold",
+                  "noise": "thefict:terrain/relief",
+                  "min_threshold": 0.53,
+                  "max_threshold": 100
+                },
+                "then_run": {
+                  "type": "minecraft:block",
+                  "result_state": {
+                    "Name": "thefict:meadow_red_sculk"
+                  }
+                }
               }
             },
             {
@@ -380,7 +426,7 @@
                     "if_true": {
                       "type": "minecraft:y_above",
                       "anchor": {
-                        "absolute": 120
+                        "absolute": 122
                       },
                       "surface_depth_multiplier": 0,
                       "add_stone_depth": false
@@ -397,7 +443,7 @@
                     "if_true": {
                       "type": "minecraft:y_above",
                       "anchor": {
-                        "absolute": 115
+                        "absolute": 118
                       },
                       "surface_depth_multiplier": 0,
                       "add_stone_depth": false
@@ -414,7 +460,7 @@
                     "if_true": {
                       "type": "minecraft:y_above",
                       "anchor": {
-                        "absolute": 108
+                        "absolute": 115
                       },
                       "surface_depth_multiplier": 0,
                       "add_stone_depth": false
@@ -431,7 +477,7 @@
                     "if_true": {
                       "type": "minecraft:y_above",
                       "anchor": {
-                        "absolute": 101
+                        "absolute": 97
                       },
                       "surface_depth_multiplier": 0,
                       "add_stone_depth": false
@@ -448,7 +494,7 @@
                     "if_true": {
                       "type": "minecraft:y_above",
                       "anchor": {
-                        "absolute": 95
+                        "absolute": 94
                       },
                       "surface_depth_multiplier": 0,
                       "add_stone_depth": false
@@ -482,7 +528,7 @@
                     "if_true": {
                       "type": "minecraft:y_above",
                       "anchor": {
-                        "absolute": 84
+                        "absolute": 88
                       },
                       "surface_depth_multiplier": 0,
                       "add_stone_depth": false

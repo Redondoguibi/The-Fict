@@ -28,13 +28,18 @@ final class SiftEntities {
     static final DeferredHolder<EntityType<?>, EntityType<SiftSickleArc>> SICKLE_ARC = TYPES.register("sickle_arc",
             () -> EntityType.Builder.<SiftSickleArc>of(SiftSickleArc::new, MobCategory.MISC).sized(0.26F, 0.26F)
                     .clientTrackingRange(5).updateInterval(2).build(TheFict.id("sickle_arc").toString()));
+    static final DeferredHolder<EntityType<?>, EntityType<SiftMonarchShard>> MONARCH_SHARD =
+            TYPES.register("monarch_shard", () -> EntityType.Builder.<SiftMonarchShard>of(SiftMonarchShard::new, MobCategory.MISC)
+                    .sized(0.4F, 0.4F).clientTrackingRange(8).updateInterval(2)
+                    .build(TheFict.id("monarch_shard").toString()));
 
     private SiftEntities() {}
 
     static void register(IEventBus bus) {
         for (SiftSpecies species : SiftSpecies.values()) {
             var type = TYPES.register(species.id, () -> EntityType.Builder.<SiftMob>of(
-                            (entityType, level) -> new SiftMob(entityType, level, species),
+                            (entityType, level) -> species == SiftSpecies.MONARCH
+                                    ? new SiftMonarch(entityType, level) : new SiftMob(entityType, level, species),
                             species.hostile() ? MobCategory.MONSTER : MobCategory.CREATURE)
                     .sized(species.width, species.height).clientTrackingRange(8).build(TheFict.id(species.id).toString()));
             MOBS.put(species, type);
@@ -54,6 +59,10 @@ final class SiftEntities {
 
     private static void attributes(EntityAttributeCreationEvent event) {
         for (SiftSpecies species : SiftSpecies.values()) {
+            if (species == SiftSpecies.MONARCH) {
+                event.put(type(species), SiftMonarch.createAttributes().build());
+                continue;
+            }
             event.put(type(species), SiftMob.createMobAttributes()
                     .add(Attributes.MAX_HEALTH, species.health)
                     .add(Attributes.SCALE, species.scale())
@@ -65,7 +74,7 @@ final class SiftEntities {
 
     private static void spawnPlacements(RegisterSpawnPlacementsEvent event) {
         for (SiftSpecies species : SiftSpecies.values()) {
-            if (species != SiftSpecies.SINGER) {
+            if (species != SiftSpecies.SINGER && species != SiftSpecies.MONARCH) {
                 event.register(type(species), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                         (type, level, reason, pos, random) -> level.getLevel().dimension() == SiftPortals.SIFT
                                 && level.getFluidState(pos).isEmpty()

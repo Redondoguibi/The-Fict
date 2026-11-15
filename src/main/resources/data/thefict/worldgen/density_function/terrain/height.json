@@ -10,16 +10,12 @@
         "argument1": 76,
         "argument2": {
           "type": "minecraft:add",
-          "argument1": {
-            "type": "minecraft:mul",
-            "argument1": 20,
-            "argument2": "thefict:terrain/relief"
-          },
+          "argument1": "thefict:terrain/meadow_relief",
           "argument2": {
             "type": "minecraft:add",
             "argument1": {
               "type": "minecraft:mul",
-              "argument1": 5,
+              "argument1": 3,
               "argument2": "thefict:terrain/detail"
             },
             "argument2": {
@@ -76,72 +72,10 @@
           "argument1": 98,
           "argument2": {
             "type": "minecraft:add",
-            "argument1": {
-              "type": "minecraft:spline",
-              "spline": {
-                "coordinate": "thefict:terrain/relief",
-                "points": [
-                  {
-                    "location": -0.78,
-                    "value": -23,
-                    "derivative": 0
-                  },
-                  {
-                    "location": -0.53,
-                    "value": -23,
-                    "derivative": 0
-                  },
-                  {
-                    "location": -0.38,
-                    "value": -14,
-                    "derivative": 0
-                  },
-                  {
-                    "location": -0.24,
-                    "value": -14,
-                    "derivative": 0
-                  },
-                  {
-                    "location": -0.11,
-                    "value": -4,
-                    "derivative": 0
-                  },
-                  {
-                    "location": 0.01,
-                    "value": -4,
-                    "derivative": 0
-                  },
-                  {
-                    "location": 0.14,
-                    "value": 7,
-                    "derivative": 0
-                  },
-                  {
-                    "location": 0.28,
-                    "value": 7,
-                    "derivative": 0
-                  },
-                  {
-                    "location": 0.43,
-                    "value": 18,
-                    "derivative": 0
-                  },
-                  {
-                    "location": 0.64,
-                    "value": 18,
-                    "derivative": 0
-                  },
-                  {
-                    "location": 0.78,
-                    "value": 27,
-                    "derivative": 0
-                  }
-                ]
-              }
-            },
+            "argument1": "thefict:terrain/huskland_shelves",
             "argument2": {
               "type": "minecraft:mul",
-              "argument1": 4,
+              "argument1": 2.5,
               "argument2": "thefict:terrain/detail"
             }
           }
@@ -155,14 +89,10 @@
           "argument1": 124,
           "argument2": {
             "type": "minecraft:add",
-            "argument1": {
-              "type": "minecraft:mul",
-              "argument1": 53,
-              "argument2": "thefict:terrain/relief"
-            },
+            "argument1": "thefict:terrain/lullaby_terraces",
             "argument2": {
               "type": "minecraft:mul",
-              "argument1": 13,
+              "argument1": 7,
               "argument2": "thefict:terrain/detail"
             }
           }

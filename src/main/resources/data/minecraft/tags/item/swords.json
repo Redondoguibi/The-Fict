@@ -1,4 +1,7 @@
 {
   "replace": false,
-  "values": ["thefict:sift_sickle"]
+  "values": [
+    "thefict:sift_sickle",
+    "thefict:sift_gold_sword"
+  ]
 }
