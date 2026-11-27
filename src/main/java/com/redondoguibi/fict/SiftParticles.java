@@ -17,7 +17,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 final class SiftParticles {
     private static final DeferredRegister<ParticleType<?>> PARTICLES =
             DeferredRegister.create(Registries.PARTICLE_TYPE, TheFict.MODID);
-    static final DeferredHolder<ParticleType<?>, SimpleParticleType> PORTAL = particle("sift_portal_mist");
     static final DeferredHolder<ParticleType<?>, SimpleParticleType> ICHOR = particle("ichor_bubble");
     static final DeferredHolder<ParticleType<?>, SimpleParticleType> SINGER_WAVE = particle("singer_sound_wave");
     static final DeferredHolder<ParticleType<?>, SimpleParticleType> ICHOR_SPLASH = particle("ichor_splash");

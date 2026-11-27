@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.BlockGetter;
@@ -93,17 +92,5 @@ final class SiftPortalBlock extends BaseEntityBlock implements Portal {
     public PathType getAdjacentBlockPathType(BlockState state, BlockGetter level, BlockPos pos, Mob mob, PathType original) {
         return mob instanceof SiftMob siftMob && siftMob.species() != SiftSpecies.SINGER
                 && siftMob.species() != SiftSpecies.ECHO_GOLEM ? PathType.DANGER_OTHER : null;
-    }
-
-    @Override
-    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (random.nextInt(12) == 0) {
-            boolean alongX = state.getValue(BlockStateProperties.HORIZONTAL_AXIS) == Direction.Axis.X;
-            double x = pos.getX() + (alongX ? random.nextDouble() : 0.5);
-            double z = pos.getZ() + (alongX ? 0.5 : random.nextDouble());
-            level.addParticle(SiftParticles.PORTAL.get(), x, pos.getY() + random.nextDouble(), z,
-                    alongX ? 0 : (random.nextDouble() - 0.5) * 0.08, 0.025,
-                    alongX ? (random.nextDouble() - 0.5) * 0.08 : 0);
-        }
     }
 }

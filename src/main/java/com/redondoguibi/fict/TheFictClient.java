@@ -50,7 +50,6 @@ public class TheFictClient {
     }
 
     private static void registerParticles(RegisterParticleProvidersEvent event) {
-        event.registerSpriteSet(SiftParticles.PORTAL.get(), SoulParticle.EmissiveProvider::new);
         event.registerSpriteSet(SiftParticles.ICHOR.get(), SoulParticle.Provider::new);
         event.registerSpriteSet(SiftParticles.SINGER_WAVE.get(), SiftAttackParticle::wave);
         event.registerSpriteSet(SiftParticles.ICHOR_SPLASH.get(), SiftAttackParticle::splash);
