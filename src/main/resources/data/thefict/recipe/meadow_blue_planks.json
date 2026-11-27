@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "thefict:meadow_blue_logs"
+    }
+  ],
+  "result": {
+    "id": "thefict:meadow_blue_planks",
+    "count": 4
+  }
+}

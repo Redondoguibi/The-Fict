@@ -29,24 +29,6 @@
       "duration": 8.0,
       "bytes": 1114479
     },
-    "bonker_retreat": {
-      "source": "Enemies (texturas talvez)\\Bonker\\Animations\\Bonker_Retreat.glb",
-      "frames": 10,
-      "duration": 0.4,
-      "bytes": 83232
-    },
-    "bonker_smash": {
-      "source": "Enemies (texturas talvez)\\Bonker\\Animations\\Bonker_Smash.glb",
-      "frames": 40,
-      "duration": 1.933333,
-      "bytes": 273828
-    },
-    "bonker_spawn": {
-      "source": "Enemies (texturas talvez)\\Bonker\\Animations\\Bonker_Spawn.glb",
-      "frames": 5,
-      "duration": 0.166667,
-      "bytes": 12069
-    },
     "bonker_staggered": {
       "source": "Enemies (texturas talvez)\\Bonker\\Animations\\Bonker_Staggered.glb",
       "frames": 35,

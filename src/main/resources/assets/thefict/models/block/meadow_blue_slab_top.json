@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "thefict:block/meadow_blue_planks",
+    "side": "thefict:block/meadow_blue_planks",
+    "top": "thefict:block/meadow_blue_planks"
+  }
+}

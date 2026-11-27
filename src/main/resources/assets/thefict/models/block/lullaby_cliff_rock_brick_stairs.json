@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "thefict:block/lullaby_cliff_rock_bricks",
+    "top": "thefict:block/lullaby_cliff_rock_bricks",
+    "side": "thefict:block/lullaby_cliff_rock_bricks"
+  }
+}

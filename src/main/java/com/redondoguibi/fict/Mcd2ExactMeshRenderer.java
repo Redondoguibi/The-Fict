@@ -6,7 +6,6 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
-import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -23,6 +22,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -40,31 +40,39 @@ import org.slf4j.LoggerFactory;
  */
 final class Mcd2ExactMeshRenderer extends EntityRenderer<SiftMob> {
     private static final Logger LOGGER = LoggerFactory.getLogger(Mcd2ExactMeshRenderer.class);
-    private static final Map<SiftSpecies, Model> MODELS = new EnumMap<>(SiftSpecies.class);
+    // Keyed by mesh name: one species can have several looks (the Blub's biome variants).
+    private static final Map<String, Model> MODELS = new HashMap<>();
+    private static final Map<String, Model> STATIC_MODELS = new HashMap<>();
+
+    static void renderStatic(String name, ResourceLocation texture, PoseStack pose,
+                             MultiBufferSource buffers, int light) {
+        Model model = STATIC_MODELS.computeIfAbsent(name, Mcd2ExactMeshRenderer::readModel);
+        if (model.idle != null) {
+            draw(model, model.idle, 0, pose.last(),
+                    buffers.getBuffer(RenderType.entityCutoutNoCull(texture)), light, 0xFFFFFFFF);
+        }
+    }
+
     private static final ResourceLocation MONARCH_EYES = TheFict.id("textures/entity/monarch/eyes.png");
     private final Map<SiftMob, Playback> playback = new WeakHashMap<>();
-    private final ResourceLocation texture;
+    private final Map<String, ResourceLocation> textures = new HashMap<>();
     private final SiftSpecies species;
 
     Mcd2ExactMeshRenderer(EntityRendererProvider.Context context, SiftSpecies species) {
         super(context);
         this.species = species;
-        texture = TheFict.id("textures/entity/" + species.id + "/" + species.id + ".png");
-    }
-
-    static boolean hasOriginalMesh(SiftSpecies species) {
-        return species.hasOriginalMesh();
     }
 
     @Override
     public ResourceLocation getTextureLocation(SiftMob entity) {
-        return texture;
+        return textures.computeIfAbsent(entity.meshName(),
+                name -> TheFict.id("textures/entity/" + name + "/" + name + ".png"));
     }
 
     @Override
     public void render(SiftMob mob, float entityYaw, float partialTicks, PoseStack pose,
                        MultiBufferSource buffers, int packedLight) {
-        Model model = MODELS.computeIfAbsent(species, key -> readModel(key.id));
+        Model model = MODELS.computeIfAbsent(mob.meshName(), Mcd2ExactMeshRenderer::readModel);
         if (model == null || model.indices.length == 0) {
             return;
         }
@@ -107,10 +115,18 @@ final class Mcd2ExactMeshRenderer extends EntityRenderer<SiftMob> {
         float rotation = monarchAction ? Mth.rotLerp(partialTicks, mob.yRotO, mob.getYRot())
                 : Mth.rotLerp(partialTicks, mob.yBodyRotO, mob.yBodyRot);
         pose.mulPose(Axis.YP.rotationDegrees(-rotation));
+        // getScale() is the SCALE attribute (config mobs.<id>.size); the hitbox follows it too.
+        float nativeScale = species.nativeRenderScale() * mob.getScale();
+        pose.scale(nativeScale, nativeScale, nativeScale);
         boolean echo = mob instanceof SiftMonarch monarch && monarch.isEcho();
+        ResourceLocation texture = getTextureLocation(mob);
         RenderType material = echo ? RenderType.entityTranslucent(texture) : RenderType.entityCutoutNoCull(texture);
-        draw(model, clip, progress, pose.last(), buffers.getBuffer(material), packedLight,
-                echo ? 0x9A8DDDFF : 0xFFFFFFFF);
+        float curl = mob instanceof SiftSprout sprout ? sprout.curlAmount(partialTicks) : 0;
+        boolean glint = mob instanceof SiftSprout sprout && sprout.hasEnchantmentGlint();
+        VertexConsumer surface = glint ? ItemRenderer.getFoilBuffer(buffers, material, false, true)
+                : buffers.getBuffer(material);
+        draw(model, clip, progress, pose.last(), surface, packedLight,
+                echo ? 0x9A8DDDFF : 0xFFFFFFFF, curl);
         if (species == SiftSpecies.MONARCH) {
             draw(model, clip, progress, pose.last(), buffers.getBuffer(RenderType.eyes(MONARCH_EYES)),
                     LightTexture.FULL_BRIGHT, echo ? 0x8877BAFF : 0xFFFFFFFF);
@@ -121,6 +137,29 @@ final class Mcd2ExactMeshRenderer extends EntityRenderer<SiftMob> {
 
     private static void draw(Model model, Clip clip, float progress, PoseStack.Pose normalPose,
                              VertexConsumer output, int packedLight, int color) {
+        draw(model, clip, progress, normalPose, output, packedLight, color, 0);
+    }
+
+    /** The Sprout's head starts at this height (model units); everything below is tentacle. */
+    private static final float SPROUT_HEAD_BASE = 2.5F;
+
+    /**
+     * Pulls the Sprout's tentacles up under its head and in towards its axis, by curl
+     * (0 = out, 1 = fully curled). The head itself is left as it is.
+     */
+    private static void curlTentacle(float[] v, int at, float curl) {
+        float y = v[at + 1];
+        if (y < SPROUT_HEAD_BASE) {
+            float inward = 1 - 0.6F * curl;
+            v[at] *= inward;
+            v[at + 1] = y + (SPROUT_HEAD_BASE - y) * curl;
+            v[at + 2] *= inward;
+        }
+    }
+
+    private static void draw(Model model, Clip clip, float progress, PoseStack.Pose normalPose,
+                             VertexConsumer output, int packedLight, int color, float curl) {
+        float[] tri = curl > 0 ? new float[9] : null;
         float f = progress * (clip.frames.length - 1);
         int first = Mth.clamp((int) f, 0, clip.frames.length - 1);
         int second = Math.min(first + 1, clip.frames.length - 1);
@@ -139,6 +178,17 @@ final class Mcd2ExactMeshRenderer extends EntityRenderer<SiftMob> {
                     z2 = Mth.lerp(alpha, a[bb + 2], b[bb + 2]);
             float x3 = Mth.lerp(alpha, a[cc], b[cc]), y3 = Mth.lerp(alpha, a[cc + 1], b[cc + 1]),
                     z3 = Mth.lerp(alpha, a[cc + 2], b[cc + 2]);
+            if (tri != null) {
+                tri[0] = x1; tri[1] = y1; tri[2] = z1;
+                tri[3] = x2; tri[4] = y2; tri[5] = z2;
+                tri[6] = x3; tri[7] = y3; tri[8] = z3;
+                curlTentacle(tri, 0, curl);
+                curlTentacle(tri, 3, curl);
+                curlTentacle(tri, 6, curl);
+                x1 = tri[0]; y1 = tri[1]; z1 = tri[2];
+                x2 = tri[3]; y2 = tri[4]; z2 = tri[5];
+                x3 = tri[6]; y3 = tri[7]; z3 = tri[8];
+            }
             float ux = x2 - x1, uy = y2 - y1, uz = z2 - z1;
             float vx = x3 - x1, vy = y3 - y1, vz = z3 - z1;
             float nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
@@ -266,26 +316,72 @@ final class Mcd2ExactMeshRenderer extends EntityRenderer<SiftMob> {
 
     private static Clip readClip(String path, int vertices) throws IOException {
         try (DataInputStream in = new DataInputStream(open(path))) {
-            byte[] magic = new byte[4];
-            in.readFully(magic);
-            if (!Arrays.equals(magic, new byte[]{'F', 'A', 'N', '1'})) {
-                throw new IOException("Invalid MCD2 animation signature: " + path);
-            }
-            int count = in.readInt();
-            int frames = in.readInt();
-            float duration = in.readFloat();
-            if (count != vertices || frames < 2 || frames > 1000 || duration < 0 || duration > 180) {
-                throw new IOException("Invalid MCD2 clip dimensions: " + path);
-            }
-            float[][] data = new float[frames][count * 3];
-            try (DataInputStream inflated = new DataInputStream(new InflaterInputStream(in))) {
-                for (float[] frame : data) {
-                    for (int i = 0; i < frame.length; i++) frame[i] = inflated.readFloat();
-                }
-            }
-            return new Clip(data, duration);
+            return decodeClip(in, vertices, path);
         }
     }
+
+    // BEGIN decodeClip
+    /**
+     * FAN1: float32 xyz per vertex per frame, deflated (what the bake scripts write).
+     * FAN2: release format from scripts/optimize_release_jar.py. Per axis a float origin and
+     * step, then deflated uint16 positions: frame-to-frame deltas (mod 2^16), ordered
+     * axis, vertex, frame, with all high bytes before all low bytes. Error is below 1/65535
+     * of the clip's extent, far under one texel.
+     */
+    static Clip decodeClip(DataInputStream in, int vertices, String path) throws IOException {
+        byte[] magic = new byte[4];
+        in.readFully(magic);
+        boolean quantized = magic[0] == 'F' && magic[1] == 'A' && magic[2] == 'N' && magic[3] == '2';
+        if (!quantized && !(magic[0] == 'F' && magic[1] == 'A' && magic[2] == 'N' && magic[3] == '1')) {
+            throw new IOException("Invalid MCD2 animation signature: " + path);
+        }
+        int count = in.readInt();
+        int frames = in.readInt();
+        float duration = in.readFloat();
+        if (count != vertices || frames < 2 || frames > 1000 || duration < 0 || duration > 180) {
+            throw new IOException("Invalid MCD2 clip dimensions: " + path);
+        }
+        int values = count * 3;
+        float[][] data = new float[frames][values];
+        if (!quantized) {
+            java.nio.FloatBuffer floats = java.nio.ByteBuffer.wrap(inflateExactly(in, values * frames * 4, path))
+                    .asFloatBuffer(); // big-endian, as DataOutputStream wrote it
+            for (float[] frame : data) floats.get(frame);
+            return new Clip(data, duration);
+        }
+        float[] origin = new float[3];
+        float[] step = new float[3];
+        for (int axis = 0; axis < 3; axis++) origin[axis] = in.readFloat();
+        for (int axis = 0; axis < 3; axis++) step[axis] = in.readFloat();
+        int total = values * frames;
+        byte[] bytes = inflateExactly(in, total * 2, path);
+        int k = 0;
+        for (int axis = 0; axis < 3; axis++) {
+            for (int vertex = 0; vertex < count; vertex++) {
+                int index = vertex * 3 + axis;
+                int position = 0;
+                for (int frame = 0; frame < frames; frame++, k++) {
+                    position = (position + (((bytes[k] & 0xFF) << 8) | (bytes[total + k] & 0xFF))) & 0xFFFF;
+                    data[frame][index] = origin[axis] + position * step[axis];
+                }
+            }
+        }
+        return new Clip(data, duration);
+    }
+
+    private static byte[] inflateExactly(InputStream in, int length, String path) throws IOException {
+        byte[] out = new byte[length];
+        try (InflaterInputStream inflated = new InflaterInputStream(in, new java.util.zip.Inflater(), 65536)) {
+            int read = 0;
+            while (read < length) {
+                int n = inflated.read(out, read, length - read);
+                if (n < 0) throw new IOException("Truncated MCD2 animation: " + path);
+                read += n;
+            }
+        }
+        return out;
+    }
+    // END decodeClip
 
     private static InputStream open(String path) throws IOException {
         ResourceLocation id = TheFict.id(path);
@@ -300,6 +396,7 @@ final class Mcd2ExactMeshRenderer extends EntityRenderer<SiftMob> {
 
     static final class ShardRenderer extends EntityRenderer<SiftMonarchShard> {
         private static final ResourceLocation SHARD = TheFict.id("textures/entity/monarch/shard.png");
+        private static final ResourceLocation SENTINEL_SHARD = TheFict.id("textures/entity/sentinel/shard.png");
         private Model model;
 
         ShardRenderer(EntityRendererProvider.Context context) {
@@ -308,7 +405,7 @@ final class Mcd2ExactMeshRenderer extends EntityRenderer<SiftMob> {
 
         @Override
         public ResourceLocation getTextureLocation(SiftMonarchShard entity) {
-            return SHARD;
+            return entity.sentinel() ? SENTINEL_SHARD : SHARD;
         }
 
         @Override
@@ -334,7 +431,7 @@ final class Mcd2ExactMeshRenderer extends EntityRenderer<SiftMob> {
                 pose.mulPose(Axis.YP.rotationDegrees(age * 5 + shard.getId() * 47));
                 pose.mulPose(Axis.XP.rotationDegrees(68 + Mth.sin(age * 0.12F) * 8));
             }
-            draw(model, model.idle, 0, pose.last(), buffers.getBuffer(RenderType.entityCutoutNoCull(SHARD)),
+            draw(model, model.idle, 0, pose.last(), buffers.getBuffer(RenderType.entityCutoutNoCull(getTextureLocation(shard))),
                     LightTexture.FULL_BRIGHT, 0xFFFFFFFF);
             pose.popPose();
             super.render(shard, yaw, partialTicks, pose, buffers, light);

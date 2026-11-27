@@ -1,0 +1,83 @@
+{
+  "name": "echo_golem",
+  "original_model": "Friendlies (texturas talvez)\\CaretakerGolem\\SK_CaretakerGolem.glb",
+  "original_texture": "Friendlies (texturas talvez)\\CaretakerGolem\\T_caretakerGolem.png",
+  "source_texture_sha256": "569de3c491e81996a0803ce480bfa7bc780fb7c7b301ed702e9f1918b6ff9722",
+  "vertices": 1187,
+  "triangles": 1444,
+  "roles": {
+    "idle": "caretakergolem_idle",
+    "walk": "caretakergolem_walk"
+  },
+  "clips": {
+    "caretakergolem_idle": {
+      "source": "Friendlies (texturas talvez)\\CaretakerGolem\\Animation\\CareTakerGolem_Idle.glb",
+      "frames": 21,
+      "duration": 0.966667,
+      "bytes": 183210
+    },
+    "caretakergolem_walk": {
+      "source": "Friendlies (texturas talvez)\\CaretakerGolem\\Animation\\CareTakerGolem_Walk.glb",
+      "frames": 11,
+      "duration": 0.466667,
+      "bytes": 95940
+    }
+  },
+  "native_materials": [
+    "MI_CaretakerGolem_Activated"
+  ],
+  "idle_walk_bounds": {
+    "min": [
+      -0.8975622653961182,
+      -0.016299966722726822,
+      -0.5388721227645874
+    ],
+    "max": [
+      0.8926112651824951,
+      2.656160593032837,
+      0.657636821269989
+    ],
+    "width": 1.7951245307922363,
+    "height": 2.656160593032837
+  },
+  "durations": {
+    "idle": 0.967,
+    "walk": 0.467
+  },
+  "classification": "original_GLB_geometry_UVs_and_animation_tracks_resampled_20fps;original_PNG_byte_exact",
+  "native_attachment": {
+    "source": "Friendlies (texturas talvez)\\CaretakerGolem\\SK_HealthySculkCube.glb",
+    "socket": "J_Power1",
+    "body_vertices": 971,
+    "cube_vertices": 216,
+    "cube_triangles": 108,
+    "clips": {
+      "caretakergolem_idle": {
+        "frames": 21,
+        "cube_min": [
+          -0.599696695804596,
+          1.589809536933899,
+          -0.4768442213535309
+        ],
+        "cube_max": [
+          0.608335554599762,
+          2.656160593032837,
+          0.5390139222145081
+        ]
+      },
+      "caretakergolem_walk": {
+        "frames": 11,
+        "cube_min": [
+          -0.5251948237419128,
+          1.544293761253357,
+          -0.5388721227645874
+        ],
+        "cube_max": [
+          0.5203249454498291,
+          2.655608892440796,
+          0.5795692205429077
+        ]
+      }
+    }
+  }
+}

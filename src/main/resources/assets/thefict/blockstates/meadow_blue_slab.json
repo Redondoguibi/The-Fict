@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "thefict:block/meadow_blue_slab"
+    },
+    "type=double": {
+      "model": "thefict:block/meadow_blue_planks"
+    },
+    "type=top": {
+      "model": "thefict:block/meadow_blue_slab_top"
+    }
+  }
+}

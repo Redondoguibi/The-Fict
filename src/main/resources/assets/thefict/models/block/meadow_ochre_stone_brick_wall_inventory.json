@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "thefict:block/meadow_ochre_stone_bricks"
+  }
+}

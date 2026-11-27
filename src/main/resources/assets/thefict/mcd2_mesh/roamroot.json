@@ -23,47 +23,17 @@
       "duration": 1.133333,
       "bytes": 108208
     },
-    "wellspring_ranged_rangedattack_retreat": {
-      "source": "Enemies (texturas talvez)\\WellspringRangedFella\\Animations\\Wellspring_Ranged_RangedAttack_Retreat.glb",
-      "frames": 24,
-      "duration": 1.133333,
-      "bytes": 79320
-    },
-    "wellspring_ranged_spawn": {
-      "source": "Enemies (texturas talvez)\\WellspringRangedFella\\Animations\\Wellspring_Ranged_Spawn.glb",
-      "frames": 5,
-      "duration": 0.166667,
-      "bytes": 4822
-    },
     "wellspring_ranged_staggered": {
       "source": "Enemies (texturas talvez)\\WellspringRangedFella\\Animations\\Wellspring_Ranged_Staggered.glb",
       "frames": 31,
       "duration": 1.5,
       "bytes": 234740
     },
-    "wellspring_ranged_strafewalk_left": {
-      "source": "Enemies (texturas talvez)\\WellspringRangedFella\\Animations\\Wellspring_Ranged_StrafeWalk_Left.glb",
-      "frames": 18,
-      "duration": 0.8,
-      "bytes": 128466
-    },
-    "wellspring_ranged_strafewalk_right": {
-      "source": "Enemies (texturas talvez)\\WellspringRangedFella\\Animations\\Wellspring_Ranged_StrafeWalk_Right.glb",
-      "frames": 18,
-      "duration": 0.8,
-      "bytes": 128747
-    },
     "wellspring_ranged_walk": {
       "source": "Enemies (texturas talvez)\\WellspringRangedFella\\Animations\\Wellspring_Ranged_Walk.glb",
       "frames": 21,
       "duration": 1.0,
       "bytes": 158642
-    },
-    "wellspring_ranged_walk_backwards": {
-      "source": "Enemies (texturas talvez)\\WellspringRangedFella\\Animations\\Wellspring_Ranged_Walk_Backwards.glb",
-      "frames": 21,
-      "duration": 1.0,
-      "bytes": 158843
     }
   }
 }

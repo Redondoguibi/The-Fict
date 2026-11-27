@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "thefict:block/meadow_ochre_stone",
+    "top": "thefict:block/meadow_ochre_stone",
+    "side": "thefict:block/meadow_ochre_stone"
+  }
+}

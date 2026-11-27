@@ -19,12 +19,16 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
@@ -39,24 +43,19 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
-import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimatableManager;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.PlayState;
-import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.util.GeckoLibUtil;
-
-class SiftMob extends PathfinderMob implements GeoEntity, RangedAttackMob {
+class SiftMob extends PathfinderMob implements RangedAttackMob {
     private static final EntityDataAccessor<Integer> MCD2_ACTION =
             SynchedEntityData.defineId(SiftMob.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> MCD2_ACTION_KIND =
             SynchedEntityData.defineId(SiftMob.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> MCD2_ACTION_TICK =
             SynchedEntityData.defineId(SiftMob.class, EntityDataSerializers.INT);
+    /** Blub look: 0 Lullaby (base), 1 Meadow, 2 Carapace (Huskland). */
+    private static final EntityDataAccessor<Integer> VARIANT =
+            SynchedEntityData.defineId(SiftMob.class, EntityDataSerializers.INT);
+    private static final String[] BLUB_MESHES = {"blub", "blub_meadows", "blub_carapace"};
     private static final ResourceKey<DamageType> SINGER_SONG =
             ResourceKey.create(Registries.DAMAGE_TYPE, TheFict.id("singer_song"));
-    private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
     private final SiftSpecies species;
     private BlockPos anchor;
     private int singCooldown;
@@ -89,6 +88,72 @@ class SiftMob extends PathfinderMob implements GeoEntity, RangedAttackMob {
         builder.define(MCD2_ACTION, 0);
         builder.define(MCD2_ACTION_KIND, 0);
         builder.define(MCD2_ACTION_TICK, -1);
+        builder.define(VARIANT, 0);
+    }
+
+    int variant() {
+        return entityData.get(VARIANT);
+    }
+
+    void setVariant(int variant) {
+        entityData.set(VARIANT, Math.floorMod(variant, BLUB_MESHES.length));
+    }
+
+    /** Original MCD2 mesh/texture name for this creature's look. */
+    String meshName() {
+        return species.isBlub() ? BLUB_MESHES[variant()] : species.id;
+    }
+
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
+                                        MobSpawnType spawnType, SpawnGroupData groupData) {
+        if (species.isBlub()) {
+            var biome = level.getBiome(blockPosition());
+            setVariant(biome.is(TheFict.id("singers_meadow")) ? 1 : biome.is(TheFict.id("humbler_huskland")) ? 2 : 0);
+        }
+        return super.finalizeSpawn(level, difficulty, spawnType, groupData);
+    }
+
+    @Override
+    public void onAddedToLevel() {
+        super.onAddedToLevel();
+        if (!level().isClientSide()) {
+            applyConfig();
+        }
+    }
+
+    /** Health, damage, speed and size from config/thefict-common.toml (keeps the health fraction). */
+    void applyConfig() {
+        float fraction = getMaxHealth() > 0 ? getHealth() / getMaxHealth() : 1;
+        setBase(Attributes.MAX_HEALTH, configuredMaxHealth());
+        setBase(Attributes.ATTACK_DAMAGE, 3 * SiftConfig.damageMultiplier(species));
+        setBase(Attributes.MOVEMENT_SPEED, species.baseSpeed() * SiftConfig.speedMultiplier(species));
+        setBase(Attributes.FLYING_SPEED, 0.28 * SiftConfig.speedMultiplier(species));
+        setBase(Attributes.SCALE, species.scale() * SiftConfig.size(species));
+        setHealth(Math.max(1, fraction * getMaxHealth()));
+    }
+
+    double configuredMaxHealth() {
+        return SiftConfig.health(species);
+    }
+
+    private void setBase(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute,
+                         double value) {
+        var instance = getAttribute(attribute);
+        if (instance != null && instance.getBaseValue() != value) {
+            instance.setBaseValue(value);
+        }
+    }
+
+    /** Who a shard or a boss blow may hit: its target, or any player who can be hurt. */
+    boolean canStrike(LivingEntity target) {
+        return target.isAlive() && !target.isSpectator() && !isAlliedTo(target) && !target.isAlliedTo(this)
+                && (target == getTarget() || target instanceof Player player && !player.getAbilities().invulnerable);
+    }
+
+    /** Scales a hard-coded attack (projectile, song, shard) by the config damage multipliers. */
+    float scaledDamage(float base) {
+        return (float) (base * SiftConfig.damageMultiplier(species));
     }
 
     int mcd2ActionSequence() {
@@ -113,7 +178,7 @@ class SiftMob extends PathfinderMob implements GeoEntity, RangedAttackMob {
             case SINGER -> goalSelector.addGoal(2, new MoveTowardsRestrictionGoal(this, 1));
             case PANIC -> goalSelector.addGoal(2, new PanicGoal(this, 1.55));
             case RANGED -> goalSelector.addGoal(2, new SiftRangedGoal(this));
-            case MELEE -> goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, true));
+            case MELEE -> goalSelector.addGoal(2, new SiftAnimatedMeleeGoal(this));
             case FUSE -> goalSelector.addGoal(2, new SiftAnimatedMeleeGoal(this));
             case CHARGE -> goalSelector.addGoal(2, new SiftLungeGoal(this));
             case SUPPORT -> {
@@ -125,7 +190,9 @@ class SiftMob extends PathfinderMob implements GeoEntity, RangedAttackMob {
         }
         setPathfindingMalus(PathType.DANGER_OTHER, 12);
         if (species.hostile()) {
-            targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
+            // A tamed Sprout (SiftSprout) stops hunting players.
+            targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
+                    target -> !isTame()));
         }
         if (species == SiftSpecies.MONARCH) {
             return;
@@ -143,6 +210,16 @@ class SiftMob extends PathfinderMob implements GeoEntity, RangedAttackMob {
         }
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8));
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+    }
+
+    /** Only a Sprout can be tamed. */
+    boolean isTame() {
+        return false;
+    }
+
+    void unbindFromPortal() {
+        anchor = null;
+        clearRestriction();
     }
 
     void bindToPortal(BlockPos pos) {
@@ -182,7 +259,7 @@ class SiftMob extends PathfinderMob implements GeoEntity, RangedAttackMob {
             triggerAction();
             playSound(SiftSounds.get("entity.singer.sing"), 1.4F, 1);
             SiftCombatEffects.singer(server, this, attacker);
-            attacker.hurt(server.damageSources().source(SINGER_SONG, this), 2);
+            attacker.hurt(server.damageSources().source(SINGER_SONG, this), scaledDamage(2));
             attacker.knockback(1.1, getX() - attacker.getX(), getZ() - attacker.getZ());
         }
         return hurt;
@@ -242,9 +319,13 @@ class SiftMob extends PathfinderMob implements GeoEntity, RangedAttackMob {
                 || distanceToSqr(target) > 48 * 48) {
             return;
         }
-        SiftSpit spit = new SiftSpit(server, this);
-        spit.shot().launch(spit, target);
-        server.addFreshEntity(spit);
+        if (species == SiftSpecies.SENTINEL) {
+            sentinelVolley(server, target);
+        } else {
+            SiftSpit spit = new SiftSpit(server, this);
+            spit.shot().launch(spit, target);
+            server.addFreshEntity(spit);
+        }
         // Trigger the original launch cue on the projectile's actual release frame.
         if (species == SiftSpecies.SCAVENGER) {
             playSound(SiftSounds.get("entity.scavenger.projectile_launch"), 0.9F, 1.0F);
@@ -253,6 +334,22 @@ class SiftMob extends PathfinderMob implements GeoEntity, RangedAttackMob {
         } else if (species == SiftSpecies.POLLINATOR || species == SiftSpecies.HURLER
                 || species == SiftSpecies.ROAMROOT) {
             playSound(SiftSounds.get("entity." + species.id + ".projectile_launch"), 0.9F, 1.0F);
+        }
+    }
+
+    static final int SENTINEL_VOLLEY = 5;
+
+    /** A fan of blue shards over the Sentinel's head, fired one after another at the target. */
+    private void sentinelVolley(ServerLevel server, LivingEntity target) {
+        Vec3 forward = target.position().subtract(position()).multiply(1, 0, 1).normalize();
+        Vec3 side = new Vec3(-forward.z, 0, forward.x);
+        for (int i = 0; i < SENTINEL_VOLLEY; i++) {
+            double offset = i - (SENTINEL_VOLLEY - 1) / 2.0;
+            Vec3 at = position().add(side.scale(offset * 0.65)).add(forward.scale(0.45))
+                    .add(0, getBbHeight() + 0.3 - Math.abs(offset) * 0.22, 0);
+            if (server.getBlockState(BlockPos.containing(at)).getCollisionShape(server, BlockPos.containing(at)).isEmpty()) {
+                server.addFreshEntity(new SiftMonarchShard(server, this, target, at, 5 + i * 4));
+            }
         }
     }
 
@@ -307,6 +404,9 @@ class SiftMob extends PathfinderMob implements GeoEntity, RangedAttackMob {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        if (species.isBlub()) {
+            tag.putInt("BlubVariant", variant());
+        }
         if (anchor != null) {
             tag.putLong("SiftPortalAnchor", anchor.asLong());
         }
@@ -315,6 +415,9 @@ class SiftMob extends PathfinderMob implements GeoEntity, RangedAttackMob {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        if (species.isBlub()) {
+            setVariant(tag.getInt("BlubVariant"));
+        }
         refreshDimensions();
         if (tag.contains("SiftPortalAnchor")) {
             bindToPortal(BlockPos.of(tag.getLong("SiftPortalAnchor")));
@@ -353,16 +456,15 @@ class SiftMob extends PathfinderMob implements GeoEntity, RangedAttackMob {
         lastMovementSoundTick = tickCount;
         SoundEvent cue = sound("step");
         if (cue != null) {
-            playSound(cue, 0.25F, 1);
+            // sounds.json already turns the loudest Dungeons footsteps down
+            // (balance_sift_audio.py), so this base level stays uniform.
+            playSound(cue, 0.5F, 1);
         }
     }
 
     private SoundEvent sound(String name) {
-        String family = switch (species) {
-            case BLUB_MEADOWS -> "ambient".equals(name) ? "blub_meadows" : "blub";
-            case BLUB_CARAPACE -> "ambient".equals(name) ? "blub_carapace" : "blub";
-            default -> species.id;
-        };
+        // The Meadow and Carapace Blubs have their own original calls; other cues are shared.
+        String family = species.isBlub() && "ambient".equals(name) ? meshName() : species.id;
         String event = "entity." + family + "." + name;
         // The game has no authored cue for these passive/unused events.
         return SiftAudioAvailability.isSilent(event) ? null : SiftSounds.get(event);
@@ -392,46 +494,5 @@ class SiftMob extends PathfinderMob implements GeoEntity, RangedAttackMob {
             entityData.set(MCD2_ACTION_TICK, (int) level().getGameTime());
             entityData.set(MCD2_ACTION, entityData.get(MCD2_ACTION) + 1);
         }
-        if (species.action != null && !species.hasOriginalMesh()) {
-            triggerAnim("movement", "action");
-        }
-    }
-
-    @Override
-    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        RawAnimation idle = RawAnimation.begin().thenLoop(species.idle);
-        RawAnimation walk = RawAnimation.begin().thenLoop(species.walk);
-        RawAnimation swim = RawAnimation.begin().thenLoop("flapping");
-        boolean bloombud = species == SiftSpecies.BLOOMBUD;
-        RawAnimation death = bloombud ? RawAnimation.begin().thenPlayAndHold("death") : null;
-        var movement = new AnimationController<>(this, "movement", bloombud ? 0 : 4, state -> {
-            if (bloombud && isDeadOrDying()) {
-                // Returning STOP here clears the active attack, then GeckoLib runs this handler again.
-                return state.getController().getTriggeredAnimation() != null ? PlayState.STOP : state.setAndContinue(death);
-            }
-            if (bloombud && state.getController().isPlayingTriggeredAnimation()) {
-                return PlayState.CONTINUE;
-            }
-            return state.setAndContinue(species.isBlub() && isInFluidType(SiftFluids.ICHOR_TYPE.get())
-                    ? swim : state.isMoving() ? walk : idle);
-        });
-        if (bloombud) {
-            movement.receiveTriggeredAnimations();
-        }
-        if (species.action != null) {
-            movement.triggerableAnim("action", RawAnimation.begin().thenPlay(species.action));
-        }
-        if (species == SiftSpecies.SINGER) {
-            movement.triggerableAnim("appear", RawAnimation.begin().thenPlay("appear"));
-        }
-        if (species == SiftSpecies.NESTER || species == SiftSpecies.STALKER) {
-            movement.triggerableAnim("windup", RawAnimation.begin().thenPlay(species == SiftSpecies.NESTER ? "warning" : "attack"));
-        }
-        controllers.add(movement);
-    }
-
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return animationCache;
     }
 }

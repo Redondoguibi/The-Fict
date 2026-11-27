@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_side",
+  "textures": {
+    "texture": "thefict:block/meadow_blue_planks"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "name": "nester",
+  "original_model": "Enemies (texturas talvez)\\Sentinels\\WildSentinel\\SK_WildSentinel.glb",
+  "original_texture": "Enemies (texturas talvez)\\Sentinels\\Sentinels_Packed\\T_Sentinels_Packed.png",
+  "source_texture_sha256": "8ce765dbc7a7a7508ddf5dfff37cc6bb6e3b20c7b48e58e80dc7f48f6b295ee4",
+  "vertices": 940,
+  "triangles": 926,
+  "roles": {
+    "idle": "wildsentinel_idle",
+    "walk": "wildsentinel_walk",
+    "action": "wildsentinel_bite_v2",
+    "hurt": "wildsentinel_staggered"
+  },
+  "clips": {
+    "wildsentinel_idle": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\WildSentinel\\Animations\\WildSentinel_Idle.glb",
+      "frames": 51,
+      "duration": 2.466667,
+      "bytes": 206080
+    },
+    "wildsentinel_walk": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\WildSentinel\\Animations\\WildSentinel_Walk.glb",
+      "frames": 19,
+      "duration": 0.866667,
+      "bytes": 130362
+    },
+    "wildsentinel_bite_v2": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\WildSentinel\\Animations\\WildSentinel_Bite_v2.glb",
+      "frames": 39,
+      "duration": 1.866667,
+      "bytes": 237822
+    },
+    "wildsentinel_staggered": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\WildSentinel\\Animations\\WildSentinel_Staggered.glb",
+      "frames": 45,
+      "duration": 2.166667,
+      "bytes": 296842
+    }
+  },
+  "native_materials": [
+    "MI_Sentinels"
+  ],
+  "idle_walk_bounds": {
+    "min": [
+      -0.4595034718513489,
+      -0.036446548998355865,
+      -0.545760452747345
+    ],
+    "max": [
+      0.4625667333602905,
+      2.9639687538146973,
+      0.6019333600997925
+    ],
+    "width": 1.203866720199585,
+    "height": 2.9639687538146973
+  },
+  "durations": {
+    "idle": 2.467,
+    "walk": 0.867,
+    "action": 1.867,
+    "hurt": 2.167
+  },
+  "classification": "original_GLB_geometry_UVs_and_animation_tracks_resampled_20fps;original_PNG_byte_exact"
+}

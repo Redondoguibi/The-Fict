@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "thefict:block/huskland_sandstone_top",
+    "top": "thefict:block/huskland_sandstone_top",
+    "side": "thefict:block/cut_huskland_sandstone"
+  }
+}

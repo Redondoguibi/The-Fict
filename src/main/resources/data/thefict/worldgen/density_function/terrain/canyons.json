@@ -1,0 +1,111 @@
+{
+  "type": "minecraft:mul",
+  "argument1": {
+    "type": "minecraft:mul",
+    "argument1": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": {
+          "type": "minecraft:abs",
+          "argument": {
+            "type": "minecraft:add",
+            "argument1": {
+              "type": "minecraft:noise",
+              "noise": "thefict:terrain/rift",
+              "xz_scale": 1.0,
+              "y_scale": 0
+            },
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": 0.03,
+              "argument2": "thefict:terrain/edge"
+            }
+          }
+        },
+        "points": [
+          {
+            "location": 0.0,
+            "value": 1,
+            "derivative": 0.0
+          },
+          {
+            "location": 0.014,
+            "value": 1,
+            "derivative": 0.0
+          },
+          {
+            "location": 0.018,
+            "value": 0.5,
+            "derivative": 0.0
+          },
+          {
+            "location": 0.026,
+            "value": 0.45,
+            "derivative": 0.0
+          },
+          {
+            "location": 0.03,
+            "value": 0,
+            "derivative": 0.0
+          }
+        ]
+      }
+    },
+    "argument2": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": {
+          "type": "minecraft:noise",
+          "noise": "thefict:terrain/rift_gate",
+          "xz_scale": 1.0,
+          "y_scale": 0
+        },
+        "points": [
+          {
+            "location": -0.25,
+            "value": 0,
+            "derivative": 0.0
+          },
+          {
+            "location": -0.05,
+            "value": 1,
+            "derivative": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "argument2": {
+    "type": "minecraft:add",
+    "argument1": {
+      "type": "minecraft:mul",
+      "argument1": 30,
+      "argument2": "thefict:terrain/meadow_weight"
+    },
+    "argument2": {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "minecraft:mul",
+        "argument1": 22,
+        "argument2": {
+          "type": "minecraft:add",
+          "argument1": 1,
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": -1,
+            "argument2": {
+              "type": "minecraft:add",
+              "argument1": "thefict:terrain/meadow_weight",
+              "argument2": "thefict:terrain/hills_weight"
+            }
+          }
+        }
+      },
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": 58,
+        "argument2": "thefict:terrain/hills_weight"
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "thefict:block/polished_siftslate",
+    "top": "thefict:block/polished_siftslate",
+    "side": "thefict:block/polished_siftslate"
+  }
+}

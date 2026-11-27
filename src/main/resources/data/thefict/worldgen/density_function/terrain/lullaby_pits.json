@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:mul",
+  "argument1": "thefict:terrain/hills_core",
+  "argument2": {
+    "type": "minecraft:mul",
+    "argument1": 28,
+    "argument2": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": {
+          "type": "minecraft:noise",
+          "noise": "thefict:terrain/pits",
+          "xz_scale": 1.0,
+          "y_scale": 0
+        },
+        "points": [
+          {
+            "location": 0.72,
+            "value": 0,
+            "derivative": 0.0
+          },
+          {
+            "location": 0.74,
+            "value": 1,
+            "derivative": 0.0
+          }
+        ]
+      }
+    }
+  }
+}

@@ -9,6 +9,7 @@
           "children": [
             {
               "type": "minecraft:item",
+              "name": "thefict:dry_healthy_sculk_growth",
               "conditions": [
                 {
                   "condition": "minecraft:match_tool",
@@ -25,20 +26,18 @@
                     }
                   }
                 }
-              ],
-              "name": "minecraft:stone"
+              ]
             },
             {
               "type": "minecraft:item",
+              "name": "thefict:dry_healthy_sculk",
               "conditions": [
                 {
                   "condition": "minecraft:survives_explosion"
                 }
-              ],
-              "name": "minecraft:cobblestone"
+              ]
             }
-          ],
-          "name": "thefict:dry_healthy_sculk_growth"
+          ]
         }
       ],
       "rolls": 1.0

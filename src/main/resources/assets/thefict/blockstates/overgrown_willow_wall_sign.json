@@ -1,19 +1,7 @@
 {
   "variants": {
-    "facing=east": {
-      "model": "thefict:block/overgrown_willow_wall_sign",
-      "y": 270
-    },
-    "facing=north": {
-      "model": "thefict:block/overgrown_willow_wall_sign",
-      "y": 180
-    },
-    "facing=south": {
-      "model": "thefict:block/overgrown_willow_wall_sign"
-    },
-    "facing=west": {
-      "model": "thefict:block/overgrown_willow_wall_sign",
-      "y": 90
+    "": {
+      "model": "thefict:block/overgrown_willow_sign"
     }
   }
 }

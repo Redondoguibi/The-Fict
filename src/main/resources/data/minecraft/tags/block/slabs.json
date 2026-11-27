@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "thefict:meadow_ochre_stone_slab",
+    "thefict:huskland_blue_stone_slab",
+    "thefict:huskland_red_stone_slab",
+    "thefict:huskland_orange_stone_slab",
+    "thefict:lullaby_cliff_rock_slab",
+    "thefict:lullaby_pale_stone_slab",
+    "thefict:meadow_ochre_stone_brick_slab",
+    "thefict:huskland_blue_stone_brick_slab",
+    "thefict:lullaby_cliff_rock_brick_slab",
+    "thefict:lullaby_pale_stone_brick_slab",
+    "thefict:polished_siftslate_slab",
+    "thefict:siftslate_tile_slab",
+    "thefict:huskland_sandstone_slab",
+    "thefict:smooth_huskland_sandstone_slab",
+    "thefict:cut_huskland_sandstone_slab",
+    "thefict:cobbled_siftslate_slab",
+    "thefict:siftslate_brick_slab"
+  ]
+}

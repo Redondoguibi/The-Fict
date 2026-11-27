@@ -1,0 +1,64 @@
+{
+  "name": "bloombud",
+  "original_model": "Enemies (texturas talvez)\\Wellspring_Melee\\SK_WellspringMelee.glb",
+  "original_texture": "Enemies (texturas talvez)\\Wellspring_Melee\\T_Wellspring_Melee.png",
+  "source_texture_sha256": "08d1ffe3ad2558d3bb363473483f4851a4ca7e4c6ea7ec4c31e6fb41e303c098",
+  "vertices": 934,
+  "triangles": 930,
+  "roles": {
+    "idle": "wellspring_melee_idle",
+    "walk": "wellspring_melee_walk",
+    "action": "wellspring_melee_basicattack",
+    "hurt": "wellspring_melee_staggered"
+  },
+  "clips": {
+    "wellspring_melee_idle": {
+      "source": "Enemies (texturas talvez)\\Wellspring_Melee\\Animations\\Wellspring_Melee_Idle.glb",
+      "frames": 41,
+      "duration": 2.0,
+      "bytes": 259461
+    },
+    "wellspring_melee_walk": {
+      "source": "Enemies (texturas talvez)\\Wellspring_Melee\\Animations\\Wellspring_Melee_Walk.glb",
+      "frames": 18,
+      "duration": 0.8,
+      "bytes": 116258
+    },
+    "wellspring_melee_basicattack": {
+      "source": "Enemies (texturas talvez)\\Wellspring_Melee\\Animations\\Wellspring_Melee_BasicAttack.glb",
+      "frames": 34,
+      "duration": 1.633333,
+      "bytes": 210087
+    },
+    "wellspring_melee_staggered": {
+      "source": "Enemies (texturas talvez)\\Wellspring_Melee\\Animations\\Wellspring_Melee_Staggered.glb",
+      "frames": 31,
+      "duration": 1.5,
+      "bytes": 194185
+    }
+  },
+  "native_materials": [
+    "MI_WellspringMelee"
+  ],
+  "idle_walk_bounds": {
+    "min": [
+      -1.2453505992889404,
+      -0.02348189242184162,
+      -0.6863860487937927
+    ],
+    "max": [
+      1.1942880153656006,
+      2.3786821365356445,
+      0.7293282747268677
+    ],
+    "width": 2.490701198577881,
+    "height": 2.3786821365356445
+  },
+  "durations": {
+    "idle": 2.0,
+    "walk": 0.8,
+    "action": 1.633,
+    "hurt": 1.5
+  },
+  "classification": "original_GLB_geometry_UVs_and_animation_tracks_resampled_20fps;original_PNG_byte_exact"
+}

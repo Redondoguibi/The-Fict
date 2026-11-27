@@ -64,8 +64,7 @@ final class SiftLungeGoal extends Goal {
         if (windup > 0) {
             if (--windup == 0) {
                 lunging = stalker ? 9 : 6;
-                cooldown = stalker ? 36 : 28;
-                mob.triggerAction();
+                cooldown = stalker ? 56 : 37;
                 if (mob.level() instanceof ServerLevel level) {
                     SiftCombatEffects.lungeRelease(level, mob, heading);
                 }
@@ -80,7 +79,7 @@ final class SiftLungeGoal extends Goal {
             windup = stalker ? 12 : 8;
             mob.getNavigation().stop();
             mob.setDeltaMovement(0, mob.getDeltaMovement().y, 0);
-            mob.triggerAnim("movement", "windup");
+            mob.triggerAction();
             if (mob.level() instanceof ServerLevel level) {
                 SiftCombatEffects.lungeWindup(level, mob, heading);
             }

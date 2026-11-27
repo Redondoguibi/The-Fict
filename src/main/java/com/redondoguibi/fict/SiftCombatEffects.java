@@ -88,12 +88,12 @@ final class SiftCombatEffects {
         level.playSound(null, sprout.blockPosition(), SiftSounds.get("entity.sprout.support_charge"), SoundSource.HOSTILE, 0.75F, 1);
     }
 
-    static void sproutBeam(ServerLevel level, SiftMob sprout, SiftMob ally) {
+    static void sproutBeam(ServerLevel level, SiftMob sprout, net.minecraft.world.entity.LivingEntity ally) {
         new SiftVisual(SPROUT_BEAM, sproutTip(sprout), body(ally), sprout.getId(), ally.getId(), 1, 0).send(level);
         level.playSound(null, sprout.blockPosition(), SiftSounds.get("entity.sprout.support_beam"), SoundSource.HOSTILE, 0.8F, 1);
     }
 
-    static void sproutBreak(ServerLevel level, SiftMob sprout, SiftMob ally) {
+    static void sproutBreak(ServerLevel level, SiftMob sprout, net.minecraft.world.entity.LivingEntity ally) {
         Vec3 origin = sproutTip(sprout);
         Vec3 end = ally.level() == level && sprout.distanceToSqr(ally) <= 144 ? body(ally) : origin;
         new SiftVisual(SPROUT_BREAK, origin, end, sprout.getId(), ally.getId(), 1, 0).send(level);

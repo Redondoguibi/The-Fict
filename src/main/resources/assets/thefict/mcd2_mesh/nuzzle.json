@@ -1,0 +1,48 @@
+{
+  "name": "nuzzle",
+  "original_model": "Friendlies (texturas talvez)\\Herd\\SK_Herd.glb",
+  "original_texture": "Friendlies (texturas talvez)\\Herd\\T_Herd.png",
+  "source_texture_sha256": "4c407f01056575e7bdecfe071760d085535844f9284d0df3b61ab33caafc0af8",
+  "vertices": 1144,
+  "triangles": 1004,
+  "roles": {
+    "idle": "herd_idle",
+    "walk": "herd_walk"
+  },
+  "clips": {
+    "herd_idle": {
+      "source": "Friendlies (texturas talvez)\\Herd\\Animations\\Herd_Idle.glb",
+      "frames": 31,
+      "duration": 1.5,
+      "bytes": 183872
+    },
+    "herd_walk": {
+      "source": "Friendlies (texturas talvez)\\Herd\\Animations\\Herd_Walk.glb",
+      "frames": 25,
+      "duration": 1.166667,
+      "bytes": 175782
+    }
+  },
+  "native_materials": [
+    "MI_Herd"
+  ],
+  "idle_walk_bounds": {
+    "min": [
+      -0.5432859063148499,
+      -0.018773702904582024,
+      -0.5965271592140198
+    ],
+    "max": [
+      0.5408388376235962,
+      1.8975956439971924,
+      0.7156880497932434
+    ],
+    "width": 1.4313760995864868,
+    "height": 1.8975956439971924
+  },
+  "durations": {
+    "idle": 1.5,
+    "walk": 1.167
+  },
+  "classification": "original_GLB_geometry_UVs_and_animation_tracks_resampled_20fps;original_PNG_byte_exact"
+}

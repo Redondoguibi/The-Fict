@@ -3,29 +3,29 @@ package com.redondoguibi.fict;
 import java.util.Locale;
 
 enum SiftSpecies {
-    SINGER(Behavior.SINGER, 1.3F, 2.7F, 40, "idle", "walk", "sing"),
-    ECHO_GOLEM(Behavior.PANIC, 1.0F, 1.85F, 24, "idle", "walk", null),
-    BLUB(Behavior.PASSIVE, 0.65F, 0.65F, 8, "sitting", "hopping", null),
-    BLUB_MEADOWS(Behavior.PASSIVE, 0.65F, 0.65F, 8, "variant_idle", "hopping", null),
-    BLUB_CARAPACE(Behavior.PASSIVE, 0.65F, 0.65F, 8, "variant_idle", "hopping", null),
-    NUZZLE(Behavior.PANIC, 0.85F, 1.1F, 12, "idle", "idle", null),
-    SLABBER(Behavior.PASSIVE, 0.95F, 0.9F, 12, "idle", "walk", "lick"),
+    SINGER(Behavior.SINGER, 1.84F, 2.70F, 40),
+    ECHO_GOLEM(Behavior.PANIC, 1.63F, 2.41F, 24),
+    // One Blub; its look (Lullaby / Meadow / Carapace) follows the biome it spawns in.
+    BLUB(Behavior.PASSIVE, 1.30F, 0.98F, 8),
+    NUZZLE(Behavior.PANIC, 1.19F, 1.54F, 12),
+    SLABBER(Behavior.PASSIVE, 1.43F, 1.35F, 12),
     LOOTKIN(Behavior.PANIC, 1.05F, 1.55F, 8),
     PRICKLE(Behavior.PASSIVE, 1.08F, 0.80F, 10),
-    TUNER(Behavior.PASSIVE, 1.68F, 2.00F, 12),
     WOBBLE(Behavior.PASSIVE, 1.65F, 1.20F, 10),
-    NESTER(Behavior.CHARGE, 0.85F, 1.0F, 18, "idle", "walk", "ram"),
-    POLLINATOR(Behavior.RANGED, 0.8F, 1.25F, 16, "idle", "walk", "spit"),
-    SEEDLING(Behavior.MELEE, 0.55F, 0.85F, 10, "running", "running", "attack"),
-    SENTINEL(Behavior.RANGED, 2.10F, 1.75F, 24),
-    SPROUT(Behavior.SUPPORT, 1.80F, 3.70F, 14),
-    BLOOMBUD(Behavior.MELEE, 0.75F, 1.05F, 16, "animation.bloombud.idle", "walk", "attack"),
+    // Wild/Groobler Sentinels render at native size, like their Crested Sentinel
+    // and Sprout relatives; the AABB follows the idle/walk bounds of the GLB.
+    NESTER(Behavior.CHARGE, 1.20F, 2.96F, 18),
+    POLLINATOR(Behavior.RANGED, 1.20F, 2.12F, 16),
+    SEEDLING(Behavior.MELEE, 1.40F, 0.85F, 10),
+    SENTINEL(Behavior.RANGED, 2.10F, 1.75F, 20),
+    SPROUT(Behavior.SUPPORT, 1.80F, 3.70F, 16),
+    BLOOMBUD(Behavior.MELEE, 1.60F, 1.52F, 16),
     FUSEFLY(Behavior.FUSE, 0.60F, 1.02F, 12),
     HURLER(Behavior.RANGED, 1.60F, 1.30F, 24),
     ROAMROOT(Behavior.RANGED, 2.00F, 3.15F, 20),
-    SCAVENGER(Behavior.RANGED, 1.0F, 1.25F, 22, "idle", "move", "shoot"),
-    STALKER(Behavior.CHARGE, 0.9F, 1.15F, 22, "idle", "run", "dash"),
-    MONARCH(Behavior.BOSS, 2.3F, 5.4F, 240);
+    SCAVENGER(Behavior.RANGED, 2.04F, 1.96F, 22),
+    STALKER(Behavior.CHARGE, 2.17F, 1.80F, 28),
+    MONARCH(Behavior.BOSS, 2.3F, 5.4F, 300);
 
     enum Behavior {
         SINGER, PASSIVE, PANIC, MELEE, CHARGE, RANGED, SUPPORT, FUSE, BOSS
@@ -36,23 +36,12 @@ enum SiftSpecies {
     final float width;
     final float height;
     final int health;
-    final String idle;
-    final String walk;
-    final String action;
 
     SiftSpecies(Behavior behavior, float width, float height, int health) {
-        this(behavior, width, height, health, "", "", "");
-    }
-
-    SiftSpecies(Behavior behavior, float width, float height, int health, String idle, String walk, String action) {
         this.behavior = behavior;
         this.width = width;
         this.height = height;
         this.health = health;
-        String prefix = "animation." + id + ".";
-        this.idle = idle.isEmpty() ? prefix + "idle" : idle;
-        this.walk = walk.isEmpty() ? prefix + "walk" : walk;
-        this.action = "".equals(action) ? prefix + "action" : action;
     }
 
     boolean hostile() {
@@ -60,6 +49,11 @@ enum SiftSpecies {
             case MELEE, CHARGE, RANGED, SUPPORT, FUSE, BOSS -> true;
             default -> false;
         };
+    }
+
+    /** Default movement speed attribute (config speedMultiplier scales it). */
+    double baseSpeed() {
+        return this == MONARCH ? 0.235 : behavior == Behavior.CHARGE ? 0.29 : 0.22;
     }
 
     boolean flies() {
@@ -70,22 +64,29 @@ enum SiftSpecies {
         return this == NESTER || this == POLLINATOR || this == SEEDLING || this == SENTINEL || this == SPROUT;
     }
 
-    boolean hasOriginalMesh() {
-        return switch (this) {
-            case LOOTKIN, PRICKLE, TUNER, WOBBLE, SENTINEL, SPROUT, FUSEFLY, HURLER, ROAMROOT, MONARCH -> true;
-            default -> false;
-        };
+    boolean isBlub() {
+        return this == BLUB;
     }
 
-    boolean isBlub() {
-        return this == BLUB || this == BLUB_MEADOWS || this == BLUB_CARAPACE;
+    // Native GLB proportions and texels are preserved, uniformly scaled; AABBs cover
+    // the idle/walk bounds. Sculkers (Scavenger, Stalker) are 1.2x their first import;
+    // Bloombud, Slabber, Blub and Nuzzle 1.4-1.5x. Config mobs.<id>.size multiplies all.
+    float nativeRenderScale() {
+        return switch (this) {
+            case BLOOMBUD -> 0.640060F;
+            case SINGER -> 0.473022F;
+            case ECHO_GOLEM -> 0.906826F;
+            case NUZZLE -> 0.811553F;
+            case SLABBER -> 0.607823F;
+            case SEEDLING -> 0.678595F;
+            case SCAVENGER -> 0.919992F;
+            case STALKER -> 0.745682F;
+            case BLUB -> 0.529659F;
+            default -> 1.0F;
+        };
     }
 
     double scale() {
-        return switch (this) {
-            case NESTER -> 1.25;
-            case SCAVENGER, STALKER -> 1.30;
-            default -> 1.0;
-        };
+        return 1.0;
     }
 }

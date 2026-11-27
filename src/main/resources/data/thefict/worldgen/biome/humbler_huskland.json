@@ -3,20 +3,10 @@
   "temperature": 0.75,
   "downfall": 0.4,
   "effects": {
-    "fog_color": 6770263,
-    "sky_color": 9730188,
+    "fog_color": 10130572,
+    "sky_color": 7567493,
     "water_color": 4107179,
     "water_fog_color": 4994666,
-    "music": {
-      "sound": "thefict:music.humbler_huskland",
-      "min_delay": 2600,
-      "max_delay": 8400,
-      "replace_current_music": false
-    },
-    "additions_sound": {
-      "sound": "thefict:ambient.trill",
-      "tick_chance": 0.0007
-    },
     "particle": {
       "options": {
         "type": "thefict:trill_yellow"
@@ -28,14 +18,8 @@
     "creature": [
       {
         "type": "thefict:blub",
-        "weight": 5,
+        "weight": 15,
         "minCount": 1,
-        "maxCount": 3
-      },
-      {
-        "type": "thefict:blub_carapace",
-        "weight": 10,
-        "minCount": 2,
         "maxCount": 4
       },
       {
@@ -91,7 +75,12 @@
     ]
   },
   "spawn_costs": {},
-  "carvers": {},
+  "carvers": {
+    "air": [
+      "thefict:sift_cave",
+      "thefict:sift_deep_cave"
+    ]
+  },
   "features": [
     [],
     [
@@ -101,7 +90,7 @@
     [],
     [
       "thefict:huskland_weathered_boulder",
-      "thefict:huskland_fossil_outcrop"
+      "thefict:huskland_skeleton"
     ],
     [],
     [
@@ -114,8 +103,7 @@
       "thefict:sift_orange_reed",
       "thefict:sift_pink_flower",
       "thefict:sift_yellow_flower",
-      "thefict:sunburst_plant",
-      "thefict:humbler_huskland_trees"
+      "thefict:sunburst_plant"
     ]
   ],
   "creature_spawn_probability": 0.1

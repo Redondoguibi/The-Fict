@@ -7,8 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:echo_shard",
-          "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 3, "max": 5}}]
+          "name": "thefict:sift_sickle"
         }
       ]
     },
@@ -19,7 +18,18 @@
         {
           "type": "minecraft:item",
           "name": "thefict:sift_gold_ingot",
-          "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 4}}]
+          "functions": [{"function": "minecraft:set_count", "count": 3}]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [{"condition": "minecraft:killed_by_player"}],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "thefict:sift_gold_upgrade_smithing_template",
+          "functions": [{"function": "minecraft:set_count", "count": 2}]
         }
       ]
     }

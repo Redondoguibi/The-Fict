@@ -1,3 +1,6 @@
 {
-  "parent": "thefict:block/sift_hills_sculk_sprouts"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "thefict:item/sift_hills_sculk_sprouts"
+  }
 }

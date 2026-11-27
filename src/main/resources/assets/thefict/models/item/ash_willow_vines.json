@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thefict:block/ash_willow_vines_bottom"
+    "layer0": "thefict:item/ash_willow_vines"
   }
 }

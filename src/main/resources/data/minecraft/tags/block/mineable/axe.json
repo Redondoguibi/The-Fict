@@ -27,6 +27,24 @@
     "thefict:stripped_ash_willow_log",
     "thefict:stripped_ash_willow_wood",
     "thefict:stripped_overgrown_willow_log",
-    "thefict:stripped_overgrown_willow_wood"
+    "thefict:stripped_overgrown_willow_wood",
+    "thefict:meadow_blue_button",
+    "thefict:meadow_blue_door",
+    "thefict:meadow_blue_fence",
+    "thefict:meadow_blue_fence_gate",
+    "thefict:meadow_blue_planks",
+    "thefict:meadow_blue_pressure_plate",
+    "thefict:meadow_blue_slab",
+    "thefict:meadow_blue_stairs",
+    "thefict:meadow_blue_trapdoor",
+    "thefict:meadow_blue_wood",
+    "thefict:stripped_meadow_blue_log",
+    "thefict:stripped_meadow_blue_wood",
+    "thefict:ash_willow_sign",
+    "thefict:overgrown_willow_sign",
+    "thefict:meadow_blue_sign",
+    "thefict:ash_willow_wall_sign",
+    "thefict:overgrown_willow_wall_sign",
+    "thefict:meadow_blue_wall_sign"
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "thefict:block/lullaby_cliff_rock_brick_slab"
+    },
+    "type=top": {
+      "model": "thefict:block/lullaby_cliff_rock_brick_slab_top"
+    },
+    "type=double": {
+      "model": "thefict:block/lullaby_cliff_rock_bricks"
+    }
+  }
+}

@@ -3,20 +3,10 @@
   "temperature": 0.75,
   "downfall": 0.4,
   "effects": {
-    "fog_color": 4217712,
-    "sky_color": 8363452,
+    "fog_color": 9421003,
+    "sky_color": 6989748,
     "water_color": 4107179,
     "water_fog_color": 2506608,
-    "music": {
-      "sound": "thefict:music.singers_meadow",
-      "min_delay": 2600,
-      "max_delay": 8400,
-      "replace_current_music": false
-    },
-    "additions_sound": {
-      "sound": "thefict:ambient.trill",
-      "tick_chance": 0.0007
-    },
     "particle": {
       "options": {
         "type": "thefict:trill_blue"
@@ -34,14 +24,8 @@
       },
       {
         "type": "thefict:blub",
-        "weight": 5,
+        "weight": 15,
         "minCount": 1,
-        "maxCount": 3
-      },
-      {
-        "type": "thefict:blub_meadows",
-        "weight": 10,
-        "minCount": 2,
         "maxCount": 4
       },
       {
@@ -103,7 +87,12 @@
     ]
   },
   "spawn_costs": {},
-  "carvers": {},
+  "carvers": {
+    "air": [
+      "thefict:sift_cave",
+      "thefict:sift_deep_cave"
+    ]
+  },
   "features": [
     [],
     [],

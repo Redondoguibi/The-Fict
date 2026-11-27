@@ -1,8 +1,0 @@
-{
-  "type": "thefict:surface_landmark",
-  "template": "thefict:meadow_illager_cache",
-  "biomes": "thefict:singers_meadow",
-  "step": "raw_generation",
-  "spawn_overrides": {},
-  "terrain_adaptation": "none"
-}

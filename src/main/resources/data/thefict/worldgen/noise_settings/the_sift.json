@@ -12,10 +12,10 @@
   "disable_mob_generation": false,
   "legacy_random_source": false,
   "noise": {
-    "height": 384,
+    "height": 320,
     "min_y": -64,
     "size_horizontal": 1,
-    "size_vertical": 1
+    "size_vertical": 2
   },
   "noise_router": {
     "barrier": {
@@ -28,44 +28,37 @@
     "depth": 0,
     "erosion": 0,
     "final_density": {
-      "type": "minecraft:interpolated",
-      "argument": {
+      "type": "minecraft:range_choice",
+      "input": "thefict:terrain/ground",
+      "min_inclusive": -1000000.0,
+      "max_exclusive": 0.16,
+      "when_in_range": {
         "type": "minecraft:blend_density",
-        "argument": {
+        "argument": "thefict:terrain/ground"
+      },
+      "when_out_of_range": {
+        "type": "minecraft:min",
+        "argument1": {
+          "type": "minecraft:blend_density",
+          "argument": "thefict:terrain/ground"
+        },
+        "argument2": {
           "type": "minecraft:min",
-          "argument1": "thefict:terrain/ground",
-          "argument2": {
-            "type": "minecraft:range_choice",
-            "input": {
-              "type": "minecraft:y_clamped_gradient",
-              "from_y": -64,
-              "to_y": 320,
-              "from_value": -64,
-              "to_value": 320
-            },
-            "min_inclusive": -52,
-            "max_exclusive": 320,
-            "when_in_range": {
+          "argument1": {
+            "type": "minecraft:interpolated",
+            "argument": {
               "type": "minecraft:range_choice",
               "input": "thefict:terrain/ground",
-              "min_inclusive": 0.36,
-              "max_exclusive": 3.8,
-              "when_in_range": {
-                "type": "minecraft:min",
-                "argument1": {
-                  "type": "minecraft:add",
-                  "argument1": 0.59,
-                  "argument2": {
-                    "type": "minecraft:mul",
-                    "argument1": -1,
-                    "argument2": "thefict:terrain/chambers"
-                  }
-                },
-                "argument2": "minecraft:overworld/caves/noodle"
-              },
-              "when_out_of_range": 1.0
-            },
-            "when_out_of_range": 1.0
+              "min_inclusive": -1000000.0,
+              "max_exclusive": 0.16,
+              "when_in_range": "thefict:terrain/cave_protection",
+              "when_out_of_range": "thefict:terrain/caves"
+            }
+          },
+          "argument2": {
+            "type": "minecraft:max",
+            "argument1": "thefict:terrain/cave_protection",
+            "argument2": "thefict:terrain/noodle"
           }
         }
       }
@@ -123,10 +116,7 @@
       {
         "type": "minecraft:condition",
         "if_true": {
-          "type": "minecraft:biome",
-          "biome_is": [
-            "thefict:singers_meadow"
-          ]
+          "type": "minecraft:above_preliminary_surface"
         },
         "then_run": {
           "type": "minecraft:sequence",
@@ -134,7 +124,10 @@
             {
               "type": "minecraft:condition",
               "if_true": {
-                "type": "minecraft:above_preliminary_surface"
+                "type": "minecraft:biome",
+                "biome_is": [
+                  "thefict:singers_meadow"
+                ]
               },
               "then_run": {
                 "type": "minecraft:sequence",
@@ -168,30 +161,10 @@
                                   "type": "minecraft:steep"
                                 },
                                 "then_run": {
-                                  "type": "minecraft:sequence",
-                                  "sequence": [
-                                    {
-                                      "type": "minecraft:condition",
-                                      "if_true": {
-                                        "type": "minecraft:noise_threshold",
-                                        "noise": "thefict:terrain/relief",
-                                        "min_threshold": 0.47,
-                                        "max_threshold": 100
-                                      },
-                                      "then_run": {
-                                        "type": "minecraft:block",
-                                        "result_state": {
-                                          "Name": "thefict:meadow_red_sculk"
-                                        }
-                                      }
-                                    },
-                                    {
-                                      "type": "minecraft:block",
-                                      "result_state": {
-                                        "Name": "thefict:meadow_ochre_stone"
-                                      }
-                                    }
-                                  ]
+                                  "type": "minecraft:block",
+                                  "result_state": {
+                                    "Name": "thefict:meadow_ochre_stone"
+                                  }
                                 }
                               },
                               {
@@ -199,7 +172,7 @@
                                 "if_true": {
                                   "type": "minecraft:noise_threshold",
                                   "noise": "minecraft:surface",
-                                  "min_threshold": 0.23,
+                                  "min_threshold": 0.42,
                                   "max_threshold": 100
                                 },
                                 "then_run": {
@@ -214,7 +187,7 @@
                                 "if_true": {
                                   "type": "minecraft:noise_threshold",
                                   "noise": "minecraft:surface_secondary",
-                                  "min_threshold": 0.42,
+                                  "min_threshold": 0.45,
                                   "max_threshold": 100
                                 },
                                 "then_run": {
@@ -257,6 +230,12 @@
                         "Name": "thefict:meadow_pink_soil"
                       }
                     }
+                  },
+                  {
+                    "type": "minecraft:block",
+                    "result_state": {
+                      "Name": "thefict:meadow_ochre_stone"
+                    }
                   }
                 ]
               }
@@ -264,64 +243,10 @@
             {
               "type": "minecraft:condition",
               "if_true": {
-                "type": "minecraft:y_above",
-                "anchor": {
-                  "absolute": 85
-                },
-                "surface_depth_multiplier": 0,
-                "add_stone_depth": false
-              },
-              "then_run": {
-                "type": "minecraft:condition",
-                "if_true": {
-                  "type": "minecraft:noise_threshold",
-                  "noise": "thefict:terrain/relief",
-                  "min_threshold": 0.53,
-                  "max_threshold": 100
-                },
-                "then_run": {
-                  "type": "minecraft:block",
-                  "result_state": {
-                    "Name": "thefict:meadow_red_sculk"
-                  }
-                }
-              }
-            },
-            {
-              "type": "minecraft:condition",
-              "if_true": {
-                "type": "minecraft:y_above",
-                "anchor": {
-                  "absolute": 15
-                },
-                "surface_depth_multiplier": 0,
-                "add_stone_depth": false
-              },
-              "then_run": {
-                "type": "minecraft:block",
-                "result_state": {
-                  "Name": "thefict:meadow_ochre_stone"
-                }
-              }
-            }
-          ]
-        }
-      },
-      {
-        "type": "minecraft:condition",
-        "if_true": {
-          "type": "minecraft:biome",
-          "biome_is": [
-            "thefict:humbler_huskland"
-          ]
-        },
-        "then_run": {
-          "type": "minecraft:sequence",
-          "sequence": [
-            {
-              "type": "minecraft:condition",
-              "if_true": {
-                "type": "minecraft:above_preliminary_surface"
+                "type": "minecraft:biome",
+                "biome_is": [
+                  "thefict:humbler_huskland"
+                ]
               },
               "then_run": {
                 "type": "minecraft:sequence",
@@ -346,7 +271,7 @@
                           "then_run": {
                             "type": "minecraft:block",
                             "result_state": {
-                              "Name": "thefict:huskland_blue_stone"
+                              "Name": "thefict:huskland_sandstone"
                             }
                           }
                         },
@@ -355,28 +280,13 @@
                           "if_true": {
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
-                            "min_threshold": 0.42,
+                            "min_threshold": 0.5,
                             "max_threshold": 100
                           },
                           "then_run": {
                             "type": "minecraft:block",
                             "result_state": {
-                              "Name": "thefict:huskland_orange_stone"
-                            }
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface_secondary",
-                            "min_threshold": 0.29,
-                            "max_threshold": 100
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": {
-                              "Name": "thefict:huskland_sediment"
+                              "Name": "thefict:huskland_blue_stone"
                             }
                           }
                         },
@@ -401,32 +311,32 @@
                     "then_run": {
                       "type": "minecraft:block",
                       "result_state": {
-                        "Name": "thefict:huskland_sediment"
+                        "Name": "thefict:huskland_sand"
                       }
                     }
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:condition",
-              "if_true": {
-                "type": "minecraft:y_above",
-                "anchor": {
-                  "absolute": 15
-                },
-                "surface_depth_multiplier": 0,
-                "add_stone_depth": false
-              },
-              "then_run": {
-                "type": "minecraft:sequence",
-                "sequence": [
+                  },
+                  {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "surface_type": "floor",
+                      "offset": 5,
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "thefict:huskland_sandstone"
+                      }
+                    }
+                  },
                   {
                     "type": "minecraft:condition",
                     "if_true": {
                       "type": "minecraft:y_above",
                       "anchor": {
-                        "absolute": 122
+                        "absolute": 106
                       },
                       "surface_depth_multiplier": 0,
                       "add_stone_depth": false
@@ -443,24 +353,7 @@
                     "if_true": {
                       "type": "minecraft:y_above",
                       "anchor": {
-                        "absolute": 118
-                      },
-                      "surface_depth_multiplier": 0,
-                      "add_stone_depth": false
-                    },
-                    "then_run": {
-                      "type": "minecraft:block",
-                      "result_state": {
-                        "Name": "thefict:huskland_red_stone"
-                      }
-                    }
-                  },
-                  {
-                    "type": "minecraft:condition",
-                    "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 115
+                        "absolute": 104
                       },
                       "surface_depth_multiplier": 0,
                       "add_stone_depth": false
@@ -469,89 +362,6 @@
                       "type": "minecraft:block",
                       "result_state": {
                         "Name": "thefict:huskland_orange_stone"
-                      }
-                    }
-                  },
-                  {
-                    "type": "minecraft:condition",
-                    "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 97
-                      },
-                      "surface_depth_multiplier": 0,
-                      "add_stone_depth": false
-                    },
-                    "then_run": {
-                      "type": "minecraft:block",
-                      "result_state": {
-                        "Name": "thefict:huskland_blue_stone"
-                      }
-                    }
-                  },
-                  {
-                    "type": "minecraft:condition",
-                    "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 94
-                      },
-                      "surface_depth_multiplier": 0,
-                      "add_stone_depth": false
-                    },
-                    "then_run": {
-                      "type": "minecraft:block",
-                      "result_state": {
-                        "Name": "thefict:huskland_sediment"
-                      }
-                    }
-                  },
-                  {
-                    "type": "minecraft:condition",
-                    "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 91
-                      },
-                      "surface_depth_multiplier": 0,
-                      "add_stone_depth": false
-                    },
-                    "then_run": {
-                      "type": "minecraft:block",
-                      "result_state": {
-                        "Name": "thefict:huskland_red_stone"
-                      }
-                    }
-                  },
-                  {
-                    "type": "minecraft:condition",
-                    "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 88
-                      },
-                      "surface_depth_multiplier": 0,
-                      "add_stone_depth": false
-                    },
-                    "then_run": {
-                      "type": "minecraft:block",
-                      "result_state": {
-                        "Name": "thefict:huskland_orange_stone"
-                      }
-                    }
-                  },
-                  {
-                    "type": "minecraft:condition",
-                    "if_true": {
-                      "type": "minecraft:noise_threshold",
-                      "noise": "minecraft:surface_secondary",
-                      "min_threshold": 0.37,
-                      "max_threshold": 100
-                    },
-                    "then_run": {
-                      "type": "minecraft:block",
-                      "result_state": {
-                        "Name": "thefict:huskland_blue_stone_cracked"
                       }
                     }
                   },
@@ -563,25 +373,14 @@
                   }
                 ]
               }
-            }
-          ]
-        }
-      },
-      {
-        "type": "minecraft:condition",
-        "if_true": {
-          "type": "minecraft:biome",
-          "biome_is": [
-            "thefict:lullaby_hills"
-          ]
-        },
-        "then_run": {
-          "type": "minecraft:sequence",
-          "sequence": [
+            },
             {
               "type": "minecraft:condition",
               "if_true": {
-                "type": "minecraft:above_preliminary_surface"
+                "type": "minecraft:biome",
+                "biome_is": [
+                  "thefict:lullaby_hills"
+                ]
               },
               "then_run": {
                 "type": "minecraft:sequence",
@@ -615,7 +414,7 @@
                           "if_true": {
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface_secondary",
-                            "min_threshold": 0.46,
+                            "min_threshold": 0.58,
                             "max_threshold": 100
                           },
                           "then_run": {
@@ -656,6 +455,21 @@
                           }
                         },
                         {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": -0.3,
+                            "max_threshold": 0.12
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": {
+                              "Name": "thefict:lullaby_soil"
+                            }
+                          }
+                        },
+                        {
                           "type": "minecraft:block",
                           "result_state": {
                             "Name": "thefict:lullaby_green_grass"
@@ -679,29 +493,13 @@
                         "Name": "thefict:lullaby_soil"
                       }
                     }
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:condition",
-              "if_true": {
-                "type": "minecraft:y_above",
-                "anchor": {
-                  "absolute": 15
-                },
-                "surface_depth_multiplier": 0,
-                "add_stone_depth": false
-              },
-              "then_run": {
-                "type": "minecraft:sequence",
-                "sequence": [
+                  },
                   {
                     "type": "minecraft:condition",
                     "if_true": {
                       "type": "minecraft:noise_threshold",
                       "noise": "minecraft:surface",
-                      "min_threshold": 0.31,
+                      "min_threshold": 0.62,
                       "max_threshold": 100
                     },
                     "then_run": {
@@ -718,6 +516,66 @@
                     }
                   }
                 ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:stone_depth",
+          "surface_type": "floor",
+          "offset": 60,
+          "add_surface_depth": false,
+          "secondary_depth_range": 0
+        },
+        "then_run": {
+          "type": "minecraft:sequence",
+          "sequence": [
+            {
+              "type": "minecraft:condition",
+              "if_true": {
+                "type": "minecraft:biome",
+                "biome_is": [
+                  "thefict:lullaby_hills"
+                ]
+              },
+              "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                  "Name": "thefict:lullaby_hill_rock"
+                }
+              }
+            },
+            {
+              "type": "minecraft:condition",
+              "if_true": {
+                "type": "minecraft:biome",
+                "biome_is": [
+                  "thefict:humbler_huskland"
+                ]
+              },
+              "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                  "Name": "thefict:huskland_blue_stone"
+                }
+              }
+            },
+            {
+              "type": "minecraft:condition",
+              "if_true": {
+                "type": "minecraft:biome",
+                "biome_is": [
+                  "thefict:singers_meadow"
+                ]
+              },
+              "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                  "Name": "thefict:meadow_ochre_stone"
+                }
               }
             }
           ]

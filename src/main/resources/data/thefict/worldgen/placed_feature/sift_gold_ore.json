@@ -2,8 +2,8 @@
   "feature": "thefict:sift_gold_ore",
   "placement": [
     {
-      "type": "minecraft:rarity_filter",
-      "chance": 2
+      "type": "minecraft:count",
+      "count": 1
     },
     {
       "type": "minecraft:in_square"
@@ -11,12 +11,12 @@
     {
       "type": "minecraft:height_range",
       "height": {
-        "type": "minecraft:uniform",
+        "type": "minecraft:trapezoid",
         "min_inclusive": {
-          "absolute": -60
+          "above_bottom": -124
         },
         "max_inclusive": {
-          "absolute": 110
+          "absolute": 60
         }
       }
     },

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thefict:block/overgrown_willow_vines_bottom"
+    "layer0": "thefict:item/overgrown_willow_vines"
   }
 }

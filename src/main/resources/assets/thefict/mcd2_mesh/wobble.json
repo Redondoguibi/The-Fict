@@ -16,41 +16,17 @@
       "duration": 1.7,
       "bytes": 180595
     },
-    "wobble_hiding": {
-      "source": "Friendlies (texturas talvez)\\PogoFrog\\Animations\\Wobble_Hiding.glb",
-      "frames": 61,
-      "duration": 3.0,
-      "bytes": 60684
-    },
-    "wobble_idle_aggro": {
-      "source": "Friendlies (texturas talvez)\\PogoFrog\\Animations\\Wobble_Idle-Aggro.glb",
-      "frames": 81,
-      "duration": 4.0,
-      "bytes": 406290
-    },
     "wobble_idle_passive": {
       "source": "Friendlies (texturas talvez)\\PogoFrog\\Animations\\Wobble_Idle-Passive.glb",
       "frames": 81,
       "duration": 4.0,
       "bytes": 408124
     },
-    "wobble_movement_aggro": {
-      "source": "Friendlies (texturas talvez)\\PogoFrog\\Animations\\Wobble_Movement-Aggro.glb",
-      "frames": 32,
-      "duration": 1.533333,
-      "bytes": 151916
-    },
     "wobble_movement_passive": {
       "source": "Friendlies (texturas talvez)\\PogoFrog\\Animations\\Wobble_Movement-Passive.glb",
       "frames": 17,
       "duration": 0.766667,
       "bytes": 83215
-    },
-    "wobble_walk": {
-      "source": "Friendlies (texturas talvez)\\PogoFrog\\Animations\\Wobble_Walk.glb",
-      "frames": 29,
-      "duration": 1.366667,
-      "bytes": 142172
     }
   }
 }

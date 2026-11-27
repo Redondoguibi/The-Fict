@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "thefict:sift_gold_ore",
+    "thefict:sift_gold_ore_deepslate",
+    "thefict:meadow_ochre_stone_sift_gold_ore",
+    "thefict:huskland_blue_stone_sift_gold_ore",
+    "thefict:huskland_orange_stone_sift_gold_ore",
+    "thefict:huskland_red_stone_sift_gold_ore",
+    "thefict:huskland_sandstone_sift_gold_ore",
+    "thefict:lullaby_cliff_rock_sift_gold_ore",
+    "thefict:lullaby_hill_rock_sift_gold_ore",
+    "thefict:lullaby_pale_stone_sift_gold_ore"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "thefict:smooth_huskland_sandstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "thefict:smooth_huskland_sandstone_stairs"
+  }
+}

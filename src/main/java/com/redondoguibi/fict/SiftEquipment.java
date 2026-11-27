@@ -1,8 +1,12 @@
 package com.redondoguibi.fict;
 
 import java.util.List;
+import java.util.stream.Stream;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -14,6 +18,7 @@ import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.SmithingTemplateItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.Tiers;
@@ -52,7 +57,9 @@ final class SiftEquipment {
     static void register(IEventBus bus) {
         ARMOR_MATERIALS.register(bus);
         SiftSickleItem.registerCombat();
+        SiftBlocks.ITEMS.registerSimpleItem("sift_gold_scrap", new Item.Properties().fireResistant());
         SiftBlocks.ITEMS.registerSimpleItem("sift_gold_raw_nugget");
+        SiftBlocks.ITEMS.register("sift_gold_upgrade_smithing_template", SiftEquipment::upgradeTemplate);
         SiftBlocks.ITEMS.register("sift_gold_sword", () -> new SwordItem(TOOL_MATERIAL,
                 tool(SwordItem.createAttributes(TOOL_MATERIAL, 3.0F, -2.4F))));
         SiftBlocks.ITEMS.register("sift_gold_pickaxe", () -> new PickaxeItem(TOOL_MATERIAL,
@@ -67,6 +74,25 @@ final class SiftEquipment {
         armor(ArmorItem.Type.CHESTPLATE);
         armor(ArmorItem.Type.LEGGINGS);
         armor(ArmorItem.Type.BOOTS);
+    }
+
+    /** Dropped by the Monarch; works in the smithing table like the Netherite Upgrade template. */
+    private static SmithingTemplateItem upgradeTemplate() {
+        String key = "item." + TheFict.MODID + ".smithing_template.sift_gold_upgrade.";
+        return new SmithingTemplateItem(
+                Component.translatable(key + "applies_to").withStyle(ChatFormatting.BLUE),
+                Component.translatable(key + "ingredients").withStyle(ChatFormatting.BLUE),
+                Component.translatable("upgrade." + TheFict.MODID + ".sift_gold_upgrade").withStyle(ChatFormatting.GRAY),
+                Component.translatable(key + "base_slot_description"),
+                Component.translatable(key + "additions_slot_description"),
+                // The vanilla ghost icons of the empty slots: armour and tools, then an ingot.
+                emptySlots("armor_slot_helmet", "slot_sword", "armor_slot_chestplate", "slot_pickaxe",
+                        "armor_slot_leggings", "slot_axe", "armor_slot_boots", "slot_hoe", "slot_shovel"),
+                emptySlots("slot_ingot"));
+    }
+
+    private static List<ResourceLocation> emptySlots(String... names) {
+        return Stream.of(names).map(name -> ResourceLocation.withDefaultNamespace("item/empty_" + name)).toList();
     }
 
     private static Item.Properties tool(net.minecraft.world.item.component.ItemAttributeModifiers attributes) {

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "thefict:block/lullaby_pale_stone_bricks",
+    "top": "thefict:block/lullaby_pale_stone_bricks",
+    "side": "thefict:block/lullaby_pale_stone_bricks"
+  }
+}

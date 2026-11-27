@@ -24,6 +24,30 @@ sourceSets.main.resources {
     // Exclude common development only resources from finalized outputs
     exclude("**/*.bbmodel") // BlockBench project files
     exclude("src/generated/**/.cache") // datagen cache files
+    // Sync/OS leftovers (the project lives in a Google Drive folder, which creates "name (1).ext" copies)
+    exclude("**/* (*)*", "**/desktop.ini", "**/Thumbs.db", "**/.DS_Store", "**/*.tmp", "**/*.bak")
+}
+
+// Release jar: GameTests only run in dev (runGameTestServer / enabled namespaces), so they are not shipped.
+// After packing, scripts/optimize_release_jar.py quantizes MCD2 animations (FAN2) and re-encodes audio
+// (Vorbis q5) inside the jar only; src/ keeps the originals. Skip with -PskipReleaseOptimize.
+interface ReleaseExec { @javax.inject.Inject ExecOperations getExec() }
+def releaseExec = objects.newInstance(ReleaseExec)
+def skipReleaseOptimize = providers.gradleProperty('skipReleaseOptimize').isPresent()
+def releaseScript = file('scripts/optimize_release_jar.py')
+def releaseCache = layout.buildDirectory.dir('release-cache').get().asFile
+tasks.named('jar', Jar).configure {
+    exclude('com/redondoguibi/fict/SiftGameTests*.class', 'com/redondoguibi/fict/SiftContentTests*.class')
+    inputs.file(releaseScript)
+    doLast {
+        if (!skipReleaseOptimize) {
+            releaseExec.exec.exec {
+                def python = System.getProperty('os.name').toLowerCase().contains('windows') ? 'python' : 'python3'
+                commandLine python, releaseScript.absolutePath, archiveFile.get().asFile.absolutePath,
+                        releaseCache.absolutePath, '--ogg-quality', '5'
+            }
+        }
+    }
 }
 
 repositories {

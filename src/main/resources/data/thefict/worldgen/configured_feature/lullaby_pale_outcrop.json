@@ -2,7 +2,7 @@
   "type": "thefict:outcrop",
   "config": {
     "state": {
-      "Name": "thefict:lullaby_pale_stone"
+      "Name": "thefict:lullaby_cliff_rock"
     },
     "radius": 4,
     "height": 2

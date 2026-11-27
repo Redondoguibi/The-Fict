@@ -10,7 +10,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
@@ -99,7 +98,8 @@ final class SiftFluids {
             for (Direction direction : Direction.values()) {
                 var fluid = level.getFluidState(pos.relative(direction));
                 if (fluid.is(FluidTags.WATER) || fluid.is(FluidTags.LAVA)) {
-                    level.setBlockAndUpdate(pos, SiftBlocks.REACTION_STONE.get().defaultBlockState());
+                    // Ichor meeting water or lava hardens into Siftslate, the Sift's bedrock-like stone.
+                    level.setBlockAndUpdate(pos, SiftBlocks.SIFTSLATE.get().defaultBlockState());
                     level.levelEvent(1501, pos, 0);
                     return true;
                 }
@@ -116,11 +116,12 @@ final class SiftFluids {
             if (entity instanceof Boat boat) {
                 server.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, boat.getX(), boat.getY() + 0.4, boat.getZ(),
                         20, 0.45, 0.25, 0.45, 0.025);
-                server.playSound(null, pos, SiftSounds.get("ambient.ichor_burn"), SoundSource.BLOCKS, 1, 1);
+                // No matching original Ichor burn audio in the authorized archive.
                 boat.ejectPassengers();
                 boat.discard();
             } else if (entity instanceof LivingEntity living && !living.isSpectator()
-                    && !living.getType().is(ICHOR_IMMUNE) && living.tickCount % 20 == 0) {
+                    && !living.getType().is(ICHOR_IMMUNE) && living.tickCount % 20 == 0
+                    && SiftConfig.get(SiftConfig.ICHOR_DAMAGES)) {
                 if (living.hurt(server.damageSources().source(ICHOR_DAMAGE), 2)) {
                     server.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, living.getX(), living.getY() + 0.5, living.getZ(),
                             6, 0.25, 0.35, 0.25, 0.01);
@@ -135,12 +136,20 @@ final class SiftFluids {
 
         @Override
         public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-            if (random.nextInt(30) == 0 && level.isEmptyBlock(pos.above())) {
+            if (!level.isEmptyBlock(pos.above())) {
+                return;
+            }
+            // Magenta glow rising off the surface, in the fluid's own colour.
+            if (random.nextInt(14) == 0) {
+                level.addParticle(SiftParticles.ICHOR_GLOW.get(), pos.getX() + random.nextDouble(),
+                        pos.getY() + 0.9, pos.getZ() + random.nextDouble(), 0, 0, 0);
+            }
+            if (random.nextInt(60) == 0) {
                 level.addParticle(SiftParticles.ICHOR.get(), pos.getX() + random.nextDouble(),
                         pos.getY() + 0.95, pos.getZ() + random.nextDouble(), 0, 0.01, 0);
             }
             if (random.nextInt(900) == 0 && level.isEmptyBlock(pos.above())) {
-                level.playLocalSound(pos, SiftSounds.get("ambient.ichor_bubble"), SoundSource.BLOCKS, 0.25F, 1, false);
+                // No matching original Ichor bubbling audio in the authorized archive.
             }
         }
     }

@@ -1,0 +1,11 @@
+{
+  "name": "ichor_pod",
+  "original_model": "Enemies (texturas talvez)\\Sentinels\\GrooblerSentinel\\VFX\\SM_GrooblerSeed.glb",
+  "original_texture": "Enemies (texturas talvez)\\Sentinels\\GrooblerSentinel\\VFX\\T_GrooblerSeed.png",
+  "roles": {
+    "idle": "idle"
+  },
+  "triangles": 12,
+  "vertices": 24,
+  "static_pose": null
+}

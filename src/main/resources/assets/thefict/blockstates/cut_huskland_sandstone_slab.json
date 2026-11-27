@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "thefict:block/cut_huskland_sandstone_slab"
+    },
+    "type=top": {
+      "model": "thefict:block/cut_huskland_sandstone_slab_top"
+    },
+    "type=double": {
+      "model": "thefict:block/cut_huskland_sandstone"
+    }
+  }
+}

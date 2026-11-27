@@ -4,7 +4,7 @@
     "item": "thefict:cobbled_siftslate"
   },
   "result": {
-    "id": "thefict:cobbled_siftslate_stairs",
-    "count": 1
+    "count": 1,
+    "id": "thefict:cobbled_siftslate_stairs"
   }
 }

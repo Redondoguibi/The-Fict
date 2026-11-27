@@ -1,0 +1,48 @@
+{
+  "name": "blub",
+  "original_model": "Friendlies (texturas talvez)\\JellyBunny\\SK_JellyBunny.glb",
+  "original_texture": "Friendlies (texturas talvez)\\JellyBunny\\T_jellyBunny.png",
+  "source_texture_sha256": "61e4691cfaf4fcb2edcce327738f1a382864a5ec1710f6cd6d427a5e9aeae599",
+  "vertices": 960,
+  "triangles": 886,
+  "roles": {
+    "idle": "jellybunny_idle",
+    "walk": "jellybunny_walk"
+  },
+  "clips": {
+    "jellybunny_idle": {
+      "source": "Friendlies (texturas talvez)\\JellyBunny\\Animations\\JellyBunny_Idle.glb",
+      "frames": 24,
+      "duration": 1.1,
+      "bytes": 140413
+    },
+    "jellybunny_walk": {
+      "source": "Friendlies (texturas talvez)\\JellyBunny\\Animations\\JellyBunny_Walk.glb",
+      "frames": 25,
+      "duration": 1.166667,
+      "bytes": 175490
+    }
+  },
+  "native_materials": [
+    "MI_JellyBunny"
+  ],
+  "idle_walk_bounds": {
+    "min": [
+      -1.1648727655410767,
+      -0.1392572820186615,
+      -1.0367242097854614
+    ],
+    "max": [
+      1.2286813259124756,
+      1.8408044576644897,
+      0.6574064493179321
+    ],
+    "width": 2.457362651824951,
+    "height": 1.8408044576644897
+  },
+  "durations": {
+    "idle": 1.1,
+    "walk": 1.167
+  },
+  "classification": "original_GLB_geometry_UVs_and_animation_tracks_resampled_20fps;original_PNG_byte_exact"
+}

@@ -75,10 +75,15 @@ final class SiftSpit extends ThrowableProjectile implements GeoEntity {
                 || target.species().isSifter() && shooter.species().isSifter()));
     }
 
+    /** Base damage scaled by the shooter's config damage multiplier. */
+    private float damage(float base) {
+        return getOwner() instanceof SiftMob shooter ? shooter.scaledDamage(base) : base;
+    }
+
     @Override
     protected void onHitEntity(EntityHitResult hit) {
         if (!level().isClientSide() && shot() != SiftShot.ICHOR_POD) {
-            hit.getEntity().hurt(damageSources().thrown(this, getOwner()), 3);
+            hit.getEntity().hurt(damageSources().thrown(this, getOwner()), damage(3));
         }
     }
 
@@ -130,7 +135,7 @@ final class SiftSpit extends ThrowableProjectile implements GeoEntity {
                 entity -> entity.isAlive() && !friendly(entity) && distanceToSqr(entity) <= BLAST_RADIUS * BLAST_RADIUS)) {
             var contact = level.clip(new ClipContext(position(), victim.getEyePosition(),
                     ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
-            if (contact.getType() == HitResult.Type.MISS && victim.hurt(damageSources().thrown(this, getOwner()), 4)) {
+            if (contact.getType() == HitResult.Type.MISS && victim.hurt(damageSources().thrown(this, getOwner()), damage(4))) {
                 victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 45));
             }
         }

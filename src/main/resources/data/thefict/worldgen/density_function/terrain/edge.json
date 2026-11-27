@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:noise",
+  "noise": "thefict:terrain/edge",
+  "xz_scale": 1.0,
+  "y_scale": 0
+}

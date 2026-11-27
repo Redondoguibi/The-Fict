@@ -1,7 +1,0 @@
-{
-  "parent": "thefict:block/template_wall_hanging_sign",
-  "textures": {
-    "all": "thefict:block/ash_willow_hanging_sign",
-    "particle": "thefict:block/stripped_ash_willow_log"
-  }
-}

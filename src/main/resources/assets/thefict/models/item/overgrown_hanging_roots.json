@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thefict:block/overgrown_hanging_roots"
+    "layer0": "thefict:item/overgrown_hanging_roots"
   }
 }

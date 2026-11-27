@@ -23,30 +23,6 @@
       "duration": 2.0,
       "bytes": 168692
     },
-    "crestedsentinel_idle_aggressive": {
-      "source": "Enemies (texturas talvez)\\Sentinels\\CrestedSentinel\\Animations\\CrestedSentinel_Idle_Aggressive.glb",
-      "frames": 81,
-      "duration": 4.0,
-      "bytes": 486554
-    },
-    "crestedsentinel_novelty": {
-      "source": "Enemies (texturas talvez)\\Sentinels\\CrestedSentinel\\Animations\\CrestedSentinel_Novelty.glb",
-      "frames": 161,
-      "duration": 8.0,
-      "bytes": 781620
-    },
-    "crestedsentinel_run": {
-      "source": "Enemies (texturas talvez)\\Sentinels\\CrestedSentinel\\Animations\\CrestedSentinel_Run.glb",
-      "frames": 11,
-      "duration": 0.466667,
-      "bytes": 57688
-    },
-    "crestedsentinel_spawn": {
-      "source": "Enemies (texturas talvez)\\Sentinels\\CrestedSentinel\\Animations\\CrestedSentinel_Spawn.glb",
-      "frames": 4,
-      "duration": 0.133333,
-      "bytes": 10574
-    },
     "crestedsentinel_staggered": {
       "source": "Enemies (texturas talvez)\\Sentinels\\CrestedSentinel\\Animations\\CrestedSentinel_Staggered.glb",
       "frames": 35,

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:min",
+  "argument1": {
+    "type": "minecraft:add",
+    "argument1": 0.48,
+    "argument2": {
+      "type": "minecraft:mul",
+      "argument1": -1,
+      "argument2": "thefict:terrain/chambers"
+    }
+  },
+  "argument2": {
+    "type": "minecraft:min",
+    "argument1": "minecraft:overworld/caves/entrances",
+    "argument2": {
+      "type": "minecraft:add",
+      "argument1": "minecraft:overworld/caves/spaghetti_2d",
+      "argument2": "minecraft:overworld/caves/spaghetti_roughness_function"
+    }
+  }
+}

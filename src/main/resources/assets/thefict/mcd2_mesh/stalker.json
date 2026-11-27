@@ -1,0 +1,64 @@
+{
+  "name": "stalker",
+  "original_model": "Enemies (texturas talvez)\\Scavengers\\Melee\\SK_Scavenger_Melee.glb",
+  "original_texture": "Enemies (texturas talvez)\\Scavengers\\T_Scavengers.png",
+  "source_texture_sha256": "a32146e340dcd507f6dc934637f8c87d519f9f18389c5d72c1dea78e5c124b8a",
+  "vertices": 1048,
+  "triangles": 1164,
+  "roles": {
+    "idle": "meleescavenger_idle",
+    "walk": "meleescavenger_aggressive_run",
+    "action": "meleescavenger_dash",
+    "hurt": "meleescavenger_staggered"
+  },
+  "clips": {
+    "meleescavenger_idle": {
+      "source": "Enemies (texturas talvez)\\Scavengers\\Melee\\Animations\\MeleeScavenger_Idle.glb",
+      "frames": 215,
+      "duration": 10.666667,
+      "bytes": 1268429
+    },
+    "meleescavenger_aggressive_run": {
+      "source": "Enemies (texturas talvez)\\Scavengers\\Melee\\Animations\\MeleeScavenger_Aggressive_Run.glb",
+      "frames": 138,
+      "duration": 6.8,
+      "bytes": 1030487
+    },
+    "meleescavenger_dash": {
+      "source": "Enemies (texturas talvez)\\Scavengers\\Melee\\Animations\\MeleeScavenger_Dash.glb",
+      "frames": 58,
+      "duration": 2.833333,
+      "bytes": 444944
+    },
+    "meleescavenger_staggered": {
+      "source": "Enemies (texturas talvez)\\Scavengers\\Melee\\Animations\\MeleeScavenger_Staggered.glb",
+      "frames": 35,
+      "duration": 1.666667,
+      "bytes": 269342
+    }
+  },
+  "native_materials": [
+    "MI_Scavenger_Melee"
+  ],
+  "idle_walk_bounds": {
+    "min": [
+      -0.7707076072692871,
+      -0.02357671968638897,
+      -0.7533916234970093
+    ],
+    "max": [
+      0.7554240226745605,
+      2.4138944149017334,
+      1.4529601335525513
+    ],
+    "width": 2.9059202671051025,
+    "height": 2.4138944149017334
+  },
+  "durations": {
+    "idle": 10.667,
+    "walk": 6.8,
+    "action": 2.833,
+    "hurt": 1.667
+  },
+  "classification": "original_GLB_geometry_UVs_and_animation_tracks_resampled_20fps;original_PNG_byte_exact"
+}

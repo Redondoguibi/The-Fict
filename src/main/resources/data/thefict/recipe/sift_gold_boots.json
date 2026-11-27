@@ -1,16 +1,21 @@
 {
   "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "thefict:sift_gold_upgrade_smithing_template"
+  },
+  "base": [
+    {
+      "item": "minecraft:diamond_boots"
+    },
+    {
+      "item": "minecraft:netherite_boots"
+    }
+  ],
   "addition": {
     "item": "thefict:sift_gold_ingot"
   },
-  "base": {
-    "item": "minecraft:diamond_boots"
-  },
   "result": {
-    "count": 1,
-    "id": "thefict:sift_gold_boots"
-  },
-  "template": {
-    "item": "minecraft:netherite_upgrade_smithing_template"
+    "id": "thefict:sift_gold_boots",
+    "count": 1
   }
 }

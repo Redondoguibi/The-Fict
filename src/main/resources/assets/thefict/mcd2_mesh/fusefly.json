@@ -18,65 +18,17 @@
       "duration": 1.6,
       "bytes": 774811
     },
-    "pufflet_bump_stage3": {
-      "source": "Enemies (texturas talvez)\\Pufflet\\Animations\\Pufflet_Bump_Stage3.glb",
-      "frames": 55,
-      "duration": 2.666667,
-      "bytes": 1286734
-    },
     "pufflet_death": {
       "source": "Enemies (texturas talvez)\\Pufflet\\Animations\\Pufflet_Death.glb",
       "frames": 22,
       "duration": 1.033333,
       "bytes": 514504
     },
-    "pufflet_grow_stage1death": {
-      "source": "Enemies (texturas talvez)\\Pufflet\\Animations\\Pufflet_Grow_Stage1Death.glb",
-      "frames": 21,
-      "duration": 0.966667,
-      "bytes": 486301
-    },
-    "pufflet_grow_stage2": {
-      "source": "Enemies (texturas talvez)\\Pufflet\\Animations\\Pufflet_Grow_Stage2.glb",
-      "frames": 15,
-      "duration": 0.666667,
-      "bytes": 325724
-    },
-    "pufflet_grow_stage2death": {
-      "source": "Enemies (texturas talvez)\\Pufflet\\Animations\\Pufflet_Grow_Stage2Death.glb",
-      "frames": 24,
-      "duration": 1.133333,
-      "bytes": 559277
-    },
-    "pufflet_grow_stage3": {
-      "source": "Enemies (texturas talvez)\\Pufflet\\Animations\\Pufflet_Grow_Stage3.glb",
-      "frames": 26,
-      "duration": 1.2,
-      "bytes": 608780
-    },
     "pufflet_idle_stage1": {
       "source": "Enemies (texturas talvez)\\Pufflet\\Animations\\Pufflet_Idle_Stage1.glb",
       "frames": 48,
       "duration": 2.333333,
       "bytes": 1076754
-    },
-    "pufflet_idle_stage2": {
-      "source": "Enemies (texturas talvez)\\Pufflet\\Animations\\Pufflet_Idle_Stage2.glb",
-      "frames": 60,
-      "duration": 2.9,
-      "bytes": 1352168
-    },
-    "pufflet_idle_stage3": {
-      "source": "Enemies (texturas talvez)\\Pufflet\\Animations\\Pufflet_Idle_Stage3.glb",
-      "frames": 48,
-      "duration": 2.333333,
-      "bytes": 1123415
-    },
-    "pufflet_spawn": {
-      "source": "Enemies (texturas talvez)\\Pufflet\\Animations\\Pufflet_Spawn.glb",
-      "frames": 5,
-      "duration": 0.166667,
-      "bytes": 107496
     },
     "pufflet_staggered_stage3": {
       "source": "Enemies (texturas talvez)\\Pufflet\\Animations\\Pufflet_Staggered_Stage3.glb",
@@ -89,18 +41,6 @@
       "frames": 12,
       "duration": 0.533333,
       "bytes": 268550
-    },
-    "pufflet_walk_stage2": {
-      "source": "Enemies (texturas talvez)\\Pufflet\\Animations\\Pufflet_Walk_Stage2.glb",
-      "frames": 17,
-      "duration": 0.766667,
-      "bytes": 389705
-    },
-    "pufflet_walk_stage3": {
-      "source": "Enemies (texturas talvez)\\Pufflet\\Animations\\Pufflet_Walk_Stage3.glb",
-      "frames": 47,
-      "duration": 2.3,
-      "bytes": 1103321
     }
   }
 }

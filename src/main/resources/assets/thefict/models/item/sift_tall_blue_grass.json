@@ -1,3 +1,6 @@
 {
-  "parent": "thefict:block/sift_tall_blue_grass"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "thefict:item/sift_tall_blue_grass"
+  }
 }

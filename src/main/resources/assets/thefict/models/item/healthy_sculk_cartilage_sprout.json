@@ -1,15 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thefict:block/healthy_sculk_cartilage_sprout"
-  },
-  "display": {
-    "gui": {
-      "translation": [
-        0,
-        6,
-        0
-      ]
-    }
+    "layer0": "thefict:item/healthy_sculk_cartilage_sprout"
   }
 }

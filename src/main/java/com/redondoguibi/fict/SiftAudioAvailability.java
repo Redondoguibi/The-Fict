@@ -13,8 +13,6 @@ final class SiftAudioAvailability {
             case "entity.singer.hurt" -> true;
             case "entity.singer.step" -> true;
             case "entity.slabber.death" -> true;
-            case "entity.tuner.death" -> true;
-            case "entity.tuner.hurt" -> true;
             default -> false;
         };
     }

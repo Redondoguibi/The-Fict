@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "thefict:block/polished_siftslate_slab"
+    },
+    "type=top": {
+      "model": "thefict:block/polished_siftslate_slab_top"
+    },
+    "type=double": {
+      "model": "thefict:block/polished_siftslate"
+    }
+  }
+}

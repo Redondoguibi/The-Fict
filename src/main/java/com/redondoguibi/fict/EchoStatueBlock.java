@@ -14,6 +14,7 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -27,13 +28,15 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.BooleanOp;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import java.util.EnumMap;
+import java.util.Map;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import software.bernie.geckolib.animatable.GeoBlockEntity;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimatableManager;
-import software.bernie.geckolib.util.GeckoLibUtil;
 
 final class EchoStatueBlock extends BaseEntityBlock {
     private static final MapCodec<EchoStatueBlock> CODEC = simpleCodec(EchoStatueBlock::new);
@@ -44,7 +47,59 @@ final class EchoStatueBlock extends BaseEntityBlock {
                     () -> BlockEntityType.Builder.of(StatueData::new, SiftBlocks.STATUE.get()).build(null));
 
     EchoStatueBlock() {
-        this(Properties.ofFullCopy(Blocks.STONE).pushReaction(PushReaction.BLOCK));
+        // noOcclusion: the shape is not a full cube, so neighbours must not cull their faces.
+        this(Properties.ofFullCopy(Blocks.STONE).pushReaction(PushReaction.BLOCK).noOcclusion());
+    }
+
+    // ---------------------------------------------------------------- shape
+    // Boxes in pixels around the deactivated Caretaker Golem mesh (echo_golem_statue__idle at the
+    // species render scale), for a statue facing SOUTH: the model's front (+z) points the way
+    // the block faces. Feet plate, legs, torso, the snout and the wide head, which overhangs
+    // the block by 2 px on each side and reaches 26.5 px up.
+    private static final double[][] BOXES = {
+            {2, 0, 2, 14, 2, 15},
+            {2, 2, 5.5, 14, 8, 11},
+            {2, 8, 2, 14, 18, 15},
+            {6, 10, 15, 10, 14, 17.5},
+            {-2, 18, 1, 18, 26.5, 16},
+    };
+    private static final Map<Direction, VoxelShape> OUTLINES = new EnumMap<>(Direction.class);
+    private static final Map<Direction, VoxelShape> COLLISIONS = new EnumMap<>(Direction.class);
+
+    static {
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            VoxelShape outline = Shapes.empty();
+            VoxelShape collision = Shapes.empty();
+            for (double[] b : BOXES) {
+                double[] r = rotate(b, facing);
+                outline = Shapes.joinUnoptimized(outline, box(r[0], r[1], r[2], r[3], r[4], r[5]), BooleanOp.OR);
+                // Collision stays inside the block column and at fence height (1.5 blocks).
+                collision = Shapes.joinUnoptimized(collision, box(Math.max(0, r[0]), r[1], Math.max(0, r[2]),
+                        Math.min(16, r[3]), Math.min(24, r[4]), Math.min(16, r[5])), BooleanOp.OR);
+            }
+            OUTLINES.put(facing, outline.optimize());
+            COLLISIONS.put(facing, collision.optimize());
+        }
+    }
+
+    /** Turns a SOUTH-facing box (x1 y1 z1 x2 y2 z2, pixels) to face the given way, as the renderer turns the mesh. */
+    private static double[] rotate(double[] b, Direction facing) {
+        return switch (facing) {
+            case NORTH -> new double[]{16 - b[3], b[1], 16 - b[5], 16 - b[0], b[4], 16 - b[2]};
+            case EAST -> new double[]{b[2], b[1], 16 - b[3], b[5], b[4], 16 - b[0]};
+            case WEST -> new double[]{16 - b[5], b[1], b[0], 16 - b[2], b[4], b[3]};
+            default -> b.clone();
+        };
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return OUTLINES.get(state.getValue(BlockStateProperties.HORIZONTAL_FACING));
+    }
+
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return COLLISIONS.get(state.getValue(BlockStateProperties.HORIZONTAL_FACING));
     }
 
     private EchoStatueBlock(Properties properties) {
@@ -149,20 +204,11 @@ final class EchoStatueBlock extends BaseEntityBlock {
         return ItemInteractionResult.sidedSuccess(level.isClientSide());
     }
 
-    static final class StatueData extends BlockEntity implements GeoBlockEntity {
-        private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
+    static final class StatueData extends BlockEntity {
         private CompoundTag golem;
 
         StatueData(BlockPos pos, BlockState state) {
             super(TYPE.get(), pos, state);
-        }
-
-        @Override
-        public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {}
-
-        @Override
-        public AnimatableInstanceCache getAnimatableInstanceCache() {
-            return animationCache;
         }
 
         @Override

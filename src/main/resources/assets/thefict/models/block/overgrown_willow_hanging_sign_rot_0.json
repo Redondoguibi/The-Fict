@@ -1,7 +1,0 @@
-{
-  "parent": "thefict:block/template_hanging_sign_rot_0",
-  "textures": {
-    "all": "thefict:block/overgrown_willow_hanging_sign",
-    "particle": "thefict:block/stripped_overgrown_willow_log"
-  }
-}

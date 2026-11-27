@@ -9,6 +9,7 @@
           "children": [
             {
               "type": "minecraft:item",
+              "name": "thefict:siftslate_growth",
               "conditions": [
                 {
                   "condition": "minecraft:match_tool",
@@ -25,20 +26,18 @@
                     }
                   }
                 }
-              ],
-              "name": "minecraft:stone"
+              ]
             },
             {
               "type": "minecraft:item",
+              "name": "thefict:cobbled_siftslate",
               "conditions": [
                 {
                   "condition": "minecraft:survives_explosion"
                 }
-              ],
-              "name": "minecraft:cobblestone"
+              ]
             }
-          ],
-          "name": "thefict:siftslate_growth"
+          ]
         }
       ],
       "rolls": 1.0

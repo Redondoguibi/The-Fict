@@ -3,20 +3,10 @@
   "temperature": 0.75,
   "downfall": 0.4,
   "effects": {
-    "fog_color": 5982574,
-    "sky_color": 10256821,
+    "fog_color": 7176593,
+    "sky_color": 6186632,
     "water_color": 4107179,
     "water_fog_color": 4994666,
-    "music": {
-      "sound": "thefict:music.lullaby_hills",
-      "min_delay": 2600,
-      "max_delay": 8400,
-      "replace_current_music": false
-    },
-    "additions_sound": {
-      "sound": "thefict:ambient.trill",
-      "tick_chance": 0.0007
-    },
     "particle": {
       "options": {
         "type": "thefict:trill_purple"
@@ -28,21 +18,9 @@
     "creature": [
       {
         "type": "thefict:blub",
-        "weight": 5,
+        "weight": 13,
         "minCount": 1,
-        "maxCount": 3
-      },
-      {
-        "type": "thefict:blub_meadows",
-        "weight": 8,
-        "minCount": 2,
         "maxCount": 4
-      },
-      {
-        "type": "thefict:tuner",
-        "weight": 5,
-        "minCount": 1,
-        "maxCount": 2
       },
       {
         "type": "thefict:wobble",
@@ -73,7 +51,12 @@
     ]
   },
   "spawn_costs": {},
-  "carvers": {},
+  "carvers": {
+    "air": [
+      "thefict:sift_cave",
+      "thefict:sift_deep_cave"
+    ]
+  },
   "features": [
     [],
     [
@@ -98,6 +81,8 @@
       "thefict:sift_hills_fungus",
       "thefict:sift_hills_sculk_sprouts",
       "thefict:sift_pale_blue_flower",
+      "thefict:lullaby_white_grass",
+      "thefict:lullaby_purple_grass",
       "thefict:lullaby_hills_trees"
     ]
   ],

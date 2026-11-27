@@ -30,6 +30,21 @@ final class SiftProjectileRenderer extends GeoEntityRenderer<SiftSpit> {
     }
 
     @Override
+    public void render(SiftSpit spit, float yaw, float partial, PoseStack pose,
+                       MultiBufferSource buffers, int light) {
+        if (spit.shot() != SiftShot.ICHOR_POD) {
+            super.render(spit, yaw, partial, pose, buffers, light);
+            return;
+        }
+        pose.pushPose();
+        pose.translate(0, -0.1, 0);
+        pose.scale(0.65F, 0.65F, 0.65F);
+        Mcd2ExactMeshRenderer.renderStatic("ichor_pod",
+                TheFict.id("textures/entity/projectile/ichor_pod_native.png"), pose, buffers, light);
+        pose.popPose();
+    }
+
+    @Override
     protected void applyRotations(SiftSpit spit, PoseStack pose, float age, float yaw, float partial, float scale) {
         switch (spit.shot()) {
             case SCULK_DART, SENTINEL_ROTOR, BLUE_GLOB -> {

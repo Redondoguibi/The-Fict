@@ -1,49 +1,101 @@
 {
-  "type": "minecraft:cache_2d",
+  "type": "thefict:column_cache",
   "argument": {
     "type": "minecraft:add",
     "argument1": {
-      "type": "minecraft:mul",
-      "argument1": "thefict:terrain/meadow_weight",
-      "argument2": {
-        "type": "minecraft:add",
-        "argument1": 76,
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "minecraft:mul",
+        "argument1": "thefict:terrain/meadow_weight",
         "argument2": {
           "type": "minecraft:add",
-          "argument1": "thefict:terrain/meadow_relief",
+          "argument1": 76,
           "argument2": {
             "type": "minecraft:add",
-            "argument1": {
-              "type": "minecraft:mul",
-              "argument1": 3,
-              "argument2": "thefict:terrain/detail"
-            },
+            "argument1": "thefict:terrain/meadow_relief",
             "argument2": {
-              "type": "minecraft:spline",
-              "spline": {
-                "coordinate": "thefict:terrain/meadow_basins",
-                "points": [
-                  {
-                    "location": 0.04,
-                    "value": 0,
-                    "derivative": 0
-                  },
-                  {
-                    "location": 0.22,
-                    "value": -4,
-                    "derivative": 0
-                  },
-                  {
-                    "location": 0.41,
-                    "value": -25,
-                    "derivative": 0
-                  },
-                  {
-                    "location": 0.63,
-                    "value": -32,
-                    "derivative": 0
-                  }
-                ]
+              "type": "minecraft:add",
+              "argument1": {
+                "type": "minecraft:mul",
+                "argument1": 2,
+                "argument2": "thefict:terrain/detail"
+              },
+              "argument2": {
+                "type": "minecraft:spline",
+                "spline": {
+                  "coordinate": "thefict:terrain/meadow_basins",
+                  "points": [
+                    {
+                      "location": 0.04,
+                      "value": 0,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 0.22,
+                      "value": -4,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 0.41,
+                      "value": -25,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 0.63,
+                      "value": -32,
+                      "derivative": 0.0
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "argument2": {
+        "type": "minecraft:add",
+        "argument1": {
+          "type": "minecraft:mul",
+          "argument1": {
+            "type": "minecraft:add",
+            "argument1": 1,
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": -1,
+              "argument2": {
+                "type": "minecraft:add",
+                "argument1": "thefict:terrain/meadow_weight",
+                "argument2": "thefict:terrain/hills_weight"
+              }
+            }
+          },
+          "argument2": {
+            "type": "minecraft:add",
+            "argument1": 98,
+            "argument2": {
+              "type": "minecraft:add",
+              "argument1": "thefict:terrain/huskland_shelves",
+              "argument2": {
+                "type": "minecraft:mul",
+                "argument1": 0.6,
+                "argument2": "thefict:terrain/detail"
+              }
+            }
+          }
+        },
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": "thefict:terrain/hills_weight",
+          "argument2": {
+            "type": "minecraft:add",
+            "argument1": 124,
+            "argument2": {
+              "type": "minecraft:add",
+              "argument1": "thefict:terrain/lullaby_terraces",
+              "argument2": {
+                "type": "minecraft:mul",
+                "argument1": 2.5,
+                "argument2": "thefict:terrain/detail"
               }
             }
           }
@@ -51,51 +103,15 @@
       }
     },
     "argument2": {
-      "type": "minecraft:add",
-      "argument1": {
-        "type": "minecraft:mul",
-        "argument1": {
-          "type": "minecraft:add",
-          "argument1": 1,
-          "argument2": {
-            "type": "minecraft:mul",
-            "argument1": -1,
-            "argument2": {
-              "type": "minecraft:add",
-              "argument1": "thefict:terrain/meadow_weight",
-              "argument2": "thefict:terrain/hills_weight"
-            }
-          }
-        },
-        "argument2": {
-          "type": "minecraft:add",
-          "argument1": 98,
-          "argument2": {
-            "type": "minecraft:add",
-            "argument1": "thefict:terrain/huskland_shelves",
-            "argument2": {
-              "type": "minecraft:mul",
-              "argument1": 2.5,
-              "argument2": "thefict:terrain/detail"
-            }
-          }
-        }
-      },
+      "type": "minecraft:mul",
+      "argument1": -1,
       "argument2": {
-        "type": "minecraft:mul",
-        "argument1": "thefict:terrain/hills_weight",
+        "type": "minecraft:add",
+        "argument1": "thefict:terrain/canyons",
         "argument2": {
           "type": "minecraft:add",
-          "argument1": 124,
-          "argument2": {
-            "type": "minecraft:add",
-            "argument1": "thefict:terrain/lullaby_terraces",
-            "argument2": {
-              "type": "minecraft:mul",
-              "argument1": 7,
-              "argument2": "thefict:terrain/detail"
-            }
-          }
+          "argument1": "thefict:terrain/lullaby_chasms",
+          "argument2": "thefict:terrain/lullaby_pits"
         }
       }
     }

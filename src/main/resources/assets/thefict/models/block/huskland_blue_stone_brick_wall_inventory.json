@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "thefict:block/huskland_blue_stone_bricks"
+  }
+}

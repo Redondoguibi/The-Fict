@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:max",
+  "argument1": "thefict:terrain/cave_protection",
+  "argument2": "thefict:terrain/cave_openings"
+}

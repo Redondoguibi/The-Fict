@@ -1,64 +1,7 @@
 {
   "variants": {
-    "rotation=0": {
-      "model": "thefict:block/ash_willow_sign_rot_0"
-    },
-    "rotation=1": {
-      "model": "thefict:block/ash_willow_sign_rot_1"
-    },
-    "rotation=10": {
-      "model": "thefict:block/ash_willow_sign_rot_2",
-      "y": 180
-    },
-    "rotation=11": {
-      "model": "thefict:block/ash_willow_sign_rot_3",
-      "y": 180
-    },
-    "rotation=12": {
-      "model": "thefict:block/ash_willow_sign_rot_0",
-      "y": 270
-    },
-    "rotation=13": {
-      "model": "thefict:block/ash_willow_sign_rot_1",
-      "y": 270
-    },
-    "rotation=14": {
-      "model": "thefict:block/ash_willow_sign_rot_2",
-      "y": 270
-    },
-    "rotation=15": {
-      "model": "thefict:block/ash_willow_sign_rot_3",
-      "y": 270
-    },
-    "rotation=2": {
-      "model": "thefict:block/ash_willow_sign_rot_2"
-    },
-    "rotation=3": {
-      "model": "thefict:block/ash_willow_sign_rot_3"
-    },
-    "rotation=4": {
-      "model": "thefict:block/ash_willow_sign_rot_0",
-      "y": 90
-    },
-    "rotation=5": {
-      "model": "thefict:block/ash_willow_sign_rot_1",
-      "y": 90
-    },
-    "rotation=6": {
-      "model": "thefict:block/ash_willow_sign_rot_2",
-      "y": 90
-    },
-    "rotation=7": {
-      "model": "thefict:block/ash_willow_sign_rot_3",
-      "y": 90
-    },
-    "rotation=8": {
-      "model": "thefict:block/ash_willow_sign_rot_0",
-      "y": 180
-    },
-    "rotation=9": {
-      "model": "thefict:block/ash_willow_sign_rot_1",
-      "y": 180
+    "": {
+      "model": "thefict:block/ash_willow_sign"
     }
   }
 }

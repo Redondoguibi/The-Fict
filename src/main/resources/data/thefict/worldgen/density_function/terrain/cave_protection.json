@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:max",
+  "argument1": {
+    "type": "minecraft:add",
+    "argument1": 0.32,
+    "argument2": {
+      "type": "minecraft:mul",
+      "argument1": -1,
+      "argument2": "thefict:terrain/ground"
+    }
+  },
+  "argument2": {
+    "type": "minecraft:y_clamped_gradient",
+    "from_y": -57,
+    "to_y": -41,
+    "from_value": 0.38,
+    "to_value": -0.66
+  }
+}

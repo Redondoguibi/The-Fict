@@ -6,11 +6,74 @@
     "targets": [
       {
         "state": {
-          "Name": "thefict:sift_gold_ore"
+          "Name": "thefict:meadow_ochre_stone_sift_gold_ore"
         },
         "target": {
-          "predicate_type": "minecraft:tag_match",
-          "tag": "thefict:sift_gold_replaceables"
+          "predicate_type": "minecraft:block_match",
+          "block": "thefict:meadow_ochre_stone"
+        }
+      },
+      {
+        "state": {
+          "Name": "thefict:huskland_blue_stone_sift_gold_ore"
+        },
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "thefict:huskland_blue_stone"
+        }
+      },
+      {
+        "state": {
+          "Name": "thefict:huskland_orange_stone_sift_gold_ore"
+        },
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "thefict:huskland_orange_stone"
+        }
+      },
+      {
+        "state": {
+          "Name": "thefict:huskland_red_stone_sift_gold_ore"
+        },
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "thefict:huskland_red_stone"
+        }
+      },
+      {
+        "state": {
+          "Name": "thefict:huskland_sandstone_sift_gold_ore"
+        },
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "thefict:huskland_sandstone"
+        }
+      },
+      {
+        "state": {
+          "Name": "thefict:lullaby_cliff_rock_sift_gold_ore"
+        },
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "thefict:lullaby_cliff_rock"
+        }
+      },
+      {
+        "state": {
+          "Name": "thefict:lullaby_hill_rock_sift_gold_ore"
+        },
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "thefict:lullaby_hill_rock"
+        }
+      },
+      {
+        "state": {
+          "Name": "thefict:lullaby_pale_stone_sift_gold_ore"
+        },
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "thefict:lullaby_pale_stone"
         }
       },
       {

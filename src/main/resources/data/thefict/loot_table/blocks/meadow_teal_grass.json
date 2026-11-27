@@ -9,6 +9,7 @@
           "children": [
             {
               "type": "minecraft:item",
+              "name": "thefict:meadow_teal_grass",
               "conditions": [
                 {
                   "condition": "minecraft:match_tool",
@@ -25,20 +26,18 @@
                     }
                   }
                 }
-              ],
-              "name": "minecraft:stone"
+              ]
             },
             {
               "type": "minecraft:item",
+              "name": "thefict:meadow_pink_soil",
               "conditions": [
                 {
                   "condition": "minecraft:survives_explosion"
                 }
-              ],
-              "name": "minecraft:cobblestone"
+              ]
             }
-          ],
-          "name": "thefict:meadow_teal_grass"
+          ]
         }
       ],
       "rolls": 1.0

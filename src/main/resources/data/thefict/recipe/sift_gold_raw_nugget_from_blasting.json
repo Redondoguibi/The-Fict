@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "thefict:sift_gold_scrap"
+  },
+  "result": {
+    "id": "thefict:sift_gold_raw_nugget"
+  },
+  "experience": 1.0,
+  "cookingtime": 100
+}

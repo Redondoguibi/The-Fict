@@ -14,27 +14,22 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
-import software.bernie.geckolib.model.GeoModel;
-import software.bernie.geckolib.renderer.GeoBlockRenderer;
 
-final class EchoStatueRenderer extends GeoBlockRenderer<EchoStatueBlock.StatueData> {
-    private EchoStatueRenderer() {
-        super(new GeoModel<>() {
-            @Override
-            public ResourceLocation getModelResource(EchoStatueBlock.StatueData statue) {
-                return TheFict.id("geo/echo_golem_statue.geo.json");
-            }
+final class EchoStatueRenderer implements net.minecraft.client.renderer.blockentity.BlockEntityRenderer<EchoStatueBlock.StatueData> {
+    private EchoStatueRenderer() {}
 
-            @Override
-            public ResourceLocation getTextureResource(EchoStatueBlock.StatueData statue) {
-                return TheFict.id("textures/entity/echo_golem/echo_golem.png");
-            }
-
-            @Override
-            public ResourceLocation getAnimationResource(EchoStatueBlock.StatueData statue) {
-                return TheFict.id("animations/echo_golem.animation.json");
-            }
-        });
+    @Override
+    public void render(EchoStatueBlock.StatueData statue, float partial, PoseStack pose,
+                       MultiBufferSource buffers, int light, int overlay) {
+        pose.pushPose();
+        pose.translate(0.5, 0, 0.5);
+        Direction facing = statue.getBlockState().getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING);
+        pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));
+        float scale = SiftSpecies.ECHO_GOLEM.nativeRenderScale();
+        pose.scale(scale, scale, scale);
+        Mcd2ExactMeshRenderer.renderStatic("echo_golem_statue",
+                TheFict.id("textures/entity/echo_golem/echo_golem.png"), pose, buffers, light);
+        pose.popPose();
     }
 
     static void register(EntityRenderersEvent.RegisterRenderers event) {
@@ -64,11 +59,6 @@ final class EchoStatueRenderer extends GeoBlockRenderer<EchoStatueBlock.StatueDa
                 return renderer;
             }
         }, SiftBlocks.STATUE.get().asItem());
-    }
-
-    @Override
-    protected void rotateBlock(Direction facing, PoseStack pose) {
-        pose.mulPose(Axis.YP.rotationDegrees(180 - facing.toYRot()));
     }
 
     @Override

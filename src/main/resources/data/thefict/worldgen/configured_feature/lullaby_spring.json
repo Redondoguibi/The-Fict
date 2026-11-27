@@ -2,7 +2,7 @@
   "type": "minecraft:spring_feature",
   "config": {
     "state": {
-      "Name": "minecraft:water"
+      "Name": "thefict:ichor"
     },
     "requires_block_below": true,
     "rock_count": 4,

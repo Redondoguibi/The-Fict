@@ -1,0 +1,64 @@
+{
+  "name": "pollinator",
+  "original_model": "Enemies (texturas talvez)\\Sentinels\\GrooblerSentinel\\SK_GrooblerSentinel.glb",
+  "original_texture": "Enemies (texturas talvez)\\Sentinels\\Sentinels_Packed\\T_Sentinels_Packed.png",
+  "source_texture_sha256": "8ce765dbc7a7a7508ddf5dfff37cc6bb6e3b20c7b48e58e80dc7f48f6b295ee4",
+  "vertices": 816,
+  "triangles": 856,
+  "roles": {
+    "idle": "grooblersentinel_idle",
+    "walk": "grooblersentinel_walk",
+    "action": "grooblersentinel_seedshells",
+    "hurt": "grooblersentinel_staggered"
+  },
+  "clips": {
+    "grooblersentinel_idle": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\GrooblerSentinel\\Animations\\GrooblerSentinel_Idle.glb",
+      "frames": 101,
+      "duration": 5.0,
+      "bytes": 369215
+    },
+    "grooblersentinel_walk": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\GrooblerSentinel\\Animations\\GrooblerSentinel_Walk.glb",
+      "frames": 21,
+      "duration": 1.0,
+      "bytes": 104232
+    },
+    "grooblersentinel_seedshells": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\GrooblerSentinel\\Animations\\GrooblerSentinel_SeedShells.glb",
+      "frames": 42,
+      "duration": 2.033333,
+      "bytes": 173254
+    },
+    "grooblersentinel_staggered": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\GrooblerSentinel\\Animations\\GrooblerSentinel_Staggered.glb",
+      "frames": 46,
+      "duration": 2.233333,
+      "bytes": 249742
+    }
+  },
+  "native_materials": [
+    "MI_Sentinels"
+  ],
+  "idle_walk_bounds": {
+    "min": [
+      -0.5330708026885986,
+      -0.015603882260620594,
+      -0.9033384919166565
+    ],
+    "max": [
+      0.5331812500953674,
+      2.1091954708099365,
+      0.47610196471214294
+    ],
+    "width": 1.806676983833313,
+    "height": 2.1091954708099365
+  },
+  "durations": {
+    "idle": 5.0,
+    "walk": 1.0,
+    "action": 2.033,
+    "hurt": 2.233
+  },
+  "classification": "original_GLB_geometry_UVs_and_animation_tracks_resampled_20fps;original_PNG_byte_exact"
+}

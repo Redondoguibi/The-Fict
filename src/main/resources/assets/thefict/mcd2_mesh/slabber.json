@@ -1,0 +1,56 @@
+{
+  "name": "slabber",
+  "original_model": "Friendlies (texturas talvez)\\Camo\\SK_Camo.glb",
+  "original_texture": "Friendlies (texturas talvez)\\Camo\\T_Camo.png",
+  "source_texture_sha256": "2926f74cbbcb556c6bf88e8d5f5b95d0b8474e3700ac051746efacfb4583ff48",
+  "vertices": 618,
+  "triangles": 716,
+  "roles": {
+    "idle": "camo_idle",
+    "walk": "camo_walk",
+    "action": "camo_interact"
+  },
+  "clips": {
+    "camo_idle": {
+      "source": "Friendlies (texturas talvez)\\Camo\\Animations\\Camo_Idle.glb",
+      "frames": 37,
+      "duration": 1.766667,
+      "bytes": 141329
+    },
+    "camo_walk": {
+      "source": "Friendlies (texturas talvez)\\Camo\\Animations\\Camo_Walk.glb",
+      "frames": 32,
+      "duration": 1.533333,
+      "bytes": 159879
+    },
+    "camo_interact": {
+      "source": "Friendlies (texturas talvez)\\Camo\\Animations\\Camo_Interact.glb",
+      "frames": 111,
+      "duration": 5.5,
+      "bytes": 419448
+    }
+  },
+  "native_materials": [
+    "MI_Camo"
+  ],
+  "idle_walk_bounds": {
+    "min": [
+      -0.7415399551391602,
+      -0.020759116858243942,
+      -0.9307762980461121
+    ],
+    "max": [
+      0.7296544909477234,
+      2.2210428714752197,
+      1.112708568572998
+    ],
+    "width": 2.225417137145996,
+    "height": 2.2210428714752197
+  },
+  "durations": {
+    "idle": 1.767,
+    "walk": 1.533,
+    "action": 5.5
+  },
+  "classification": "original_GLB_geometry_UVs_and_animation_tracks_resampled_20fps;original_PNG_byte_exact"
+}

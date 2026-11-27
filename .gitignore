@@ -39,5 +39,14 @@ run/
 repo/
 !**/src/**/repo/
 
-### Others ###
-Dungeons (autorizado)
+
+### Python ###
+__pycache__/
+*.pyc
+
+### Logs ###
+*.log
+
+### Google Drive ###
+.tmp.drivedownload/
+.tmp.driveupload/

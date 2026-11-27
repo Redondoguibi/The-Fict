@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button",
+  "textures": {
+    "texture": "thefict:block/meadow_blue_planks"
+  }
+}

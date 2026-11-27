@@ -24,8 +24,13 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.chunk.status.ChunkType;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.feature.LakeFeature;
+import net.minecraft.world.level.levelgen.feature.configurations.SpringConfiguration;
 import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
@@ -38,6 +43,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.ChunkDataEvent;
 
 @GameTestHolder(TheFict.MODID)
 @PrefixGameTestTemplate(false)
@@ -102,10 +109,10 @@ public final class SiftGameTests {
         var ichor = SiftFluids.ICHOR.get().defaultFluidState().createLegacyBlock();
         test.setBlock(water, Blocks.WATER);
         test.setBlock(water.east(), ichor);
-        test.assertBlockPresent(SiftBlocks.REACTION_STONE.get(), water.east());
+        test.assertBlockPresent(SiftBlocks.SIFTSLATE.get(), water.east());
         test.setBlock(lava.east(), ichor);
         test.setBlock(lava, Blocks.LAVA);
-        test.assertBlockPresent(SiftBlocks.REACTION_STONE.get(), lava.east());
+        test.assertBlockPresent(SiftBlocks.SIFTSLATE.get(), lava.east());
         test.succeed();
     }
 
@@ -203,8 +210,32 @@ public final class SiftGameTests {
     }
 
     @GameTest(template = "sift_test_floor", timeoutTicks = 95)
-    public static void sentinelProjectileIsTimed(GameTestHelper test) {
-        assertProjectileRelease(test, SiftSpecies.SENTINEL, SiftShot.SENTINEL_ROTOR);
+    public static void sentinelReleasesAVolleyOfBlueShards(GameTestHelper test) {
+        var level = test.getLevel();
+        var target = test.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(7, 2, 3));
+        target.setInvulnerable(true);
+        var shooter = test.spawnWithNoFreeWill(SiftEntities.type(SiftSpecies.SENTINEL), new BlockPos(2, 2, 3));
+        shooter.setTarget(target);
+        shooter.performRangedAttack(target, 1);
+        test.assertTrue(level.getEntitiesOfClass(SiftMonarchShard.class, shooter.getBoundingBox().inflate(4),
+                shard -> shard.getOwner() == shooter).isEmpty(), "The Sentinel fired on its first animation frame");
+        test.runAfterDelay(SiftCombatTiming.projectileReleaseTicks(SiftSpecies.SENTINEL) + 1, () -> {
+            var shards = level.getEntitiesOfClass(SiftMonarchShard.class, shooter.getBoundingBox().inflate(4),
+                    shard -> shard.getOwner() == shooter);
+            test.assertTrue(shards.size() == SiftMob.SENTINEL_VOLLEY && shards.stream().allMatch(SiftMonarchShard::sentinel),
+                    "The Sentinel should release " + SiftMob.SENTINEL_VOLLEY + " blue shards, found " + shards.size());
+            test.assertTrue(level.getEntitiesOfClass(SiftSpit.class, shooter.getBoundingBox().inflate(20)).isEmpty(),
+                    "The Sentinel should no longer throw a rotor");
+            var saved = new CompoundTag();
+            shards.getFirst().saveWithoutId(saved);
+            var loaded = new SiftMonarchShard(SiftEntities.MONARCH_SHARD.get(), level);
+            loaded.load(saved);
+            test.assertTrue(loaded.sentinel(), "A Sentinel shard must stay blue after loading");
+            test.assertTrue(saved.getInt("Flight") <= SiftMonarchShard.SENTINEL_FLIGHT,
+                    "A Sentinel shard should fade after " + SiftMonarchShard.SENTINEL_FLIGHT + " ticks, not " + saved.getInt("Flight"));
+            test.assertTrue(shooter.getMaxHealth() == 20, "The Sentinel should have 20 health");
+            test.succeed();
+        });
     }
 
     @GameTest(template = "sift_test_floor", timeoutTicks = 95)
@@ -304,7 +335,10 @@ public final class SiftGameTests {
         target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(80);
         target.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
         target.setHealth(80);
-        boss.setHealth(220);
+        // Near full health (the sweep is a first-phase move), whatever the configured maximum.
+        float start = boss.getMaxHealth() - 20;
+        float healed = start + 14.4F;  // 80% of the sweep's doubled 9 damage
+        boss.setHealth(start);
         boss.setTarget(target);
         var fight = new SiftMonarchGoal(boss);
         test.runAfterDelay(3, () -> {
@@ -317,7 +351,8 @@ public final class SiftGameTests {
             });
             test.runAfterDelay(24, () -> {
                 fight.tick();
-                test.assertTrue(target.getHealth() == 71 && Math.abs(boss.getHealth() - 227.2F) < 0.001F,
+                // The sweep's 9 damage is doubled (SiftMonarch.DAMAGE_SCALE); the heal stays 80%.
+                test.assertTrue(target.getHealth() == 62 && Math.abs(boss.getHealth() - healed) < 0.001F,
                         "The sweep should heal the Monarch for 80% of the target's lost health"
                                 + " (target " + target.getHealth() + ", Monarch " + boss.getHealth()
                                 + ", action tick " + (level.getGameTime() - boss.mcd2ActionStartTick()) + ")");
@@ -327,8 +362,8 @@ public final class SiftGameTests {
                         "The sweep should leave eight stationary shards");
             });
             test.runAfterDelay(147, () -> {
-                test.assertTrue(target.getHealth() < 71, "The delayed soul shards never struck their target");
-                test.assertTrue(Math.abs(boss.getHealth() - 227.2F) < 0.001F,
+                test.assertTrue(target.getHealth() < 62, "The delayed soul shards never struck their target");
+                test.assertTrue(Math.abs(boss.getHealth() - healed) < 0.001F,
                         "Soul shard damage should not heal the Monarch");
                 test.succeed();
             });
@@ -361,7 +396,9 @@ public final class SiftGameTests {
                 test.assertTrue(echo.getMaxHealth() == 56 && !echo.shouldDropExperience()
                                 && !echo.shouldDropLoot() && !echo.summonEcho(level)
                                 && !boss.summonEcho(level),
-                        "The echo must have its own health and may not grant rewards or duplicate the encounter");
+                        "The echo must have its own health and may not grant rewards or duplicate the encounter"
+                                + " [max=" + echo.getMaxHealth() + " xp=" + echo.shouldDropExperience()
+                                + " loot=" + echo.shouldDropLoot() + "]");
                 boss.kill();
                 test.assertTrue(echo.isRemoved(), "The echo must vanish when its original dies");
                 test.succeed();
@@ -400,6 +437,154 @@ public final class SiftGameTests {
         test.succeed();
     }
 
+    /** Blessed: 30% less damage taken, 30% more dealt (any attacker, any victim). */
+    @GameTest(template = "sift_test_floor")
+    public static void sproutBlessingChangesDamageBothWays(GameTestHelper test) {
+        var level = test.getLevel();
+        var pig = test.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(2, 2, 2));
+        var zombie = test.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(5, 2, 2));
+        pig.getAttribute(Attributes.MAX_HEALTH).setBaseValue(100);
+        pig.setHealth(100);
+        SiftSproutGoal.bless(pig);
+        test.assertTrue(SproutBlessing.isBlessed(pig) && pig.getMaxHealth() == 120, "The beam should bless the pig");
+        pig.hurt(level.damageSources().generic(), 10);
+        test.assertTrue(Math.abs(pig.getHealth() - 93) < 0.01F, "A blessed creature should take 30% less: " + pig.getHealth());
+        SiftSproutGoal.unbless(pig);
+        SiftSproutGoal.bless(zombie);
+        pig.invulnerableTime = 0;
+        pig.hurt(level.damageSources().mobAttack(zombie), 10);
+        test.assertTrue(Math.abs(pig.getHealth() - 80) < 0.01F, "A blessed attacker should deal 30% more: " + pig.getHealth());
+        test.succeed();
+    }
+
+    @GameTest(template = "sift_test_floor", timeoutTicks = 60)
+    public static void sproutIsTamedCurledUpAndSetDownAgain(GameTestHelper test) {
+        var level = test.getLevel();
+        var sprout = (SiftSprout) test.spawnWithNoFreeWill(SiftEntities.type(SiftSpecies.SPROUT), new BlockPos(2, 2, 2));
+        var player = test.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(SiftSprout.tameFlower(), 64));
+        for (int i = 0; i < 64 && !sprout.isTame(); i++) {
+            sprout.interact(player, InteractionHand.MAIN_HAND);
+        }
+        test.assertTrue(sprout.isTame() && sprout.isOwnedBy(player), "A Sift Yellow Flower should tame the Sprout");
+        sprout.setHealth(9);
+        player.setShiftKeyDown(true);
+        sprout.interact(player, InteractionHand.MAIN_HAND);
+        test.assertTrue(sprout.curling(), "Sneak + right click should curl the Sprout up");
+        test.runAfterDelay(SiftSprout.CURL_TICKS + 3, () -> {
+            test.assertTrue(sprout.isRemoved(), "The curled Sprout should have become an item");
+            ItemStack curled = ItemStack.EMPTY;
+            for (ItemStack stack : player.getInventory().items) {
+                if (stack.is(SiftEntities.CURLED_SPROUT.get())) {
+                    curled = stack;
+                }
+            }
+            test.assertTrue(!curled.isEmpty(), "The owner should get the Curled Sprout");
+            player.setShiftKeyDown(false);
+            player.setItemInHand(InteractionHand.MAIN_HAND, curled);
+            BlockPos floor = test.absolutePos(new BlockPos(5, 1, 5));
+            curled.useOn(new net.minecraft.world.item.context.UseOnContext(player, InteractionHand.MAIN_HAND,
+                    new BlockHitResult(Vec3.atCenterOf(floor), Direction.UP, floor, false)));
+            var planted = level.getEntitiesOfClass(SiftSprout.class, new net.minecraft.world.phys.AABB(floor).inflate(3),
+                    other -> other != sprout);
+            test.assertTrue(planted.size() == 1, "Using the item should set one Sprout down, found " + planted.size());
+            var back = planted.getFirst();
+            test.assertTrue(back.isOwnedBy(player) && Math.abs(back.getHealth() - 9) < 0.01F && back.growing(),
+                    "The Sprout should come back tamed, with its health, unfurling");
+            test.assertTrue(player.getMainHandItem().isEmpty(), "Setting the Sprout down should use up the item");
+            test.succeed();
+        });
+    }
+
+    @GameTest(template = "sift_test_floor")
+    public static void tamedSproutIgnoresPlayersAndFightsOnlyCloseEnemies(GameTestHelper test) {
+        var level = test.getLevel();
+        var sprout = (SiftSprout) test.spawnWithNoFreeWill(SiftEntities.type(SiftSpecies.SPROUT), new BlockPos(2, 2, 2));
+        var player = test.makeMockPlayer(GameType.SURVIVAL);
+        sprout.tame(player);
+        float health = sprout.getHealth();
+        test.assertTrue(!sprout.hurt(level.damageSources().playerAttack(player), 6) && sprout.getHealth() == health,
+                "A player must not be able to hurt a tamed Sprout");
+        var near = test.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(5, 2, 2));   // 3 blocks away
+        var far = test.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(2, 2, 9));    // 7 blocks away
+        far.setTarget(sprout);
+        test.assertTrue(sprout.enemyWithin(SiftSprout.GUARD_RADIUS) == null,
+                "An enemy 7 blocks away, or a zombie minding its own business, should leave the Sprout healing");
+        near.setTarget(sprout);
+        test.assertTrue(sprout.enemyWithin(SiftSprout.GUARD_RADIUS) == near,
+                "An enemy within 4 blocks should make the Sprout fight");
+        test.succeed();
+    }
+
+    @GameTest(template = "sift_test_floor")
+    public static void tamedSproutTakesEnchantmentsOnlyDuringMusic(GameTestHelper test) {
+        var level = test.getLevel();
+        var sprout = (SiftSprout) test.spawnWithNoFreeWill(SiftEntities.type(SiftSpecies.SPROUT), new BlockPos(2, 2, 2));
+        var player = test.makeMockPlayer(GameType.SURVIVAL);
+        sprout.tame(player);
+        var lookup = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+        var book = new ItemStack(Items.ENCHANTED_BOOK);
+        var stored = new net.minecraft.world.item.enchantment.ItemEnchantments.Mutable(
+                net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY);
+        for (var key : java.util.List.of(net.minecraft.world.item.enchantment.Enchantments.PROTECTION,
+                net.minecraft.world.item.enchantment.Enchantments.BLAST_PROTECTION,
+                net.minecraft.world.item.enchantment.Enchantments.FIRE_PROTECTION,
+                net.minecraft.world.item.enchantment.Enchantments.PROJECTILE_PROTECTION,
+                net.minecraft.world.item.enchantment.Enchantments.SHARPNESS,
+                net.minecraft.world.item.enchantment.Enchantments.SMITE)) {
+            stored.set(lookup.getOrThrow(key), 4);
+        }
+        var mending = lookup.getOrThrow(net.minecraft.world.item.enchantment.Enchantments.MENDING);
+        stored.set(mending, 1);
+        book.set(net.minecraft.core.component.DataComponents.STORED_ENCHANTMENTS, stored.toImmutable());
+        player.setItemInHand(InteractionHand.MAIN_HAND, book);
+
+        test.assertTrue(sprout.enchantFrom(player, InteractionHand.MAIN_HAND, book) == net.minecraft.world.InteractionResult.FAIL
+                        && sprout.sproutEnchantments().isEmpty(), "Without music the Sprout must not take enchantments");
+        var jukeboxPos = test.absolutePos(new BlockPos(5, 2, 5));
+        level.setBlockAndUpdate(jukeboxPos, Blocks.JUKEBOX.defaultBlockState());
+        var jukebox = (net.minecraft.world.level.block.entity.JukeboxBlockEntity) level.getBlockEntity(jukeboxPos);
+        jukebox.setTheItem(new ItemStack(Items.MUSIC_DISC_CAT));
+        test.assertTrue(SiftSprout.musicNearby(level, sprout.blockPosition()), "A playing jukebox should count as music");
+
+        sprout.enchantFrom(player, InteractionHand.MAIN_HAND, book);
+        var on = sprout.sproutEnchantments();
+        test.assertTrue(on.size() == 6, "All four protections, sharpness and smite should sit together, got " + on);
+        test.assertTrue(on.getLevel(mending) == 0, "Mending is not a Sprout enchantment");
+        var back = player.getMainHandItem();
+        var rest = back.getOrDefault(net.minecraft.core.component.DataComponents.STORED_ENCHANTMENTS,
+                net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY);
+        test.assertTrue(back.is(Items.ENCHANTED_BOOK) && rest.size() == 1 && rest.getLevel(mending) == 1,
+                "What the Sprout cannot take stays on a book");
+
+        var zombie = test.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(3, 2, 2));
+        var attack = level.damageSources().mobAttack(sprout);
+        float hit = net.minecraft.world.item.enchantment.EnchantmentHelper.modifyDamage(level, sprout.getWeaponItem(), zombie, attack, 2);
+        test.assertTrue(hit > 2 + 4 * 2.5F, "Sharpness and smite should both add damage against a zombie, got " + hit);
+        float protection = net.minecraft.world.item.enchantment.EnchantmentHelper.getDamageProtection(level, sprout,
+                level.damageSources().explosion(null, null));
+        test.assertTrue(protection >= 4 + 8, "Protection and blast protection should both guard the Sprout, got " + protection);
+        test.assertTrue(sprout.saveWithoutId(new CompoundTag()).getFloat("body_armor_drop_chance") == 0, "The Sprout's enchantments must never drop");
+        test.succeed();
+    }
+
+    @GameTest(template = "sift_test_floor")
+    public static void echoStatueShapeFollowsTheStatue(GameTestHelper test) {
+        var level = test.getLevel();
+        var pos = test.absolutePos(new BlockPos(2, 2, 2));
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            var state = SiftBlocks.STATUE.get().defaultBlockState()
+                    .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, facing);
+            var outline = state.getShape(level, pos).bounds();
+            var collision = state.getCollisionShape(level, pos).bounds();
+            test.assertTrue(outline.maxY > 1.6 && (outline.minX < 0 && outline.maxX > 1 || outline.minZ < 0 && outline.maxZ > 1),
+                    "The outline should cover the wide head and stand 1.6 blocks tall, got " + outline);
+            test.assertTrue(collision.minX >= 0 && collision.maxX <= 1 && collision.minZ >= 0 && collision.maxZ <= 1
+                    && collision.maxY <= 1.5 && collision.maxY > 1, "Collision should stay in its column, got " + collision);
+        }
+        test.succeed();
+    }
+
     @GameTest(template = "sift_test_floor")
     public static void sproutDeathEnragesOnlyNearbySiftersWithoutStacking(GameTestHelper test) {
         var level = test.getLevel();
@@ -422,11 +607,9 @@ public final class SiftGameTests {
         int x = 2;
         for (var species : new SiftSpecies[]{SiftSpecies.NESTER, SiftSpecies.STALKER, SiftSpecies.SCAVENGER, SiftSpecies.POLLINATOR}) {
             var mob = test.spawnWithNoFreeWill(SiftEntities.type(species), new BlockPos(x++, 2, 3));
-            double scale = switch (species) {
-                case NESTER -> 1.25;
-                case STALKER, SCAVENGER -> 1.30;
-                default -> 1.0;
-            };
+            // Sizes now come from the native meshes (SiftSpecies.nativeRenderScale);
+            // the scale attribute stays neutral and the AABB is the species box.
+            double scale = species.scale();
             test.assertTrue(Math.abs(mob.getScale() - scale) < 0.001, "Unexpected visual scale for " + species.id);
             test.assertTrue(Math.abs(mob.getBbWidth() - species.width * scale) < 0.001
                     && Math.abs(mob.getBbHeight() - species.height * scale) < 0.001,
@@ -440,7 +623,8 @@ public final class SiftGameTests {
         var overworld = test.getLevel();
         var sift = overworld.getServer().getLevel(SiftPortals.SIFT);
         test.assertTrue(sift != null, "The Sift was not loaded in the test server");
-        BlockPos cityOrigin = test.absolutePos(new BlockPos(8, 3, 20));
+        // Keep the full city template out of the neighboring combat fixtures.
+        BlockPos cityOrigin = test.absolutePos(new BlockPos(8, 3, 160));
         Rotation rotation = Rotation.CLOCKWISE_90;
         String template = "minecraft:ancient_city/city_center/city_center_1";
         var manager = overworld.getStructureManager();
@@ -456,14 +640,58 @@ public final class SiftGameTests {
         var start = new StructureStart(city, cityChunk, 0, new PiecesContainer(java.util.List.of(piece)));
         var structures = overworld.structureManager();
         structures.setStartForStructure(SectionPos.of(cityOrigin), city, start, overworld.getChunkAt(cityOrigin));
+        BlockPos entry = cityOrigin.offset(new BlockPos(13, 18, 20).rotate(rotation));
+        Direction front = rotation.rotate(Direction.WEST);
+        Direction across = front.getCounterClockWise();
+        // The moved fixture has no player to keep its chunks loaded between notes.
+        var held = new java.util.HashSet<ChunkPos>();
+        held.add(cityChunk);
+        for (int offset = -10; offset <= 11; offset++) {
+            held.add(new ChunkPos(entry.relative(across, offset)));
+        }
+        for (int depth = 20; depth <= 21; depth++) {
+            for (int offset = -3; offset <= 4; offset++) {
+                held.add(new ChunkPos(entry.relative(front, depth).relative(across, offset)));
+            }
+        }
+        held.removeIf(chunk -> !overworld.setChunkForced(chunk.x, chunk.z, true));
+        structures.addReferenceForStructure(SectionPos.of(entry), city, cityChunk.toLong(), overworld.getChunkAt(entry));
         BlockPos[] notes = new BlockPos[8];
         for (int i = 0; i < notes.length; i++) {
-            BlockPos note = cityOrigin.offset(new BlockPos(11, 17, 17 + i).rotate(rotation));
+            BlockPos note = entry.relative(front, 20).relative(across, i - 3).below();
             notes[i] = note;
-            structures.addReferenceForStructure(SectionPos.of(note), city, cityChunk.toLong(), overworld.getChunkAt(note));
             overworld.setBlockAndUpdate(note, Blocks.NOTE_BLOCK.defaultBlockState());
+            BlockPos tooFar = note.relative(front);
+            overworld.setBlockAndUpdate(tooFar, Blocks.NOTE_BLOCK.defaultBlockState());
+            playNote(test, tooFar);
         }
-        BlockPos entry = cityOrigin.offset(new BlockPos(13, 18, 20).rotate(rotation));
+        // Notes follow the order of the touches, whichever block: 1st touch = note 1 ... 8th = note 8.
+        var row = java.util.List.of(notes);
+        var played = new java.util.HashMap<BlockPos, Long>();
+        int[] order = {5, 2, 7, 0, 3, 6, 1, 4};
+        for (int k = 0; k < order.length; k++) {
+            played.put(notes[order[k]], (long) k);
+            int sound = SiftPortals.portalNoteSound(row, played);
+            test.assertTrue(sound == k + 1, "Touch " + (k + 1) + " should play Sift note " + (k + 1) + " but plays " + sound);
+        }
+        played.put(notes[order[2]], 9L);
+        test.assertTrue(SiftPortals.portalNoteSound(row, played) == 8, "Replaying a block must not go past note 8");
+        test.assertTrue(SiftPortals.portalNoteRow(overworld, notes[0]),
+                "The eight-note portal row was not recognized");
+        var nearNote = new net.neoforged.neoforge.event.level.NoteBlockEvent.Play(
+                overworld, notes[0], overworld.getBlockState(notes[0]), 7,
+                net.minecraft.world.level.block.state.properties.NoteBlockInstrument.HARP);
+        NeoForge.EVENT_BUS.post(nearNote);
+        test.assertTrue(nearNote.isCanceled(),
+                "The portal note did not suppress vanilla audio in favor of the Sift note");
+        BlockPos farNotePos = notes[0].relative(front);
+        var farNote = new net.neoforged.neoforge.event.level.NoteBlockEvent.Play(
+                overworld, farNotePos, overworld.getBlockState(farNotePos), 0,
+                net.minecraft.world.level.block.state.properties.NoteBlockInstrument.HARP);
+        NeoForge.EVENT_BUS.post(farNote);
+        test.assertTrue(!farNote.isCanceled(),
+                "A note block outside the portal's activation area must keep vanilla audio");
+        test.assertTrue(overworld.isEmptyBlock(entry), "Notes 21 blocks from the frame opened the portal");
         for (int i = 0; i < notes.length - 1; i++) {
             playNote(test, notes[i]);
         }
@@ -484,6 +712,19 @@ public final class SiftGameTests {
             int z = Math.floorDiv(entry.getZ(), 5);
             BlockPos returnPortal = BlockPos.betweenClosedStream(x, sift.getMinBuildHeight(), z, x, sift.getMaxBuildHeight() - 1, z)
                     .filter(pos -> sift.getBlockState(pos).is(portal)).findFirst().map(BlockPos::immutable).orElseThrow();
+            test.assertTrue(overworld.getBlockEntity(entry) instanceof SiftPortalSurface cityPanel
+                            && cityPanel.width() == 20 && cityPanel.height() == 6
+                            && sift.getBlockEntity(returnPortal) instanceof SiftPortalSurface returnPanel
+                            && returnPanel.width() == 11 && returnPanel.height() == 7,
+                    "The open gates did not get correctly sized portal surfaces");
+            var top = sift.getBlockState(returnPortal.above(7));
+            var foot = sift.getBlockState(returnPortal.relative(front, 8).below(4));
+            test.assertTrue(top.is(SiftBlocks.REINFORCED_SIFTSLATE.get()) && foot.blocksMotion(),
+                    "The return gate lost its frame or terraced approach at " + returnPortal
+                            + " facing " + front + ", top=" + top + ", foot=" + foot);
+            test.assertTrue(sift.getBlockState(returnPortal.relative(front, 7).below(3))
+                            .is(BuiltInRegistries.BLOCK.get(TheFict.id("cobbled_siftslate_stairs"))),
+                    "The new approach should have walkable stairs");
             test.assertTrue(sift.getBiome(returnPortal).unwrapKey().orElseThrow().location().getNamespace().equals(TheFict.MODID),
                     "The return portal generated outside a Sift biome");
             overworld.removeBlock(notes[3], false);
@@ -492,6 +733,9 @@ public final class SiftGameTests {
                 test.assertTrue(sift.getBlockState(returnPortal).is(portal), "The return portal closed with the city portal");
                 var inbound = portal.getPortalDestination(sift, item, returnPortal);
                 test.assertTrue(inbound != null && inbound.newLevel() == overworld, "The Sift portal lost its city link");
+                for (var chunk : held) {
+                    overworld.setChunkForced(chunk.x, chunk.z, false);
+                }
                 test.succeed();
             });
         });
@@ -500,6 +744,35 @@ public final class SiftGameTests {
     private static void playNote(GameTestHelper test, BlockPos pos) {
         var level = test.getLevel();
         level.getBlockState(pos).triggerEvent(level, pos, 0, 0);
+    }
+
+    @GameTest(template = "sift_test_floor")
+    public static void siftUsesIchorInNewFeaturesAndOldChunkData(GameTestHelper test) {
+        var sift = test.getLevel().getServer().getLevel(SiftPortals.SIFT);
+        var features = sift.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE);
+        var spring = (SpringConfiguration) features.get(TheFict.id("lullaby_spring")).config();
+        var lake = (LakeFeature.Configuration) features.get(TheFict.id("lullaby_tarn")).config();
+        var ichor = SiftFluids.ICHOR.get();
+        test.assertTrue(spring.state.is(ichor)
+                        && lake.fluid().getState(RandomSource.create(0), BlockPos.ZERO).getFluidState().is(ichor),
+                "The lake and spring must both generate Ichor");
+
+        var chunk = new LevelChunk(sift, new ChunkPos(0, 0));
+        var section = chunk.getSections()[0];
+        var water = Blocks.WATER.defaultBlockState();
+        section.setBlockState(0, 4, 0, water);
+        section.setBlockState(1, 4, 0, water.setValue(LiquidBlock.LEVEL, 3));
+        var tag = new CompoundTag();
+        NeoForge.EVENT_BUS.post(new ChunkDataEvent.Load(chunk, tag, ChunkType.LEVELCHUNK));
+        test.assertTrue(section.getFluidState(0, 4, 0).is(ichor)
+                        && section.getBlockState(1, 4, 0).getValue(LiquidBlock.LEVEL) == 3
+                        && section.getFluidState(1, 4, 0).is(SiftFluids.FLOWING_ICHOR.get()),
+                "The old chunk must load with Ichor and preserve flowing levels");
+        NeoForge.EVENT_BUS.post(new ChunkDataEvent.Save(chunk, sift, tag));
+        section.setBlockState(1, 4, 0, water);
+        NeoForge.EVENT_BUS.post(new ChunkDataEvent.Load(chunk, tag, ChunkType.LEVELCHUNK));
+        test.assertTrue(section.getBlockState(1, 4, 0).is(Blocks.WATER), "Chunk migration ran a second time");
+        test.succeed();
     }
 
     @GameTest(template = "sift_test_floor", timeoutTicks = 200)
@@ -568,6 +841,31 @@ public final class SiftGameTests {
         test.assertTrue(huskland.mean() > meadow.mean() + 12 && hills.mean() > huskland.mean() + 12,
                 "Meadow, Huskland and Lullaby Hills should have distinct elevation profiles");
         test.assertTrue(hills.highest - hills.lowest > 40, "Lullaby Hills should have substantial vertical relief");
+        test.succeed();
+    }
+
+    @GameTest(template = "sift_test_floor", timeoutTicks = 200)
+    public static void siftTerracesEndInSheerCliffs(GameTestHelper test) {
+        // The Sift relief is exact per block column (thefict:column_cache), not
+        // interpolated over 4-block cells. Terrace risers therefore rise five or more
+        // blocks between neighbouring columns instead of forming gentle ramps.
+        var level = test.getLevel().getServer().getLevel(SiftPortals.SIFT);
+        test.assertTrue(level != null, "The Sift was not loaded in the test server");
+        var generator = level.getChunkSource().getGenerator();
+        var randomState = level.getChunkSource().randomState();
+        int sheer = 0;
+        for (int line = 0; line < 4; line++) {
+            int z = -900 + line * 600;
+            int previous = generator.getBaseHeight(-1200, z, Heightmap.Types.OCEAN_FLOOR_WG, level, randomState);
+            for (int x = -1199; x < -800; x++) {
+                int height = generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, randomState);
+                if (Math.abs(height - previous) >= 5) {
+                    sheer++;
+                }
+                previous = height;
+            }
+        }
+        test.assertTrue(sheer >= 6, "Expected sheer terrace risers along the transects, found " + sheer);
         test.succeed();
     }
 

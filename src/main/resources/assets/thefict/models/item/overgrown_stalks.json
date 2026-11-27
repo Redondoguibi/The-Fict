@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thefict:block/overgrown_stalks"
+    "layer0": "thefict:item/overgrown_stalks"
   }
 }

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    {
+      "item": "thefict:meadow_blue_planks"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "thefict:meadow_blue_button"
+  }
+}

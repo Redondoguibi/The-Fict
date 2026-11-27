@@ -1,9 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "particle": "thefict:block/sonorous_deepslate_side_horn",
-    "side": "thefict:block/sonorous_deepslate_side_horn",
-    "top": "thefict:block/sonorous_deepslate_top",
-    "bottom": "thefict:block/sonorous_deepslate_bottom"
-  }
-}

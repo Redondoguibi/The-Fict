@@ -1,16 +1,21 @@
 {
   "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "thefict:sift_gold_upgrade_smithing_template"
+  },
+  "base": [
+    {
+      "item": "minecraft:diamond_shovel"
+    },
+    {
+      "item": "minecraft:netherite_shovel"
+    }
+  ],
   "addition": {
     "item": "thefict:sift_gold_ingot"
   },
-  "base": {
-    "item": "minecraft:diamond_shovel"
-  },
   "result": {
-    "count": 1,
-    "id": "thefict:sift_gold_shovel"
-  },
-  "template": {
-    "item": "minecraft:netherite_upgrade_smithing_template"
+    "id": "thefict:sift_gold_shovel",
+    "count": 1
   }
 }

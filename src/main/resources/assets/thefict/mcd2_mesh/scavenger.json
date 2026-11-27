@@ -1,0 +1,64 @@
+{
+  "name": "scavenger",
+  "original_model": "Enemies (texturas talvez)\\Scavengers\\Ranged\\SK_Scavenger_Ranged.glb",
+  "original_texture": "Enemies (texturas talvez)\\Scavengers\\T_Scavengers.png",
+  "source_texture_sha256": "a32146e340dcd507f6dc934637f8c87d519f9f18389c5d72c1dea78e5c124b8a",
+  "vertices": 2443,
+  "triangles": 1004,
+  "roles": {
+    "idle": "rangedscavenger_passive_idle",
+    "walk": "rangedscavenger_passive_walk",
+    "action": "rangedscavenger_attack",
+    "hurt": "rangedscavenger_staggered"
+  },
+  "clips": {
+    "rangedscavenger_passive_idle": {
+      "source": "Enemies (texturas talvez)\\Scavengers\\Ranged\\Animation\\RangedScavenger_Passive_Idle.glb",
+      "frames": 161,
+      "duration": 8.0,
+      "bytes": 1470243
+    },
+    "rangedscavenger_passive_walk": {
+      "source": "Enemies (texturas talvez)\\Scavengers\\Ranged\\Animation\\RangedScavenger_Passive_Walk.glb",
+      "frames": 181,
+      "duration": 9.0,
+      "bytes": 1727198
+    },
+    "rangedscavenger_attack": {
+      "source": "Enemies (texturas talvez)\\Scavengers\\Ranged\\Animation\\RangedScavenger_Attack.glb",
+      "frames": 60,
+      "duration": 2.933333,
+      "bytes": 568637
+    },
+    "rangedscavenger_staggered": {
+      "source": "Enemies (texturas talvez)\\Scavengers\\Ranged\\Animation\\RangedScavenger_Staggered.glb",
+      "frames": 34,
+      "duration": 1.6,
+      "bytes": 323201
+    }
+  },
+  "native_materials": [
+    "MI_Scavenger_Ranged"
+  ],
+  "idle_walk_bounds": {
+    "min": [
+      -1.1066067218780518,
+      0.09739027917385101,
+      -0.6996276378631592
+    ],
+    "max": [
+      1.10689377784729,
+      2.126105785369873,
+      0.8963243365287781
+    ],
+    "width": 2.21378755569458,
+    "height": 2.126105785369873
+  },
+  "durations": {
+    "idle": 8.0,
+    "walk": 9.0,
+    "action": 2.933,
+    "hurt": 1.6
+  },
+  "classification": "original_GLB_geometry_UVs_and_animation_tracks_resampled_20fps;original_PNG_byte_exact"
+}

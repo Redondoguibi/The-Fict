@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "thefict:block/stripped_meadow_blue_log",
+    "side": "thefict:block/stripped_meadow_blue_log"
+  }
+}

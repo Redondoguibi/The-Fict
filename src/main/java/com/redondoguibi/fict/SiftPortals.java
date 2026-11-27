@@ -1,6 +1,7 @@
 package com.redondoguibi.fict;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.IntStream;
@@ -13,18 +14,20 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.Vec3;
@@ -38,6 +41,7 @@ final class SiftPortals {
     static final ResourceKey<Level> SIFT = ResourceKey.create(Registries.DIMENSION, TheFict.id("the_sift"));
     private static final int NOTE_WINDOW = 120;
     private static final int NOTE_BLOCKS = 8;
+    private static final int NOTE_RANGE = 20;
     private static final int SCALE = 5;
     private static final int CHECK_INTERVAL = 10;
     private static final SavedData.Factory<Links> LINKS = new SavedData.Factory<>(Links::new, Links::load);
@@ -62,21 +66,8 @@ final class SiftPortals {
         if (sift == null) {
             return;
         }
-        var structures = overworld.registryAccess().registryOrThrow(Registries.STRUCTURE);
-        var city = structures.get(BuiltinStructures.ANCIENT_CITY);
-        if (city == null) {
-            return;
-        }
-        var start = overworld.structureManager().getStructureAt(event.getPos(), city);
-        if (!start.isValid() || !(start.getPieces().getFirst() instanceof PoolElementStructurePiece center)) {
-            return;
-        }
-        Rotation rotation = center.getRotation();
-        Gate gate = Gate.overworld(center.getPosition().offset(new BlockPos(13, 18, 20).rotate(rotation)),
-                rotation.rotate(Direction.WEST));
-        List<BlockPos> notes = gate.notes();
-        int note = notes.indexOf(event.getPos());
-        if (note == -1) {
+        Gate gate = findGate(overworld, event.getPos());
+        if (gate == null) {
             return;
         }
         Links data = links(overworld);
@@ -84,22 +75,33 @@ final class SiftPortals {
         if (previous != null && previous.active) {
             return;
         }
-        if (!notesPresent(overworld, notes) || !frameIntact(overworld, gate)) {
+        if (!frameIntact(overworld, gate)) {
             data.notes.remove(gate.base());
             return;
         }
         long now = overworld.getGameTime();
         Map<BlockPos, Long> recent = data.notes.computeIfAbsent(gate.base(), pos -> new HashMap<>());
         recent.values().removeIf(tick -> now - tick > NOTE_WINDOW);
-        recent.put(event.getPos(), now);
-        if (recent.size() != NOTE_BLOCKS || !gate.inside().allMatch(pos -> overworld.isEmptyBlock(pos)
+        recent.put(event.getPos().immutable(), now);
+        // Only the complete eight-note rows that can open this Ancient City gate
+        // use Mielon's original eight Sift notes. All other note blocks remain vanilla.
+        int sound = portalNoteSound(portalNoteRowOf(overworld, event.getPos()), recent);
+        if (sound > 0) {
+            event.setCanceled(true); // Suppress the ordinary Minecraft note-block instrument.
+            overworld.playSound(null, event.getPos(), SiftSounds.get("block.sonorous_deepslate.sound_" + sound),
+                    SoundSource.BLOCKS, 1.0F, 1.0F);
+        }
+        List<BlockPos> notes = melody(overworld, recent, event.getPos());
+        if (notes.isEmpty() || !gate.inside().allMatch(pos -> overworld.isEmptyBlock(pos)
                 || overworld.getBlockState(pos).is(SiftBlocks.PORTAL.get()))) {
             return;
         }
         Link link = previous;
         if (link == null) {
-            link = new Link(gate, generateReturnGate(sift, gate));
+            link = new Link(gate, SiftReturnPortal.place(sift, gate, SCALE), notes);
             data.add(link);
+        } else {
+            data.changeNotes(link, notes);
         }
         setOpen(overworld, gate, true);
         link.active = true;
@@ -107,6 +109,94 @@ final class SiftPortals {
         data.setDirty();
         data.notes.remove(gate.base());
         overworld.playSound(null, gate.base(), SiftSounds.get("the_sift_portal_open"), SoundSource.BLOCKS, 1.0F, 1.0F);
+    }
+
+    private static Gate findGate(ServerLevel level, BlockPos note) {
+        var city = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(BuiltinStructures.ANCIENT_CITY);
+        if (city == null) {
+            return null;
+        }
+        var seen = new HashSet<StructureStart>();
+        Gate closest = null;
+        double nearest = NOTE_RANGE * NOTE_RANGE;
+        int minX = (note.getX() - NOTE_RANGE) >> 4;
+        int minZ = (note.getZ() - NOTE_RANGE) >> 4;
+        int maxX = (note.getX() + NOTE_RANGE) >> 4;
+        int maxZ = (note.getZ() + NOTE_RANGE) >> 4;
+        for (int x = minX; x <= maxX; x++) {
+            for (int z = minZ; z <= maxZ; z++) {
+                if (!level.hasChunk(x, z)) {
+                    continue;
+                }
+                for (var start : level.structureManager().startsForStructure(new ChunkPos(x, z), candidate -> candidate == city)) {
+                    if (!seen.add(start) || !(start.getPieces().getFirst() instanceof PoolElementStructurePiece center)) {
+                        continue;
+                    }
+                    Rotation rotation = center.getRotation();
+                    Gate gate = Gate.overworld(center.getPosition().offset(new BlockPos(13, 18, 20).rotate(rotation)),
+                            rotation.rotate(Direction.WEST));
+                    double distance = gate.distanceToFrameSqr(note);
+                    if (distance <= nearest && gate.frameLoaded(level)) {
+                        closest = gate;
+                        nearest = distance;
+                    }
+                }
+            }
+        }
+        return closest;
+    }
+
+    /**
+     * Which of Mielon's eight Sift notes (1-8) a portal note block plays: the order of the
+     * touch. The first row block played sounds note 1, the next different block played within
+     * the 6 s window sounds note 2, and so on up to 8, whichever blocks they are. When the
+     * window lapses the sequence starts again from note 1. 0 = not a portal note (vanilla audio).
+     *
+     * @param recent row blocks played in the current window, including the one just played
+     */
+    static int portalNoteSound(List<BlockPos> row, Map<BlockPos, Long> recent) {
+        if (row.isEmpty()) {
+            return 0;
+        }
+        long played = row.stream().filter(recent::containsKey).count();
+        return (int) Mth.clamp(played, 1, NOTE_BLOCKS);
+    }
+
+    // A row must exist in full before its note blocks use the portal's timbre.
+    // This preserves normal note-block sounds elsewhere in the Ancient City.
+    static boolean portalNoteRow(ServerLevel level, BlockPos latest) {
+        return !portalNoteRowOf(level, latest).isEmpty();
+    }
+
+    private static List<BlockPos> portalNoteRowOf(ServerLevel level, BlockPos latest) {
+        for (Direction along : List.of(Direction.EAST, Direction.SOUTH)) {
+            for (int offset = 0; offset < NOTE_BLOCKS; offset++) {
+                BlockPos first = latest.relative(along, -offset);
+                List<BlockPos> row = IntStream.range(0, NOTE_BLOCKS)
+                        .mapToObj(i -> first.relative(along, i)).toList();
+                if (notesPresent(level, row)) {
+                    return row;
+                }
+            }
+        }
+        return List.of();
+    }
+
+    private static List<BlockPos> melody(ServerLevel level, Map<BlockPos, Long> played, BlockPos latest) {
+        if (played.size() < NOTE_BLOCKS) {
+            return List.of();
+        }
+        for (Direction along : List.of(Direction.EAST, Direction.SOUTH)) {
+            for (int offset = 0; offset < NOTE_BLOCKS; offset++) {
+                BlockPos first = latest.relative(along, -offset);
+                List<BlockPos> row = IntStream.range(0, NOTE_BLOCKS)
+                        .mapToObj(i -> first.relative(along, i)).toList();
+                if (row.stream().allMatch(played::containsKey) && notesPresent(level, row)) {
+                    return row;
+                }
+            }
+        }
+        return List.of();
     }
 
     private static void spawnSinger(ServerLevel level, Link link) {
@@ -123,7 +213,6 @@ final class SiftPortals {
         singer.moveTo(feet.x, feet.y, feet.z, gate.front().toYRot(), 0);
         singer.bindToPortal(perch);
         if (level.addFreshEntity(singer)) {
-            singer.triggerAnim("movement", "appear");
             link.singerSpawned = true;
         }
     }
@@ -149,41 +238,29 @@ final class SiftPortals {
         return true;
     }
 
-    private static Gate generateReturnGate(ServerLevel sift, Gate origin) {
-        int x = Math.floorDiv(origin.base().getX(), SCALE);
-        int z = Math.floorDiv(origin.base().getZ(), SCALE);
-        sift.getChunkAt(new BlockPos(x, 0, z));
-        int y = sift.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-        Gate gate = new Gate(new BlockPos(x, y, z), origin.front(), -2, 2, 5);
-        // Place a floor that works above water or on uneven terrain. Keep arrival clear on both sides.
-        for (int offset = -3; offset <= 3; offset++) {
-            for (int depth = -3; depth <= 3; depth++) {
-                BlockPos floor = gate.at(offset, -1).relative(gate.front(), depth);
-                sift.setBlock(floor, SiftBlocks.SIFTSLATE.get().defaultBlockState(), Block.UPDATE_CLIENTS);
-                for (int clearance = 1; clearance <= 3; clearance++) {
-                    sift.setBlock(floor.above(clearance), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
-                }
-            }
-        }
-        var frame = SiftBlocks.REINFORCED_SIFTSLATE.get().defaultBlockState();
-        for (int offset = -3; offset <= 3; offset++) {
-            sift.setBlock(gate.at(offset, -1), frame, Block.UPDATE_ALL);
-            sift.setBlock(gate.at(offset, 5), frame, Block.UPDATE_ALL);
-        }
-        for (int row = 0; row < 5; row++) {
-            sift.setBlock(gate.at(-3, row), frame, Block.UPDATE_ALL);
-            sift.setBlock(gate.at(3, row), frame, Block.UPDATE_ALL);
-        }
-        setOpen(sift, gate, true);
-        return gate;
-    }
-
-    private static void setOpen(ServerLevel level, Gate gate, boolean open) {
+    static void setOpen(ServerLevel level, Gate gate, boolean open) {
         var portal = SiftBlocks.PORTAL.get();
         var state = open ? portal.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_AXIS, gate.across().getAxis())
+                .setValue(SiftPortalBlock.SURFACE, SiftPortalBlock.Surface.FIELD)
                 : Blocks.AIR.defaultBlockState();
         gate.inside().filter(pos -> open || level.getBlockState(pos).is(portal))
-                .forEach(pos -> level.setBlock(pos, state, Block.UPDATE_ALL));
+                .forEach(pos -> level.setBlock(pos, open && pos.equals(gate.base())
+                        ? state.setValue(SiftPortalBlock.SURFACE, SiftPortalBlock.Surface.CENTER) : state, Block.UPDATE_ALL));
+        if (open && level.getBlockEntity(gate.base()) instanceof SiftPortalSurface panel) {
+            panel.configure(gate);
+        }
+    }
+
+    private static void updateLegacySurface(ServerLevel level, Gate gate) {
+        if (level == null || !level.hasChunkAt(gate.base())) {
+            return;
+        }
+        var state = level.getBlockState(gate.base());
+        var portal = SiftBlocks.PORTAL.get();
+        if (state.is(portal) && state.getValue(SiftPortalBlock.SURFACE) == SiftPortalBlock.Surface.LEGACY
+                && gate.frameLoaded(level) && gate.inside().allMatch(pos -> level.getBlockState(pos).is(portal))) {
+            setOpen(level, gate, true);
+        }
     }
 
     private static void checkPortals(ServerTickEvent.Post event) {
@@ -194,12 +271,17 @@ final class SiftPortals {
         }
         Links data = links(overworld);
         data.notes.values().removeIf(times -> times.values().stream().allMatch(tick -> now - tick > NOTE_WINDOW));
+        ServerLevel sift = event.getServer().getLevel(SIFT);
         for (Link link : data.byOrigin.values()) {
             Gate origin = link.origin;
-            if (link.active && origin.allChunksLoaded(overworld)
-                    && (!notesPresent(overworld, origin.notes()) || !frameIntact(overworld, origin))) {
+            if (link.active && origin.frameLoaded(overworld) && link.notes.stream().allMatch(overworld::hasChunkAt)
+                    && (!notesPresent(overworld, link.notes) || !frameIntact(overworld, origin))) {
                 close(overworld, data, link);
             }
+            if (link.active) {
+                updateLegacySurface(overworld, origin);
+            }
+            updateLegacySurface(sift, link.returnGate);
         }
     }
 
@@ -233,7 +315,7 @@ final class SiftPortals {
         if (link == null || (!returning && !link.active)) {
             return null;
         }
-        if (!returning && (!notesPresent(source, link.origin.notes()) || !frameIntact(source, link.origin))) {
+        if (!returning && (!notesPresent(source, link.notes) || !frameIntact(source, link.origin))) {
             close(source, data, link);
             return null;
         }
@@ -271,7 +353,7 @@ final class SiftPortals {
         return null;
     }
 
-    private record Gate(BlockPos base, Direction front, int left, int right, int height) {
+    record Gate(BlockPos base, Direction front, int left, int right, int height) {
         static Gate overworld(BlockPos base, Direction front) {
             return new Gate(base, front, -9, 10, 6);
         }
@@ -289,25 +371,39 @@ final class SiftPortals {
                     .flatMap(offset -> IntStream.range(0, height).mapToObj(y -> at(offset, y)));
         }
 
-        List<BlockPos> notes() {
+        List<BlockPos> oldNotes() {
             return IntStream.range(-3, -3 + NOTE_BLOCKS).mapToObj(i -> at(i, -1).relative(front, 2)).toList();
         }
 
-        boolean allChunksLoaded(ServerLevel level) {
-            return level.hasChunkAt(at(left - 1, 0)) && level.hasChunkAt(at(right + 1, 0))
-                    && notes().stream().allMatch(level::hasChunkAt);
+        boolean frameLoaded(ServerLevel level) {
+            for (int offset = left - 1; offset <= right + 1; offset += 8) {
+                if (!level.hasChunkAt(at(offset, 0))) {
+                    return false;
+                }
+            }
+            return level.hasChunkAt(at(right + 1, 0));
+        }
+
+        double distanceToFrameSqr(BlockPos pos) {
+            Direction across = across();
+            int offset = (pos.getX() - base.getX()) * across.getStepX()
+                    + (pos.getZ() - base.getZ()) * across.getStepZ();
+            int row = Mth.clamp(pos.getY() - base.getY(), -1, height);
+            return at(Mth.clamp(offset, left - 1, right + 1), row).distSqr(pos);
         }
     }
 
     private static final class Link {
         private final Gate origin;
         private final Gate returnGate;
+        private List<BlockPos> notes;
         private boolean active;
         private boolean singerSpawned;
 
-        private Link(Gate origin, Gate returnGate) {
+        private Link(Gate origin, Gate returnGate, List<BlockPos> notes) {
             this.origin = origin;
             this.returnGate = returnGate;
+            this.notes = notes;
         }
     }
 
@@ -321,8 +417,14 @@ final class SiftPortals {
         private void add(Link link) {
             byOrigin.put(link.origin.base(), link);
             link.origin.inside().forEach(pos -> cityBlocks.put(pos, link));
-            link.origin.notes().forEach(pos -> cityNotes.put(pos, link));
+            link.notes.forEach(pos -> cityNotes.put(pos, link));
             link.returnGate.inside().forEach(pos -> siftBlocks.put(pos, link));
+        }
+
+        private void changeNotes(Link link, List<BlockPos> notes) {
+            link.notes.forEach(pos -> cityNotes.remove(pos, link));
+            link.notes = notes;
+            notes.forEach(pos -> cityNotes.put(pos, link));
         }
 
         private static Links load(CompoundTag tag, HolderLookup.Provider registries) {
@@ -332,8 +434,13 @@ final class SiftPortals {
                 CompoundTag entry = entries.getCompound(i);
                 Direction front = Direction.from2DDataValue(entry.getByte("front"));
                 Gate origin = Gate.overworld(BlockPos.of(entry.getLong("origin")), front);
-                Gate returnGate = new Gate(BlockPos.of(entry.getLong("return")), front, -2, 2, 5);
-                Link link = new Link(origin, returnGate);
+                boolean wide = entry.getBoolean("wideReturn");
+                Gate returnGate = new Gate(BlockPos.of(entry.getLong("return")), front,
+                        wide ? -5 : -2, wide ? 5 : 2, wide ? 7 : 5);
+                long[] row = entry.getLongArray("notes");
+                List<BlockPos> notes = row.length == NOTE_BLOCKS
+                        ? java.util.Arrays.stream(row).mapToObj(BlockPos::of).toList() : origin.oldNotes();
+                Link link = new Link(origin, returnGate, notes);
                 link.active = entry.getBoolean("active");
                 link.singerSpawned = entry.getBoolean("singerSpawned");
                 data.add(link);
@@ -348,6 +455,8 @@ final class SiftPortals {
                 CompoundTag entry = new CompoundTag();
                 entry.putLong("origin", link.origin.base().asLong());
                 entry.putLong("return", link.returnGate.base().asLong());
+                entry.putBoolean("wideReturn", link.returnGate.height() == 7);
+                entry.putLongArray("notes", link.notes.stream().mapToLong(BlockPos::asLong).toArray());
                 entry.putByte("front", (byte) link.origin.front().get2DDataValue());
                 entry.putBoolean("active", link.active);
                 entry.putBoolean("singerSpawned", link.singerSpawned);

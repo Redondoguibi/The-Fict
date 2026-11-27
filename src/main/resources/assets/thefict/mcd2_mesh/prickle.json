@@ -22,12 +22,6 @@
       "duration": 3.333333,
       "bytes": 169066
     },
-    "prickle_splay": {
-      "source": "Friendlies (texturas talvez)\\Puke\\Animations\\Prickle_Splay.glb",
-      "frames": 61,
-      "duration": 2.966667,
-      "bytes": 157697
-    },
     "prickle_walk": {
       "source": "Friendlies (texturas talvez)\\Puke\\Animations\\Prickle_Walk.glb",
       "frames": 66,

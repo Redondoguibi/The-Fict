@@ -1,0 +1,64 @@
+{
+  "name": "seedling",
+  "original_model": "Enemies (texturas talvez)\\Sentinels\\BabySentinel\\SK_BabySentinel.glb",
+  "original_texture": "Enemies (texturas talvez)\\Sentinels\\Sentinels_Packed\\T_Sentinels_Packed.png",
+  "source_texture_sha256": "8ce765dbc7a7a7508ddf5dfff37cc6bb6e3b20c7b48e58e80dc7f48f6b295ee4",
+  "vertices": 688,
+  "triangles": 690,
+  "roles": {
+    "idle": "babysentinel_idle",
+    "walk": "babysentinel_run",
+    "action": "babysentinel_basicattack",
+    "hurt": "babysentinel_staggered"
+  },
+  "clips": {
+    "babysentinel_idle": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\BabySentinel\\Animations\\BabySentinel_Idle.glb",
+      "frames": 61,
+      "duration": 2.966667,
+      "bytes": 281085
+    },
+    "babysentinel_run": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\BabySentinel\\Animations\\BabySentinel_Run.glb",
+      "frames": 41,
+      "duration": 1.966667,
+      "bytes": 199831
+    },
+    "babysentinel_basicattack": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\BabySentinel\\Animations\\BabySentinel_BasicAttack.glb",
+      "frames": 38,
+      "duration": 1.833333,
+      "bytes": 157010
+    },
+    "babysentinel_staggered": {
+      "source": "Enemies (texturas talvez)\\Sentinels\\BabySentinel\\Animations\\BabySentinel_Staggered.glb",
+      "frames": 48,
+      "duration": 2.333333,
+      "bytes": 208299
+    }
+  },
+  "native_materials": [
+    "MI_Sentinels"
+  ],
+  "idle_walk_bounds": {
+    "min": [
+      -0.5680347084999084,
+      -0.027153708040714264,
+      -1.027829647064209
+    ],
+    "max": [
+      0.6300973892211914,
+      1.2525883913040161,
+      0.4935532510280609
+    ],
+    "width": 2.055659294128418,
+    "height": 1.2525883913040161
+  },
+  "durations": {
+    "idle": 2.967,
+    "walk": 1.967,
+    "action": 1.833,
+    "hurt": 2.333
+  },
+  "classification": "original_GLB_geometry_UVs_and_animation_tracks_resampled_20fps;original_PNG_byte_exact"
+}

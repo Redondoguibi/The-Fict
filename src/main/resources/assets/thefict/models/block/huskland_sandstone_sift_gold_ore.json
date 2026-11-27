@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "thefict:block/huskland_sandstone_sift_gold_ore"
+  }
+}

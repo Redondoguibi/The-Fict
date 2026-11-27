@@ -2,6 +2,11 @@ package com.redondoguibi.fict;
 
 import java.util.List;
 
+import com.mojang.serialization.MapCodec;
+import net.minecraft.core.particles.ColorParticleOption;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
@@ -28,6 +33,21 @@ final class SiftParticles {
     static final DeferredHolder<ParticleType<?>, SimpleParticleType> BLUE_BEAD = particle("blue_bead");
     static final DeferredHolder<ParticleType<?>, SimpleParticleType> BLUE_BUBBLE = particle("blue_bubble");
     static final DeferredHolder<ParticleType<?>, SimpleParticleType> BURR_HUSK = particle("burr_husk");
+    // Soft glows built from MCD2's T_Glow (scripts/build_sift_atmosphere_sprites.py).
+    // The ambient mote is tinted per biome by its colour option.
+    static final DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> MOTE =
+            PARTICLES.register("sift_mote", () -> new ParticleType<ColorParticleOption>(false) {
+                @Override
+                public MapCodec<ColorParticleOption> codec() {
+                    return ColorParticleOption.codec(this);
+                }
+
+                @Override
+                public StreamCodec<? super RegistryFriendlyByteBuf, ColorParticleOption> streamCodec() {
+                    return ColorParticleOption.streamCodec(this);
+                }
+            });
+    static final DeferredHolder<ParticleType<?>, SimpleParticleType> ICHOR_GLOW = particle("ichor_glow");
     static final List<DeferredHolder<ParticleType<?>, SimpleParticleType>> TRILLS = List.of(
             particle("trill_blue"), particle("trill_yellow"), particle("trill_purple"));
 

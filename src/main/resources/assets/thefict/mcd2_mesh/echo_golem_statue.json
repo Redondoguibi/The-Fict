@@ -1,0 +1,11 @@
+{
+  "name": "echo_golem_statue",
+  "original_model": "Friendlies (texturas talvez)\\CaretakerGolem\\SK_CaretakerGolem.glb",
+  "original_texture": "Friendlies (texturas talvez)\\CaretakerGolem\\T_caretakerGolem.png",
+  "roles": {
+    "idle": "idle"
+  },
+  "triangles": 1336,
+  "vertices": 971,
+  "static_pose": "Friendlies (texturas talvez)\\CaretakerGolem\\Animation\\CaretakerGolem_Deactivate_Idle.glb"
+}

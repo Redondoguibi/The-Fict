@@ -2,7 +2,9 @@
   "parent": "minecraft:block/block",
   "textures": {
     "all": "thefict:block/dry_healthy_sculk",
-    "particle": "thefict:block/dry_healthy_sculk"
+    "particle": "thefict:block/dry_healthy_sculk",
+    "top": "thefict:block/dry_healthy_sculk_top",
+    "front": "thefict:block/dry_healthy_sculk_front"
   },
   "elements": [
     {
@@ -34,7 +36,7 @@
             16,
             16
           ],
-          "texture": "#all",
+          "texture": "#top",
           "cullface": "up"
         },
         "north": {
@@ -44,7 +46,7 @@
             16,
             16
           ],
-          "texture": "#all",
+          "texture": "#front",
           "cullface": "north"
         },
         "south": {
@@ -54,7 +56,7 @@
             16,
             16
           ],
-          "texture": "#all",
+          "texture": "#front",
           "cullface": "south"
         },
         "west": {

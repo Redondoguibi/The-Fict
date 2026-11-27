@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thefict:block/whisperbloom"
+    "layer0": "thefict:item/whisperbloom"
   }
 }

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "thefict:block/meadow_ochre_stone_slab"
+    },
+    "type=top": {
+      "model": "thefict:block/meadow_ochre_stone_slab_top"
+    },
+    "type=double": {
+      "model": "thefict:block/meadow_ochre_stone"
+    }
+  }
+}

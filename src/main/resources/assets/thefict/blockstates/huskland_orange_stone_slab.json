@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "thefict:block/huskland_orange_stone_slab"
+    },
+    "type=top": {
+      "model": "thefict:block/huskland_orange_stone_slab_top"
+    },
+    "type=double": [
+      {
+        "model": "thefict:block/huskland_orange_stone"
+      },
+      {
+        "model": "thefict:block/huskland_orange_stone_variation_1"
+      },
+      {
+        "model": "thefict:block/huskland_orange_stone_variation_2"
+      }
+    ]
+  }
+}

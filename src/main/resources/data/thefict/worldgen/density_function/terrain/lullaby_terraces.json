@@ -1,77 +1,117 @@
 {
   "type": "minecraft:spline",
   "spline": {
-    "coordinate": "thefict:terrain/relief",
+    "coordinate": "thefict:terrain/edged_relief",
     "points": [
       {
-        "location": -1.05,
-        "value": -58,
-        "derivative": 0
+        "location": -0.7,
+        "value": -55,
+        "derivative": 0.0
       },
       {
-        "location": -0.75,
+        "location": -0.454,
+        "value": -53.5,
+        "derivative": 0.0
+      },
+      {
+        "location": -0.446,
         "value": -44,
-        "derivative": 14
+        "derivative": 0.0
       },
       {
-        "location": -0.57,
-        "value": -42,
-        "derivative": 14
+        "location": -0.354,
+        "value": -42.5,
+        "derivative": 0.0
       },
       {
-        "location": -0.44,
-        "value": -25,
-        "derivative": 15
+        "location": -0.346,
+        "value": -33,
+        "derivative": 0.0
       },
       {
-        "location": -0.3,
-        "value": -23,
-        "derivative": 15
+        "location": -0.254,
+        "value": -31.5,
+        "derivative": 0.0
       },
       {
-        "location": -0.18,
-        "value": -8,
-        "derivative": 16
+        "location": -0.246,
+        "value": -22,
+        "derivative": 0.0
       },
       {
-        "location": -0.04,
-        "value": -6,
-        "derivative": 14
+        "location": -0.154,
+        "value": -20.5,
+        "derivative": 0.0
       },
       {
-        "location": 0.1,
-        "value": 9,
-        "derivative": 16
+        "location": -0.146,
+        "value": -11,
+        "derivative": 0.0
       },
       {
-        "location": 0.25,
+        "location": -0.054,
+        "value": -9.5,
+        "derivative": 0.0
+      },
+      {
+        "location": -0.046,
+        "value": 0,
+        "derivative": 0.0
+      },
+      {
+        "location": 0.046,
+        "value": 1.5,
+        "derivative": 0.0
+      },
+      {
+        "location": 0.054,
         "value": 11,
-        "derivative": 15
+        "derivative": 0.0
       },
       {
-        "location": 0.4,
-        "value": 29,
-        "derivative": 16
+        "location": 0.146,
+        "value": 12.5,
+        "derivative": 0.0
       },
       {
-        "location": 0.54,
-        "value": 31,
-        "derivative": 15
+        "location": 0.154,
+        "value": 22,
+        "derivative": 0.0
       },
       {
-        "location": 0.67,
-        "value": 47,
-        "derivative": 15
+        "location": 0.246,
+        "value": 23.5,
+        "derivative": 0.0
       },
       {
-        "location": 0.84,
-        "value": 52,
-        "derivative": 16
+        "location": 0.254,
+        "value": 33,
+        "derivative": 0.0
       },
       {
-        "location": 1.1,
-        "value": 61,
-        "derivative": 0
+        "location": 0.346,
+        "value": 34.5,
+        "derivative": 0.0
+      },
+      {
+        "location": 0.354,
+        "value": 44,
+        "derivative": 0.0
+      },
+      {
+        "location": 0.446,
+        "value": 45.5,
+        "derivative": 0.0
+      },
+      {
+        "location": 0.454,
+        "value": 55,
+        "derivative": 0.0
+      },
+      {
+        "location": 0.7,
+        "value": 56.5,
+        "derivative": 0.0
       }
     ]
   }

@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_column",
   "textures": {
-    "all": "thefict:block/meadow_blue_log"
+    "end": "thefict:block/meadow_blue_log_top",
+    "side": "thefict:block/meadow_blue_log"
   }
 }

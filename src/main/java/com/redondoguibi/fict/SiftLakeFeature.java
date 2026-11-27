@@ -164,7 +164,9 @@ final class SiftLakeFeature extends Feature<SiftLakeFeature.Configuration> {
             BlockPos pos = top.atY(y);
             if (!level.isEmptyBlock(pos)) {
                 level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
-                level.getChunk(pos).markPosForPostprocessing(pos);
+                if (level.getChunk(pos) instanceof net.minecraft.world.level.chunk.ProtoChunk chunk) {
+                    chunk.markPosForPostprocessing(pos);   // placed into a finished chunk (tests): nothing to do
+                }
             }
         }
     }

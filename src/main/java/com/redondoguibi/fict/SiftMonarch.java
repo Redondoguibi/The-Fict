@@ -23,7 +23,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -37,8 +36,9 @@ final class SiftMonarch extends SiftMob {
     private static final int REINFORCEMENT_LIMIT = 4;
     private static final double SUPPORT_RADIUS = 0.9;
     private static final int[] SPAWN_HEIGHT_OFFSETS = {0, 1, -1, 2, -2, 3, -3};
+    static final String BOSS_BAR_NAME_KEY = "gui.thefict.monarch_bossbar";
     private final ServerBossEvent bossBar =
-            new ServerBossEvent(getDisplayName(), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.PROGRESS);
+            new ServerBossEvent(bossBarName(), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.PROGRESS);
     private final List<UUID> reinforcements = new ArrayList<>();
     private final SiftMonarchGoal fight = new SiftMonarchGoal(this);
     private UUID original;
@@ -54,10 +54,14 @@ final class SiftMonarch extends SiftMob {
         }
     }
 
+    private Component bossBarName() {
+        return Component.translatableWithFallback(BOSS_BAR_NAME_KEY, "%s", getDisplayName());
+    }
+
     static AttributeSupplier.Builder createAttributes() {
         return createMobAttributes().add(Attributes.MAX_HEALTH, SiftSpecies.MONARCH.health)
                 .add(Attributes.MOVEMENT_SPEED, 0.235).add(Attributes.FOLLOW_RANGE, 42)
-                .add(Attributes.KNOCKBACK_RESISTANCE, 0.9).add(Attributes.ARMOR, 6);
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.9).add(Attributes.ARMOR, 10);
     }
 
     @Override
@@ -83,6 +87,15 @@ final class SiftMonarch extends SiftMob {
         return summonedEcho != null;
     }
 
+    /** The Echo keeps its own, smaller health pool (56 of the default 240), scaled with the config. */
+    @Override
+    double configuredMaxHealth() {
+        double health = super.configuredMaxHealth();
+        return isEcho() ? health * ECHO_HEALTH / SiftSpecies.MONARCH.health : health;
+    }
+
+    private static final double ECHO_HEALTH = 56;
+
     boolean summonEcho(ServerLevel level) {
         if (isEcho() || hasSummonedEcho()) {
             return false;
@@ -93,7 +106,7 @@ final class SiftMonarch extends SiftMob {
         }
         echo.original = getUUID();
         echo.entityData.set(ECHO, true);
-        echo.getAttribute(Attributes.MAX_HEALTH).setBaseValue(56);
+        echo.getAttribute(Attributes.MAX_HEALTH).setBaseValue(echo.configuredMaxHealth());
         echo.setHealth(echo.getMaxHealth());
         echo.setTarget(getTarget());
         if (!level.addFreshEntity(echo)) {
@@ -173,18 +186,17 @@ final class SiftMonarch extends SiftMob {
         return level.getBlockState(floor).isFaceSturdy(level, floor, Direction.UP);
     }
 
-    boolean canStrike(LivingEntity target) {
-        return target.isAlive() && !target.isSpectator() && !isAlliedTo(target) && !target.isAlliedTo(this)
-                && (target == getTarget() || target instanceof Player player && !player.getAbilities().invulnerable);
-    }
-
     boolean clearStrike(ServerLevel level, LivingEntity target) {
         return level.clip(new ClipContext(position().add(0, 1.15, 0), target.getBoundingBox().getCenter(),
                 ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this)).getType() == HitResult.Type.MISS;
     }
 
+    /** Every Monarch blow hits twice as hard as the original numbers in SiftMonarchGoal. */
+    static final float DAMAGE_SCALE = 2.0F;
+
     void strike(LivingEntity target, float damage) {
         float previous = target.getHealth();
+        damage = scaledDamage(damage * DAMAGE_SCALE);
         if (target.hurt(damageSources().mobAttack(this), isEcho() ? damage * 0.55F : damage)) {
             if (!isEcho()) {
                 heal(Math.max(0, previous - target.getHealth()) * 0.8F);
@@ -229,7 +241,7 @@ final class SiftMonarch extends SiftMob {
                 discard();
             }
         } else {
-            bossBar.setName(getDisplayName());
+            bossBar.setName(bossBarName());
             bossBar.setProgress(getHealth() / getMaxHealth());
         }
     }
@@ -238,6 +250,8 @@ final class SiftMonarch extends SiftMob {
     public void startSeenByPlayer(ServerPlayer player) {
         super.startSeenByPlayer(player);
         if (!isEcho() && isAlive()) {
+            bossBar.setName(bossBarName());
+            bossBar.setProgress(getHealth() / getMaxHealth());
             bossBar.addPlayer(player);
         }
     }

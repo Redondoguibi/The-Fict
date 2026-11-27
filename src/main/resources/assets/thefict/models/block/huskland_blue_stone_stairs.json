@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "thefict:block/huskland_blue_stone",
+    "top": "thefict:block/huskland_blue_stone",
+    "side": "thefict:block/huskland_blue_stone"
+  }
+}

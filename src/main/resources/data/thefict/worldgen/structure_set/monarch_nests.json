@@ -1,0 +1,13 @@
+{
+  "structures": [
+    {
+      "structure": "thefict:monarch_nest",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "thefict:configured_spread",
+    "setting": "monarch_nest",
+    "salt": 1581729895
+  }
+}

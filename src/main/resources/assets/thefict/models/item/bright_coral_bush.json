@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thefict:block/bright_coral_bush"
+    "layer0": "thefict:item/bright_coral_bush"
   }
 }

@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "thefict:meadow_ochre_stone_stairs",
+    "thefict:huskland_blue_stone_stairs",
+    "thefict:huskland_red_stone_stairs",
+    "thefict:huskland_orange_stone_stairs",
+    "thefict:lullaby_cliff_rock_stairs",
+    "thefict:lullaby_pale_stone_stairs",
+    "thefict:meadow_ochre_stone_brick_stairs",
+    "thefict:huskland_blue_stone_brick_stairs",
+    "thefict:lullaby_cliff_rock_brick_stairs",
+    "thefict:lullaby_pale_stone_brick_stairs",
+    "thefict:polished_siftslate_stairs",
+    "thefict:siftslate_tile_stairs",
+    "thefict:huskland_sandstone_stairs",
+    "thefict:smooth_huskland_sandstone_stairs",
+    "thefict:cobbled_siftslate_stairs",
+    "thefict:siftslate_brick_stairs"
+  ]
+}

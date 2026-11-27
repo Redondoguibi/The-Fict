@@ -2,6 +2,19 @@
   "replace": false,
   "values": [
     "thefict:cobbled_siftslate_wall",
-    "thefict:siftslate_brick_wall"
+    "thefict:siftslate_brick_wall",
+    "thefict:meadow_ochre_stone_wall",
+    "thefict:huskland_blue_stone_wall",
+    "thefict:huskland_red_stone_wall",
+    "thefict:huskland_orange_stone_wall",
+    "thefict:lullaby_cliff_rock_wall",
+    "thefict:lullaby_pale_stone_wall",
+    "thefict:meadow_ochre_stone_brick_wall",
+    "thefict:huskland_blue_stone_brick_wall",
+    "thefict:lullaby_cliff_rock_brick_wall",
+    "thefict:lullaby_pale_stone_brick_wall",
+    "thefict:polished_siftslate_wall",
+    "thefict:siftslate_tile_wall",
+    "thefict:huskland_sandstone_wall"
   ]
 }

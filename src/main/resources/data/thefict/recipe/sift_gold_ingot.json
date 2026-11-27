@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thefict:sift_gold_raw_nugget"
+    },
+    {
+      "item": "thefict:sift_gold_raw_nugget"
+    },
+    {
+      "item": "thefict:sift_gold_raw_nugget"
+    },
+    {
+      "item": "thefict:sift_gold_raw_nugget"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    }
+  ],
+  "result": {
+    "id": "thefict:sift_gold_ingot",
+    "count": 1
+  }
+}

@@ -6,7 +6,10 @@
       "item": "minecraft:glass"
     },
     {
-      "item": "thefict:ichor_reaction_stone"
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "thefict:ichor_bucket"
     }
   ],
   "result": {

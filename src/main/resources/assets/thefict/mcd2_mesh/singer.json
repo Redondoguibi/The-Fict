@@ -1,0 +1,56 @@
+{
+  "name": "singer",
+  "original_model": "Friendlies (texturas talvez)\\NPCs\\Singer\\SK_Singer.glb",
+  "original_texture": "Friendlies (texturas talvez)\\NPCs\\Singer\\T_Singer.png",
+  "source_texture_sha256": "98854a1455438a8d3b440ef3c58af1418ab269c69a69e4230a20cc7b2ecf4388",
+  "vertices": 1130,
+  "triangles": 1272,
+  "roles": {
+    "idle": "singer_idle_resting",
+    "walk": "singer_walk",
+    "action": "singer_singing"
+  },
+  "clips": {
+    "singer_idle_resting": {
+      "source": "Friendlies (texturas talvez)\\NPCs\\Singer\\Animations\\Singer_Idle_Resting.glb",
+      "frames": 39,
+      "duration": 1.9,
+      "bytes": 312943
+    },
+    "singer_walk": {
+      "source": "Friendlies (texturas talvez)\\NPCs\\Singer\\Animations\\Singer_Walk.glb",
+      "frames": 41,
+      "duration": 2.0,
+      "bytes": 351213
+    },
+    "singer_singing": {
+      "source": "Friendlies (texturas talvez)\\NPCs\\Singer\\Animations\\Singer_Singing.glb",
+      "frames": 531,
+      "duration": 26.5,
+      "bytes": 4520582
+    }
+  },
+  "native_materials": [
+    "MI_Singer"
+  ],
+  "idle_walk_bounds": {
+    "min": [
+      -1.9091047048568726,
+      -0.04623861610889435,
+      -1.2730616331100464
+    ],
+    "max": [
+      1.9377158880233765,
+      5.707981109619141,
+      1.563385009765625
+    ],
+    "width": 3.875431776046753,
+    "height": 5.707981109619141
+  },
+  "durations": {
+    "idle": 1.9,
+    "walk": 2.0,
+    "action": 26.5
+  },
+  "classification": "original_GLB_geometry_UVs_and_animation_tracks_resampled_20fps;original_PNG_byte_exact"
+}

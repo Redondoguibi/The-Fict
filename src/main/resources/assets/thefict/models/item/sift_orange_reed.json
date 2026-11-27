@@ -1,3 +1,6 @@
 {
-  "parent": "thefict:block/sift_orange_reed"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "thefict:item/sift_orange_reed"
+  }
 }
